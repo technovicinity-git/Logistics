@@ -42,8 +42,8 @@ function Fleet() {
   const spend = db.maintenance_logs.reduce((s, m) => s + m.cost_bdt, 0)
   const current = rows.find((v) => v.id === sel) ?? rows.find((v) => v.fuel_anomaly || vehicleBlocks(v, today).length) ?? null
   const columns: Column<Vehicle>[] = [
-    { key: "reg", header: "Registration", cell: (r) => <><Mono className="font-medium">{r.reg_no}</Mono><span className="block text-[11px] text-muted-foreground">{labelize(r.type)} · {r.capacity_ton} t</span></>, value: (r) => r.reg_no },
-    { key: "own", header: "Ownership", cell: (r) => (r.ownership === "OWNED" ? "Owned" : <span className="text-xs">Hired · {ix.party.get(r.vendor_id ?? "")?.name}</span>), value: (r) => r.ownership },
+    { key: "reg", header: "Registration", cell: (r) => <><Mono className="font-medium">{r.reg_no}</Mono><span className="block text-[11px] text-muted-foreground">{labelize(r.type)} · {r.capacity_ton} t · {r.ownership === "OWNED" ? "owned" : `hired from ${ix.party.get(r.vendor_id ?? "")?.name}`}</span></>, value: (r) => r.reg_no },
+    { key: "own", header: "Ownership", cell: () => null, value: (r) => r.ownership, className: "hidden" },
     { key: "bin", header: "Linked BIN", cell: (r) => (r.linked_bin ? <Mono className="text-xs">{r.linked_bin}</Mono> : <span className="text-xs font-medium text-red-700">Missing</span>), value: (r) => r.linked_bin },
     {
       key: "docs",
@@ -60,7 +60,7 @@ function Fleet() {
       cell: (r) => {
         const left = r.next_service_km - r.odometer_km
         const span = r.next_service_km - r.last_service_km
-        return <div className="w-32 space-y-1"><Bar value={span - left} max={span} tone={left <= 0 ? "red" : left < 1000 ? "amber" : "blue"} /><span className={`text-xs ${left <= 0 ? "font-medium text-red-700" : "text-muted-foreground"}`}>{left <= 0 ? `${num(-left)} km overdue` : `in ${num(left)} km`}</span></div>
+        return <div className="w-24 space-y-1"><Bar value={span - left} max={span} tone={left <= 0 ? "red" : left < 1000 ? "amber" : "blue"} /><span className={`text-xs ${left <= 0 ? "font-medium text-red-700" : "text-muted-foreground"}`}>{left <= 0 ? `${num(-left)} km overdue` : `in ${num(left)} km`}</span></div>
       },
       value: (r) => r.next_service_km - r.odometer_km,
     },

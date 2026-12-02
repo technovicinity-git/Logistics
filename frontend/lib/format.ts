@@ -77,13 +77,16 @@ export function relative(iso: string | null | undefined, now = DEMO_NOW) {
 }
 
 /** SNAKE_CASE enum → "Snake case" */
-const ACRONYMS = /\b(eou|bsw|gd|do|pod|grn|rtgs|vat|ait|cnf|bin|tin|kyc|fefo|fx|igm|awb|bl|lc|ftl|ptl|teu|feu|eir|ooc|iso|sbw|gbw|cbm|cfs|icd|ud)\b/g
+const ACRONYMS = /\b(eou|bsw|gd|do|pod|grn|rtgs|vat|ait|cnf|bin|tin|kyc|fefo|fx|igm|awb|bl|lc|ftl|ptl|teu|feu|eir|ooc|iso|sbw|gbw|cbm|cfs|icd|ud|oems|vds|tds|iata|irc|erc|capa|csat|nps|brta|cpa|ff|cn|dn|mr)\b/g
 export function labelize(v: string | null | undefined) {
   if (!v) return "—"
   const s = v
     .replace(/_/g, " ")
     .toLowerCase()
     .replace(/\bud up\b/g, "UD/UP")
+    .replace(/\bmushak (\d) (\d)\b/g, "mushak $1.$2")
+    .replace(/\birc erc\b/g, "IRC/ERC")
+    .replace(/\bbin tin\b/g, "BIN/TIN")
     .replace(ACRONYMS, (m) => (m === "cnf" ? "C&F" : m.toUpperCase()))
   return s.charAt(0).toUpperCase() + s.slice(1)
 }
