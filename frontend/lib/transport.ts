@@ -156,3 +156,33 @@ export function settleDeposit(id: string, deduction: number, p: EffectivePermiss
   }, { actor_id: p.user.id, action: "TRANSPORT.DEPOSIT.SETTLE", entity: "transport.empty_returns", entity_ref: r.container_no, after: { deduction } })
   return null
 }
+
+export const EXPENSE_CATEGORIES = ["FUEL", "TOLL", "LABOR", "MISC"] as const
+
+/** FR-TRN-004: driver submits an en-route expense with a mandatory voucher photo (MISC excepted). */
+export function submitTripExpense(input: { tripId: string; category: string; amount: number; photo: boolean; note: string; clientId?: string }, p: EffectivePermissions) {
+  const err = p.capabilities.includes("transport.expense.submit") || p.capabilities.includes("field.trip_expense") ? null : problem(403, "Forbidden", "Missing transport.expense.submit.", "RBAC_CAPABILITY_MISSING")
+  if (err) return err
+  const db = getDB()
+  if (input.clientId && db.audit_events.some((e) => e.correlation_id === input.clientId)) return null
+  if (!(input.amount > 0)) return problem(422, "Amount required", "Enter the amount paid.", "VALIDATION")
+  if (!input.photo && input.category !== "MISC") return problem(422, "Voucher photo required", "Photograph the receipt (FR-TRN-004).", "VOUCHER_REQUIRED")
+  const trip = db.trips.find((t) => t.id === input.tripId)!
+  mutate((d) => {
+    d.trip_expenses.unshift({ id: newId(), trip_id: input.tripId, category: input.category, amount_bdt: input.amount, voucher_photo: input.photo, note: input.note.trim() || null, submitted_by: p.user.id, submitted_at: nowISO(), status: "SUBMITTED", approved_by: null })
+  }, { actor_id: p.user.id, action: "TRANSPORT.EXPENSE.SUBMIT", entity: "transport.trip_expenses", entity_ref: trip.trip_no, after: { category: input.category, amount: input.amount }, correlation_id: input.clientId })
+  return null
+}
+
+/** Driver status updates from the field app (start trip / check-in). */
+export function startTrip(tripId: string, p: EffectivePermissions) {
+  if (!p.capabilities.includes("field.pod")) return problem(403, "Forbidden", "Field app only.", "RBAC_CAPABILITY_MISSING")
+  const t = getDB().trips.find((x) => x.id === tripId)!
+  if (t.status !== "DISPATCHED") return problem(409, "Not dispatched", "Only dispatched trips can be started.", "STATE_INVALID")
+  mutate((d) => {
+    const x = d.trips.find((y) => y.id === tripId)!
+    x.status = "IN_TRANSIT"
+    x.checkins.push({ at: nowISO(), location: x.from, lat: 22.33, lng: 91.81 })
+  }, { actor_id: p.user.id, action: "TRANSPORT.TRIP.START", entity: "transport.trips", entity_ref: t.trip_no })
+  return null
+}

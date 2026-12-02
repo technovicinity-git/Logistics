@@ -40,7 +40,7 @@ function Inbox() {
     <>
       <PageHeader
         title="Approvals inbox"
-        description="Everything waiting on a checker you can act for, across all modules. Items you raised yourself are shown but locked: segregation-of-duties rules SOD-01 to SOD-07 stop makers approving their own work, and amounts above ৳5,00,000 need step-up MFA."
+        description="Everything waiting on a checker you can act for, across all modules. Items you raised yourself are shown but locked: segregation-of-duties rules SOD-01 to SOD-08 stop makers approving their own work, and amounts above ৳5,00,000 need step-up MFA."
       />
       <div className="mb-4 grid grid-cols-2 gap-3 md:grid-cols-4">
         <Stat label="Waiting for you" value={mine.length} tone={mine.length ? "warning" : "good"} />

@@ -27,7 +27,7 @@ function Roles() {
       <PageHeader
         eyebrow="Administration"
         title="Roles & SoD matrix"
-        description="Twenty roles (17 internal, 3 portal) with module-level access as given in SRS §3, the capability list behind each, field-level margin visibility (BOPLA), and the seven segregation-of-duties rules enforced server-side on every approval."
+        description="Twenty roles (17 internal, 3 portal) with module-level access as given in SRS §3, the capability list behind each, field-level margin visibility (BOPLA), and the eight segregation-of-duties rules enforced server-side on every approval."
       />
       <Section title="Role × module access" contentClassName="px-0">
         <div className="overflow-x-auto">
@@ -59,7 +59,7 @@ function Roles() {
           </Table>
         </div>
       </Section>
-      <div className="mt-4 grid gap-4 xl:grid-cols-2">
+      <div className="mt-4 grid gap-4">
         <Section title={`Capabilities · ${role.name}`} description="Select a role in the matrix to inspect it">
           <div className="space-y-3">
             {groups.map((g) => (

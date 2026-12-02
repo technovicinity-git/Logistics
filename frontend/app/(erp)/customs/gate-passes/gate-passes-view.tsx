@@ -2,9 +2,9 @@
 
 import { useMemo } from "react"
 import { DoorOpenIcon } from "lucide-react"
-import { useDB, nowISO, mutate } from "@/lib/store"
+import { useDB, nowISO } from "@/lib/store"
 import { useIndex, useScopedJobIds, placeName } from "@/lib/lookups"
-import { releaseCargo } from "@/lib/customs"
+import { recordGateOut, releaseCargo } from "@/lib/customs"
 import { fmtDateTime, hoursUntil, relative, labelize } from "@/lib/format"
 import type { GatePass } from "@/lib/types"
 import { Guard, Can } from "@/components/erp/session"
@@ -55,18 +55,7 @@ function GatePasses() {
               variant="outline"
               onClick={(e) => {
                 e.stopPropagation()
-                run((p) => {
-                  mutate((d) => {
-                    const g = d.gate_passes.find((x) => x.id === r.id)!
-                    g.status = "USED"
-                    g.gate_out_at = nowISO()
-                    for (const c of d.containers.filter((x) => r.container_nos.includes(x.container_no))) {
-                      c.gate_out_at = g.gate_out_at
-                      c.status = "GATED_OUT"
-                    }
-                  }, { actor_id: p.user.id, action: "CUSTOMS.GATE_OUT", entity: "customs.gate_passes", entity_ref: r.gp_no })
-                  return null
-                }, "Gate-out recorded; port clock stopped")
+                run((p) => recordGateOut(r.id, p), "Gate-out recorded; port clock stopped")
               }}
             >
               Record gate-out

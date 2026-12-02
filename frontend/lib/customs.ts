@@ -140,3 +140,23 @@ export function jobCustoms(job: Job) {
   const db = getDB()
   return { gd: db.declarations.find((d) => d.job_id === job.id), payments: db.duty_payments.filter((x) => x.job_id === job.id), passes: db.gate_passes.filter((g) => g.job_id === job.id) }
 }
+
+/** FR-CUS-008: gate-out stops the port storage clock. Also called from the field app's offline queue. */
+export function recordGateOut(gpId: string, p: EffectivePermissions, opts: { offline?: boolean; clientId?: string } = {}) {
+  if (!p.capabilities.includes("customs.gate_pass.manage") && !p.capabilities.includes("field.port_gate")) return problem(403, "Forbidden", "Missing customs.gate_pass.manage.", "RBAC_CAPABILITY_MISSING")
+  const db = getDB()
+  if (opts.clientId && db.audit_events.some((e) => e.correlation_id === opts.clientId)) return null
+  const gp = db.gate_passes.find((x) => x.id === gpId)!
+  if (gp.status !== "ISSUED") return problem(409, "Already gated out", `${gp.gp_no} was used at ${gp.gate_out_at}.`, "IDEMPOTENCY_CONFLICT")
+  mutate((d) => {
+    const g = d.gate_passes.find((x) => x.id === gpId)!
+    g.status = "USED"
+    g.gate_out_at = nowISO()
+    g.captured_offline = !!opts.offline
+    for (const c of d.containers.filter((x) => gp.container_nos.includes(x.container_no))) {
+      c.gate_out_at = g.gate_out_at
+      c.status = "GATED_OUT"
+    }
+  }, { actor_id: p.user.id, action: "CUSTOMS.GATE_OUT", entity: "customs.gate_passes", entity_ref: gp.gp_no, after: { offline: !!opts.offline }, correlation_id: opts.clientId })
+  return null
+}
