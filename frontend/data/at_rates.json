@@ -1,0 +1,37 @@
+[
+  {
+    "importer_class": "COMMERCIAL",
+    "rate": 7.5,
+    "valid_from": "2026-07-01",
+    "valid_to": "2027-06-30",
+    "note": "Standard commercial imports (demo)"
+  },
+  {
+    "importer_class": "MANUFACTURER",
+    "rate": 2,
+    "valid_from": "2026-07-01",
+    "valid_to": "2027-06-30",
+    "note": "Manufacturing inputs (demo)"
+  },
+  {
+    "importer_class": "BONDED_EOU",
+    "rate": 0,
+    "valid_from": "2026-07-01",
+    "valid_to": "2027-06-30",
+    "note": "Bonded export-oriented units, under bond"
+  },
+  {
+    "importer_class": "FTZ",
+    "rate": 0,
+    "valid_from": "2026-07-01",
+    "valid_to": "2027-06-30",
+    "note": "Free trade zone units"
+  },
+  {
+    "importer_class": "SRO_EXEMPT",
+    "rate": 0,
+    "valid_from": "2026-07-01",
+    "valid_to": "2027-06-30",
+    "note": "Exempted by SRO"
+  }
+]

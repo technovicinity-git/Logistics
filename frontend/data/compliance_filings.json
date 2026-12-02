@@ -1,0 +1,57 @@
+[
+  {
+    "id": "7efcc92f-eab9-4b12-9141-5b7334eb8012",
+    "type": "MUSHAK_9_1",
+    "name": "Monthly VAT return (Mushak 9.1) — Nov 2026",
+    "period": "2026-11",
+    "due_date": "2026-12-15",
+    "filed_at": null,
+    "status": "DUE"
+  },
+  {
+    "id": "4ebd0f12-3ff6-474b-a406-6dd95cfae57f",
+    "type": "MUSHAK_9_1",
+    "name": "Monthly VAT return (Mushak 9.1) — Oct 2026",
+    "period": "2026-10",
+    "due_date": "2026-11-15",
+    "filed_at": "2026-11-12T08:30:00.000Z",
+    "status": "FILED"
+  },
+  {
+    "id": "f88f78b6-4d5a-446b-aaad-dc9eda3764d1",
+    "type": "OEMS_OVERDUE",
+    "name": "Bangladesh Bank OEMS — EXP overdue (4-month) report",
+    "period": "2026-Q4",
+    "due_date": "2026-12-10",
+    "filed_at": null,
+    "status": "DUE"
+  },
+  {
+    "id": "b2d296e5-fc7f-4baf-9ac5-4f536649fdb3",
+    "type": "INCOME_TAX",
+    "name": "Corporate income tax return FY2025-26 (Jul–Sep rebate window)",
+    "period": "FY2025-26",
+    "due_date": "2026-09-30",
+    "filed_at": "2026-09-22T05:00:00.000Z",
+    "status": "FILED",
+    "note": "Filed in Jul–Sep window: 5% early rebate (cap BDT 25,000)"
+  },
+  {
+    "id": "91e28043-95d6-48d0-8629-871b8a19567a",
+    "type": "BOND_AUDIT",
+    "name": "Bond licence renewal audit (2 of 3 years)",
+    "period": "2024-2027",
+    "due_date": "2027-06-30",
+    "filed_at": null,
+    "status": "UPCOMING"
+  },
+  {
+    "id": "e65ec8a6-5b92-4471-9150-b2f1ebebcf4f",
+    "type": "VDS_CERT",
+    "name": "VDS certificates (Mushak 6.6) to suppliers — Nov 2026",
+    "period": "2026-11",
+    "due_date": "2026-12-15",
+    "filed_at": null,
+    "status": "DUE"
+  }
+]

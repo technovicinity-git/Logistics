@@ -1,0 +1,50 @@
+[
+  {
+    "id": "983a54fc-105c-46d7-bea9-ec7b97b10f40",
+    "at": "2026-12-02T02:48:00.000Z",
+    "user_id": "9dc49fdb-16b6-4af2-8cd5-0de097857068",
+    "type": "AUTHZ_DENIED",
+    "detail": "403 SOD-03: attempted to approve own duty payment request",
+    "ip_address": "10.20.3.44"
+  },
+  {
+    "id": "212e0311-992e-46fc-aa16-6d420e987043",
+    "at": "2026-12-01T20:48:00.000Z",
+    "user_id": "da38f02c-f07a-45d3-9914-3eee7c0cc8b8",
+    "type": "MFA_CHALLENGE",
+    "detail": "TOTP step-up passed (RTGS approval > BDT 500,000)",
+    "ip_address": "10.20.1.12"
+  },
+  {
+    "id": "75bc7dfa-1507-4ea9-b170-722ee8ef777f",
+    "at": "2026-12-01T01:36:00.000Z",
+    "user_id": null,
+    "type": "LOGIN_FAILED",
+    "detail": "3 failed attempts for tania.akter@… — throttled 60 s",
+    "ip_address": "103.88.14.201"
+  },
+  {
+    "id": "b1c372ef-f1cc-4a7e-a6bb-e1555e2d46bb",
+    "at": "2026-11-30T01:36:00.000Z",
+    "user_id": "9228b9a8-aa9d-401e-b90f-089103174441",
+    "type": "ROLE_CHANGE",
+    "detail": "Approval ceiling raised for Branch Manager (CTG)",
+    "ip_address": "10.20.1.5"
+  },
+  {
+    "id": "d0533d4a-a349-4956-ba42-293944ee959b",
+    "at": "2026-11-18T04:00:00.000Z",
+    "user_id": "95e76c66-e1ef-4a73-a20c-45c255c30e07",
+    "type": "BREAK_GLASS",
+    "detail": "Break-glass elevated 2h — INC-2026-0311 (bank file reconciliation). Reviewed & signed off by Internal Audit.",
+    "ip_address": "10.20.1.2"
+  },
+  {
+    "id": "117dfe28-3987-47ec-b39d-f94ddea919e4",
+    "at": "2026-11-23T04:00:00.000Z",
+    "user_id": "9072f5c6-4fb1-4af1-b10e-64cdae994a13",
+    "type": "PDPA_PURGE",
+    "detail": "Biometric template purged for terminated employee EMP-0098",
+    "ip_address": "10.20.1.30"
+  }
+]

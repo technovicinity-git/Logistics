@@ -1,0 +1,372 @@
+[
+  {
+    "id": "269508a7-f32c-4825-b6d8-46b4abf68da3",
+    "job_id": "cd82c3cd-1b69-4149-b853-895383e6dda6",
+    "received_at": "2026-11-26T11:12:00.000Z",
+    "igm_no": "IGM-2026-5125",
+    "igm_line": 365,
+    "igm_packages": 1175,
+    "bl_packages": 1175,
+    "consignee_bin_match": true,
+    "igm_amendment_needed": false,
+    "do_checklist": [
+      "Original B/L or bank-endorsed copy",
+      "Carrier local charges paid",
+      "Container deposit / guarantee",
+      "Authority letter from consignee"
+    ],
+    "prearrival_fund": {
+      "duty_est_bdt": 1267034.3,
+      "do_charges_bdt": 13800,
+      "terminal_charges_bdt": 16500,
+      "total_bdt": 1297334.3,
+      "status": "DEPOSITED",
+      "requested_at": "2026-11-26T13:36:00.000Z"
+    }
+  },
+  {
+    "id": "07895250-eecc-4a22-92f3-b84ad9618f35",
+    "job_id": "71933f1c-9320-4cb6-8ff9-1eac8a6f0e78",
+    "received_at": "2026-10-29T16:00:00.000Z",
+    "igm_no": "IGM-2026-2968",
+    "igm_line": 138,
+    "igm_packages": 736,
+    "bl_packages": 736,
+    "consignee_bin_match": true,
+    "igm_amendment_needed": false,
+    "do_checklist": [
+      "Original B/L or bank-endorsed copy",
+      "Carrier local charges paid",
+      "Container deposit / guarantee",
+      "Authority letter from consignee"
+    ],
+    "prearrival_fund": {
+      "duty_est_bdt": 367189.44,
+      "do_charges_bdt": 13800,
+      "terminal_charges_bdt": 16500,
+      "total_bdt": 397489.44,
+      "status": "DEPOSITED",
+      "requested_at": "2026-10-29T18:24:00.000Z"
+    }
+  },
+  {
+    "id": "986f1386-8b06-4c17-b3b2-ddfc07ad1b8e",
+    "job_id": "1d5b52f4-19c9-48be-967b-19d3f5a09818",
+    "received_at": "2026-11-28T16:00:00.000Z",
+    "igm_no": "IGM-2026-3654",
+    "igm_line": 129,
+    "igm_packages": 163,
+    "bl_packages": 163,
+    "consignee_bin_match": true,
+    "igm_amendment_needed": false,
+    "do_checklist": [
+      "Original B/L or bank-endorsed copy",
+      "Carrier local charges paid",
+      "Container deposit / guarantee",
+      "Authority letter from consignee"
+    ],
+    "prearrival_fund": {
+      "duty_est_bdt": 1848699.24,
+      "do_charges_bdt": 13800,
+      "terminal_charges_bdt": 16500,
+      "total_bdt": 1878999.24,
+      "status": "DEPOSITED",
+      "requested_at": "2026-11-28T18:24:00.000Z"
+    }
+  },
+  {
+    "id": "23e8543d-f36c-4fad-b14d-a24cae03d8ee",
+    "job_id": "3f8dc019-8bc6-4cdf-bd22-8a4a2b925a0d",
+    "received_at": "2026-11-27T01:36:00.000Z",
+    "igm_no": "IGM-2026-1536",
+    "igm_line": 314,
+    "igm_packages": 898,
+    "bl_packages": 904,
+    "consignee_bin_match": true,
+    "igm_amendment_needed": true,
+    "do_checklist": [
+      "Original B/L or bank-endorsed copy",
+      "Carrier local charges paid",
+      "Container deposit / guarantee",
+      "Authority letter from consignee"
+    ],
+    "prearrival_fund": {
+      "duty_est_bdt": 6100486.66,
+      "do_charges_bdt": 27600,
+      "terminal_charges_bdt": 33000,
+      "total_bdt": 6161086.66,
+      "status": "REQUESTED",
+      "requested_at": "2026-11-27T04:00:00.000Z"
+    }
+  },
+  {
+    "id": "27fe1475-2194-42b9-ad28-13dbf39c5fd8",
+    "job_id": "080c3ea2-8470-4ba4-bb41-a13a3c79d6db",
+    "received_at": "2026-11-28T04:00:00.000Z",
+    "igm_no": "IGM-2026-3698",
+    "igm_line": 51,
+    "igm_packages": 31,
+    "bl_packages": 31,
+    "consignee_bin_match": true,
+    "igm_amendment_needed": false,
+    "do_checklist": [
+      "Original B/L or bank-endorsed copy",
+      "Carrier local charges paid",
+      "Container deposit / guarantee",
+      "Authority letter from consignee"
+    ],
+    "prearrival_fund": {
+      "duty_est_bdt": 411547.88,
+      "do_charges_bdt": 41400,
+      "terminal_charges_bdt": 49500,
+      "total_bdt": 502447.88,
+      "status": "DEPOSITED",
+      "requested_at": "2026-11-28T06:24:00.000Z"
+    }
+  },
+  {
+    "id": "8eafaa34-908d-46ff-ac85-5091756ccb83",
+    "job_id": "ce9e1555-0029-4c32-b592-d810338ea4d5",
+    "received_at": "2026-11-27T16:00:00.000Z",
+    "igm_no": "IGM-2026-2474",
+    "igm_line": 174,
+    "igm_packages": 73,
+    "bl_packages": 73,
+    "consignee_bin_match": true,
+    "igm_amendment_needed": false,
+    "do_checklist": [
+      "Original B/L or bank-endorsed copy",
+      "Carrier local charges paid",
+      "Container deposit / guarantee",
+      "Authority letter from consignee"
+    ],
+    "prearrival_fund": {
+      "duty_est_bdt": 1370459,
+      "do_charges_bdt": 13800,
+      "terminal_charges_bdt": 16500,
+      "total_bdt": 1400759,
+      "status": "DEPOSITED",
+      "requested_at": "2026-11-27T18:24:00.000Z"
+    }
+  },
+  {
+    "id": "8b31e05e-98ac-4162-a424-f0f47c93f1ab",
+    "job_id": "ba654668-6b37-4226-8138-40d78d5b682e",
+    "received_at": "2026-11-21T16:00:00.000Z",
+    "igm_no": "IGM-2026-4844",
+    "igm_line": 273,
+    "igm_packages": 1726,
+    "bl_packages": 1726,
+    "consignee_bin_match": true,
+    "igm_amendment_needed": false,
+    "do_checklist": [
+      "Original B/L or bank-endorsed copy",
+      "Carrier local charges paid",
+      "Container deposit / guarantee",
+      "Authority letter from consignee"
+    ],
+    "prearrival_fund": {
+      "duty_est_bdt": 2758338.23,
+      "do_charges_bdt": 27600,
+      "terminal_charges_bdt": 33000,
+      "total_bdt": 2818938.23,
+      "status": "DEPOSITED",
+      "requested_at": "2026-11-21T18:24:00.000Z"
+    }
+  },
+  {
+    "id": "4d6d4ca6-1d23-46e5-b618-aa38f17ee9d8",
+    "job_id": "e0915124-d26c-4525-a532-fddb59fa2394",
+    "received_at": "2026-11-17T16:00:00.000Z",
+    "igm_no": "IGM-2026-7452",
+    "igm_line": 117,
+    "igm_packages": 1848,
+    "bl_packages": 1848,
+    "consignee_bin_match": true,
+    "igm_amendment_needed": false,
+    "do_checklist": [
+      "Original B/L or bank-endorsed copy",
+      "Carrier local charges paid",
+      "Container deposit / guarantee",
+      "Authority letter from consignee"
+    ],
+    "prearrival_fund": {
+      "duty_est_bdt": 3905215.41,
+      "do_charges_bdt": 27600,
+      "terminal_charges_bdt": 33000,
+      "total_bdt": 3965815.41,
+      "status": "DEPOSITED",
+      "requested_at": "2026-11-17T18:24:00.000Z"
+    }
+  },
+  {
+    "id": "0249d690-4034-4ee4-8a68-e2b949cc6383",
+    "job_id": "9c015afa-db31-4b3a-9b73-3eec22481259",
+    "received_at": null,
+    "igm_no": null,
+    "igm_line": null,
+    "igm_packages": null,
+    "bl_packages": 2934,
+    "consignee_bin_match": null,
+    "igm_amendment_needed": false,
+    "do_checklist": [],
+    "prearrival_fund": {
+      "duty_est_bdt": 4207236,
+      "do_charges_bdt": 41400,
+      "terminal_charges_bdt": 49500,
+      "total_bdt": 4298136,
+      "status": "NOT_REQUESTED",
+      "requested_at": null
+    }
+  },
+  {
+    "id": "82d8b425-9381-46e8-a771-70d51c637acb",
+    "job_id": "c8f59ff7-a0e8-439c-833d-e89ac0aef6cc",
+    "received_at": "2026-11-25T16:00:00.000Z",
+    "igm_no": "IGM-2026-2581",
+    "igm_line": 150,
+    "igm_packages": 446,
+    "bl_packages": 446,
+    "consignee_bin_match": true,
+    "igm_amendment_needed": false,
+    "do_checklist": [
+      "Original B/L or bank-endorsed copy",
+      "Carrier local charges paid",
+      "Container deposit / guarantee",
+      "Authority letter from consignee"
+    ],
+    "prearrival_fund": {
+      "duty_est_bdt": 0,
+      "do_charges_bdt": 13800,
+      "terminal_charges_bdt": 16500,
+      "total_bdt": 30300,
+      "status": "DEPOSITED",
+      "requested_at": "2026-11-25T18:24:00.000Z"
+    }
+  },
+  {
+    "id": "312939d1-1e60-441c-b28b-68467338cabe",
+    "job_id": "1d5202e8-378b-46f6-a333-1f853f726865",
+    "received_at": "2026-09-27T16:00:00.000Z",
+    "igm_no": "IGM-2026-3183",
+    "igm_line": 208,
+    "igm_packages": 1713,
+    "bl_packages": 1713,
+    "consignee_bin_match": true,
+    "igm_amendment_needed": false,
+    "do_checklist": [
+      "Original B/L or bank-endorsed copy",
+      "Carrier local charges paid",
+      "Container deposit / guarantee",
+      "Authority letter from consignee"
+    ],
+    "prearrival_fund": {
+      "duty_est_bdt": 4555002.89,
+      "do_charges_bdt": 41400,
+      "terminal_charges_bdt": 49500,
+      "total_bdt": 4645902.89,
+      "status": "DEPOSITED",
+      "requested_at": "2026-09-27T18:24:00.000Z"
+    }
+  },
+  {
+    "id": "e25dab50-78f0-4fd6-9f5b-39bad62ebdfa",
+    "job_id": "97343ff5-a170-48a7-8f56-d88015398fba",
+    "received_at": "2026-11-24T16:00:00.000Z",
+    "igm_no": "IGM-2026-3938",
+    "igm_line": 233,
+    "igm_packages": 1362,
+    "bl_packages": 1362,
+    "consignee_bin_match": true,
+    "igm_amendment_needed": false,
+    "do_checklist": [
+      "Original B/L or bank-endorsed copy",
+      "Carrier local charges paid",
+      "Container deposit / guarantee",
+      "Authority letter from consignee"
+    ],
+    "prearrival_fund": {
+      "duty_est_bdt": 5272337.36,
+      "do_charges_bdt": 27600,
+      "terminal_charges_bdt": 33000,
+      "total_bdt": 5332937.36,
+      "status": "DEPOSITED",
+      "requested_at": "2026-11-24T18:24:00.000Z"
+    }
+  },
+  {
+    "id": "f6033cd8-4079-498e-b3d9-8f8e150b1cf1",
+    "job_id": "ce92379b-3815-4614-a973-619a9f255f2c",
+    "received_at": "2026-11-14T16:00:00.000Z",
+    "igm_no": "IGM-2026-6371",
+    "igm_line": 320,
+    "igm_packages": 684,
+    "bl_packages": 684,
+    "consignee_bin_match": true,
+    "igm_amendment_needed": false,
+    "do_checklist": [
+      "Original B/L or bank-endorsed copy",
+      "Carrier local charges paid",
+      "Container deposit / guarantee",
+      "Authority letter from consignee"
+    ],
+    "prearrival_fund": {
+      "duty_est_bdt": 1748955.72,
+      "do_charges_bdt": 13800,
+      "terminal_charges_bdt": 16500,
+      "total_bdt": 1779255.72,
+      "status": "DEPOSITED",
+      "requested_at": "2026-11-14T18:24:00.000Z"
+    }
+  },
+  {
+    "id": "a998dc00-e04a-4774-9081-850c857e2a94",
+    "job_id": "959b3eed-777e-40dc-912d-5979ac19eda5",
+    "received_at": "2026-10-06T16:00:00.000Z",
+    "igm_no": "IGM-2026-6479",
+    "igm_line": 125,
+    "igm_packages": 99,
+    "bl_packages": 99,
+    "consignee_bin_match": true,
+    "igm_amendment_needed": false,
+    "do_checklist": [
+      "Original B/L or bank-endorsed copy",
+      "Carrier local charges paid",
+      "Container deposit / guarantee",
+      "Authority letter from consignee"
+    ],
+    "prearrival_fund": {
+      "duty_est_bdt": 1050521.97,
+      "do_charges_bdt": 13800,
+      "terminal_charges_bdt": 16500,
+      "total_bdt": 1080821.97,
+      "status": "DEPOSITED",
+      "requested_at": "2026-10-06T18:24:00.000Z"
+    }
+  },
+  {
+    "id": "3560b7a3-49f3-4eec-98de-544b39b861c7",
+    "job_id": "84a64cb9-f1b1-414d-b944-6c8eecbce0e7",
+    "received_at": "2026-11-25T13:36:00.000Z",
+    "igm_no": "IGM-2026-5581",
+    "igm_line": 212,
+    "igm_packages": 333,
+    "bl_packages": 333,
+    "consignee_bin_match": true,
+    "igm_amendment_needed": false,
+    "do_checklist": [
+      "Original B/L or bank-endorsed copy",
+      "Carrier local charges paid",
+      "Container deposit / guarantee",
+      "Authority letter from consignee"
+    ],
+    "prearrival_fund": {
+      "duty_est_bdt": 3465562.99,
+      "do_charges_bdt": 13800,
+      "terminal_charges_bdt": 16500,
+      "total_bdt": 3495862.99,
+      "status": "REQUESTED",
+      "requested_at": "2026-11-25T16:00:00.000Z"
+    }
+  }
+]

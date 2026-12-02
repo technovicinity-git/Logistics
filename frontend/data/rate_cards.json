@@ -1,0 +1,277 @@
+[
+  {
+    "id": "d3f6d830-9474-4422-8c36-73643024eebb",
+    "vendor_id": "59815839-a8c9-4825-936f-385857d69ecd",
+    "type": "OCEAN_FREIGHT",
+    "origin": "CNSHA",
+    "destination": "BDCGP",
+    "unit": "20GP",
+    "currency": "USD",
+    "rate": 950,
+    "surcharges": [
+      {
+        "code": "BAF",
+        "amount": 120
+      },
+      {
+        "code": "THC",
+        "amount": 85
+      }
+    ],
+    "free_days": 14,
+    "valid_from": "2026-10-01",
+    "valid_to": "2027-01-31"
+  },
+  {
+    "id": "54ab02a0-cab8-409c-a98a-9322a8c8faa9",
+    "vendor_id": "59815839-a8c9-4825-936f-385857d69ecd",
+    "type": "OCEAN_FREIGHT",
+    "origin": "CNSHA",
+    "destination": "BDCGP",
+    "unit": "40HC",
+    "currency": "USD",
+    "rate": 1650,
+    "surcharges": [
+      {
+        "code": "BAF",
+        "amount": 220
+      },
+      {
+        "code": "THC",
+        "amount": 130
+      }
+    ],
+    "free_days": 14,
+    "valid_from": "2026-10-01",
+    "valid_to": "2027-01-31"
+  },
+  {
+    "id": "bbe3b2fd-db75-4ce5-bf52-4d275eceb5f0",
+    "vendor_id": "4a1488e5-98a9-4fd7-8979-2cca70f8c1a3",
+    "type": "OCEAN_FREIGHT",
+    "origin": "CNTSN",
+    "destination": "BDCGP",
+    "unit": "20GP",
+    "currency": "USD",
+    "rate": 1020,
+    "surcharges": [
+      {
+        "code": "BAF",
+        "amount": 125
+      },
+      {
+        "code": "CAF",
+        "amount": 40
+      }
+    ],
+    "free_days": 10,
+    "valid_from": "2026-10-01",
+    "valid_to": "2027-01-31"
+  },
+  {
+    "id": "fdda8149-9d84-49ff-b1a2-87d9359fea91",
+    "vendor_id": "4a1488e5-98a9-4fd7-8979-2cca70f8c1a3",
+    "type": "OCEAN_FREIGHT",
+    "origin": "AUMEL",
+    "destination": "BDCGP",
+    "unit": "40RF",
+    "currency": "USD",
+    "rate": 3700,
+    "surcharges": [
+      {
+        "code": "BAF",
+        "amount": 380
+      },
+      {
+        "code": "Reefer surcharge",
+        "amount": 450
+      }
+    ],
+    "free_days": 4,
+    "valid_from": "2026-12-01",
+    "valid_to": "2026-12-31"
+  },
+  {
+    "id": "aa568417-59cf-47c9-883f-2c7c60721932",
+    "vendor_id": "55e5fa42-1214-4d84-afab-eb7dbb2cc8bd",
+    "type": "OCEAN_FREIGHT",
+    "origin": "SGSIN",
+    "destination": "BDCGP",
+    "unit": "LCL/CBM",
+    "currency": "USD",
+    "rate": 58,
+    "surcharges": [
+      {
+        "code": "CFS",
+        "amount": 18
+      }
+    ],
+    "free_days": 7,
+    "valid_from": "2026-10-01",
+    "valid_to": "2027-01-31"
+  },
+  {
+    "id": "03e8a508-31e5-48b4-91fe-a0cf5afce863",
+    "vendor_id": "55e5fa42-1214-4d84-afab-eb7dbb2cc8bd",
+    "type": "OCEAN_FREIGHT",
+    "origin": "BDCGP",
+    "destination": "DEHAM",
+    "unit": "40HC",
+    "currency": "USD",
+    "rate": 2450,
+    "surcharges": [
+      {
+        "code": "BAF",
+        "amount": 310
+      },
+      {
+        "code": "B/L fee",
+        "amount": 60
+      }
+    ],
+    "free_days": 14,
+    "valid_from": "2026-10-01",
+    "valid_to": "2027-01-31"
+  },
+  {
+    "id": "454f97ec-81dc-4533-bc1d-08c5ef1c01f4",
+    "vendor_id": "e1ac6752-95fb-4b0a-a3a8-c83cff86db63",
+    "type": "AIR_FREIGHT",
+    "origin": "INBOM",
+    "destination": "BDDAC",
+    "unit": "per kg (+100)",
+    "currency": "USD",
+    "rate": 2.1,
+    "surcharges": [
+      {
+        "code": "FSC",
+        "amount": 0.45
+      },
+      {
+        "code": "SSC",
+        "amount": 0.12
+      }
+    ],
+    "free_days": null,
+    "valid_from": "2026-10-01",
+    "valid_to": "2027-01-31"
+  },
+  {
+    "id": "5c1023aa-8ee3-42e9-bbc1-1e8b2d8e7568",
+    "vendor_id": "06df0f7b-5a32-49d4-a5d1-0e4f3375472a",
+    "type": "AIR_FREIGHT",
+    "origin": "BDDAC",
+    "destination": "GBLHR",
+    "unit": "per kg (+500)",
+    "currency": "USD",
+    "rate": 3.05,
+    "surcharges": [
+      {
+        "code": "FSC",
+        "amount": 0.6
+      }
+    ],
+    "free_days": null,
+    "valid_from": "2026-10-01",
+    "valid_to": "2027-01-31"
+  },
+  {
+    "id": "b8555a85-e53f-40b6-a9d1-a0e49e9d8b61",
+    "vendor_id": "a75fd2ca-ca09-40ce-90f4-2b6895137076",
+    "type": "TRUCKING",
+    "origin": "Chattogram Port",
+    "destination": "Dhaka (Gazipur)",
+    "unit": "40' prime mover",
+    "currency": "BDT",
+    "rate": 32000,
+    "surcharges": [
+      {
+        "code": "Night halt",
+        "amount": 2500
+      }
+    ],
+    "free_days": null,
+    "valid_from": "2026-10-01",
+    "valid_to": "2027-01-31"
+  },
+  {
+    "id": "a214cfe9-ac43-4b5a-a1b6-a24e3627dacf",
+    "vendor_id": "a75fd2ca-ca09-40ce-90f4-2b6895137076",
+    "type": "TRUCKING",
+    "origin": "Chattogram Port",
+    "destination": "Sitakunda / Mirsharai",
+    "unit": "40' prime mover",
+    "currency": "BDT",
+    "rate": 24500,
+    "surcharges": [],
+    "free_days": null,
+    "valid_from": "2026-10-01",
+    "valid_to": "2027-01-31"
+  },
+  {
+    "id": "be05f7ca-b871-42a2-83ef-e621a519e04c",
+    "vendor_id": "ed3d6daf-2022-4fae-9b37-0892a4c066b1",
+    "type": "TRUCKING",
+    "origin": "HSIA Cargo Village",
+    "destination": "Dhaka city",
+    "unit": "7.5 t covered van",
+    "currency": "BDT",
+    "rate": 9500,
+    "surcharges": [],
+    "free_days": null,
+    "valid_from": "2026-10-01",
+    "valid_to": "2027-01-31"
+  },
+  {
+    "id": "6fed38f4-09c1-4547-a49a-8ffe6d076c61",
+    "vendor_id": "30a995de-25da-4f9c-af27-388bfc3eb5c7",
+    "type": "TRUCKING",
+    "origin": "Benapole",
+    "destination": "Jashore / Khulna",
+    "unit": "15 t truck",
+    "currency": "BDT",
+    "rate": 14500,
+    "surcharges": [
+      {
+        "code": "Ferry",
+        "amount": 1200
+      }
+    ],
+    "free_days": null,
+    "valid_from": "2026-10-01",
+    "valid_to": "2027-01-31"
+  },
+  {
+    "id": "be8c0c72-ed3b-4e87-8ed2-d213bfc0880a",
+    "vendor_id": "bf47d1ac-3311-4fc8-8283-e3411eb16997",
+    "type": "CFS",
+    "origin": "Chattogram",
+    "destination": "—",
+    "unit": "per TEU",
+    "currency": "BDT",
+    "rate": 8200,
+    "surcharges": [
+      {
+        "code": "Stuffing",
+        "amount": 3500
+      }
+    ],
+    "free_days": null,
+    "valid_from": "2026-10-01",
+    "valid_to": "2027-01-31"
+  },
+  {
+    "id": "1580c3e5-6c5f-46e7-ad5c-499dcf17dc7b",
+    "vendor_id": "ba144c83-0706-4439-a72c-517b3cabf89d",
+    "type": "CFS",
+    "origin": "Chattogram",
+    "destination": "—",
+    "unit": "empty depot lift-on/off",
+    "currency": "BDT",
+    "rate": 2800,
+    "surcharges": [],
+    "free_days": null,
+    "valid_from": "2026-10-01",
+    "valid_to": "2027-01-31"
+  }
+]

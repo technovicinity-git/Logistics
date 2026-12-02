@@ -1,0 +1,245 @@
+[
+  {
+    "id": "a552972b-2002-4584-ae92-9deb8c68be81",
+    "vehicle_id": "d9e561e5-c652-449e-9313-4b42025dada5",
+    "date": "2026-11-29",
+    "litres": 136,
+    "amount_bdt": 15504,
+    "km_since_last": 472,
+    "kmpl": 3.47
+  },
+  {
+    "id": "1b020573-8142-4d32-bbc9-0cc1fbf191a8",
+    "vehicle_id": "d9e561e5-c652-449e-9313-4b42025dada5",
+    "date": "2026-11-22",
+    "litres": 195,
+    "amount_bdt": 22230,
+    "km_since_last": 708,
+    "kmpl": 3.63
+  },
+  {
+    "id": "de8816ee-1a5a-4f6f-9e9c-32c83ae14f0f",
+    "vehicle_id": "d9e561e5-c652-449e-9313-4b42025dada5",
+    "date": "2026-11-11",
+    "litres": 236,
+    "amount_bdt": 26904,
+    "km_since_last": 605,
+    "kmpl": 2.56
+  },
+  {
+    "id": "8de890fa-58be-4ac3-b206-728c185472da",
+    "vehicle_id": "c0073b59-eb91-4539-a936-b8b1cfd34d4d",
+    "date": "2026-11-30",
+    "litres": 149,
+    "amount_bdt": 16986,
+    "km_since_last": 576,
+    "kmpl": 3.87
+  },
+  {
+    "id": "146f47c2-8c1c-4bf7-bb86-9edbdaf3815a",
+    "vehicle_id": "c0073b59-eb91-4539-a936-b8b1cfd34d4d",
+    "date": "2026-11-21",
+    "litres": 207,
+    "amount_bdt": 23598,
+    "km_since_last": 874,
+    "kmpl": 4.22
+  },
+  {
+    "id": "d5ec7ea5-a754-4f4e-b65f-86bac870b54e",
+    "vehicle_id": "c0073b59-eb91-4539-a936-b8b1cfd34d4d",
+    "date": "2026-11-12",
+    "litres": 230,
+    "amount_bdt": 26220,
+    "km_since_last": 1112,
+    "kmpl": 4.83
+  },
+  {
+    "id": "6a7a0918-a625-4964-a095-e6093db2f4e7",
+    "vehicle_id": "0dfd6601-5bd6-4a09-b745-cd7ac6110992",
+    "date": "2026-12-02",
+    "litres": 175,
+    "amount_bdt": 19950,
+    "km_since_last": 873,
+    "kmpl": 4.99
+  },
+  {
+    "id": "c7b6e977-bc40-458b-b76e-01690dc800aa",
+    "vehicle_id": "0dfd6601-5bd6-4a09-b745-cd7ac6110992",
+    "date": "2026-11-21",
+    "litres": 243,
+    "amount_bdt": 27702,
+    "km_since_last": 974,
+    "kmpl": 4.01
+  },
+  {
+    "id": "4e055674-0f90-4046-b34c-db0e7cc622a6",
+    "vehicle_id": "0dfd6601-5bd6-4a09-b745-cd7ac6110992",
+    "date": "2026-11-13",
+    "litres": 207,
+    "amount_bdt": 23598,
+    "km_since_last": 500,
+    "kmpl": 2.42
+  },
+  {
+    "id": "48064599-a71e-4cd8-b3a0-a4cd458ab3f7",
+    "vehicle_id": "29569474-328e-430b-94ec-71bc35b1ceb9",
+    "date": "2026-12-02",
+    "litres": 110,
+    "amount_bdt": 12540,
+    "km_since_last": 365,
+    "kmpl": 3.32
+  },
+  {
+    "id": "49087c0c-0821-436f-a125-26989371b16c",
+    "vehicle_id": "29569474-328e-430b-94ec-71bc35b1ceb9",
+    "date": "2026-11-22",
+    "litres": 104,
+    "amount_bdt": 11856,
+    "km_since_last": 475,
+    "kmpl": 4.57
+  },
+  {
+    "id": "e193639e-d9b1-4499-8524-9190d72b960c",
+    "vehicle_id": "29569474-328e-430b-94ec-71bc35b1ceb9",
+    "date": "2026-11-13",
+    "litres": 132,
+    "amount_bdt": 15048,
+    "km_since_last": 427,
+    "kmpl": 3.23
+  },
+  {
+    "id": "b1cb51a7-e614-4609-b49b-a53cb1589527",
+    "vehicle_id": "41d5601f-70d8-4e72-b584-0d06bab11900",
+    "date": "2026-12-02",
+    "litres": 196,
+    "amount_bdt": 22344,
+    "km_since_last": 596,
+    "kmpl": 3.04
+  },
+  {
+    "id": "cc80443d-6d2f-4c9c-bad5-be2513213182",
+    "vehicle_id": "41d5601f-70d8-4e72-b584-0d06bab11900",
+    "date": "2026-11-22",
+    "litres": 137,
+    "amount_bdt": 15618,
+    "km_since_last": 596,
+    "kmpl": 4.35
+  },
+  {
+    "id": "5f258161-15f2-404e-b983-e6db38a0e422",
+    "vehicle_id": "41d5601f-70d8-4e72-b584-0d06bab11900",
+    "date": "2026-11-14",
+    "litres": 108,
+    "amount_bdt": 12312,
+    "km_since_last": 331,
+    "kmpl": 3.06
+  },
+  {
+    "id": "9f9e380a-6219-4195-be0c-158550f4d252",
+    "vehicle_id": "e381b510-14e2-4b3f-82b9-994cf4bec4a9",
+    "date": "2026-11-29",
+    "litres": 92,
+    "amount_bdt": 10488,
+    "km_since_last": 451,
+    "kmpl": 4.9
+  },
+  {
+    "id": "f0dec915-139e-40b6-917c-39adc06a88ec",
+    "vehicle_id": "e381b510-14e2-4b3f-82b9-994cf4bec4a9",
+    "date": "2026-11-23",
+    "litres": 159,
+    "amount_bdt": 18126,
+    "km_since_last": 546,
+    "kmpl": 3.43
+  },
+  {
+    "id": "279f74e2-3aca-4084-be08-d31cd3841cc1",
+    "vehicle_id": "e381b510-14e2-4b3f-82b9-994cf4bec4a9",
+    "date": "2026-11-11",
+    "litres": 213,
+    "amount_bdt": 24282,
+    "km_since_last": 563,
+    "kmpl": 2.64
+  },
+  {
+    "id": "c4658845-5b51-4699-82be-8adfc86e8ce6",
+    "vehicle_id": "fbe4bb71-87ee-4da2-a0dd-11722c55a5ff",
+    "date": "2026-11-30",
+    "litres": 221,
+    "amount_bdt": 25194,
+    "km_since_last": 870,
+    "kmpl": 3.94
+  },
+  {
+    "id": "4f03c416-c501-4bed-8491-e335c9b8f38c",
+    "vehicle_id": "fbe4bb71-87ee-4da2-a0dd-11722c55a5ff",
+    "date": "2026-11-21",
+    "litres": 249,
+    "amount_bdt": 28386,
+    "km_since_last": 1099,
+    "kmpl": 4.41
+  },
+  {
+    "id": "4bb506ef-c87c-486a-a44d-d718a19f0c9c",
+    "vehicle_id": "fbe4bb71-87ee-4da2-a0dd-11722c55a5ff",
+    "date": "2026-11-14",
+    "litres": 117,
+    "amount_bdt": 13338,
+    "km_since_last": 444,
+    "kmpl": 3.79
+  },
+  {
+    "id": "c4e93704-793c-425b-9f1e-b05686bf8af3",
+    "vehicle_id": "ddba5348-a0b7-4ff2-ba47-ec452e051c11",
+    "date": "2026-12-01",
+    "litres": 202,
+    "amount_bdt": 23028,
+    "km_since_last": 919,
+    "kmpl": 4.55
+  },
+  {
+    "id": "e984fd50-c4f6-473a-8b91-c8097c0e1643",
+    "vehicle_id": "ddba5348-a0b7-4ff2-ba47-ec452e051c11",
+    "date": "2026-11-20",
+    "litres": 160,
+    "amount_bdt": 18240,
+    "km_since_last": 471,
+    "kmpl": 2.94
+  },
+  {
+    "id": "b5d2cd25-e06e-41f9-8250-15542b9f13eb",
+    "vehicle_id": "ddba5348-a0b7-4ff2-ba47-ec452e051c11",
+    "date": "2026-11-13",
+    "litres": 194,
+    "amount_bdt": 22116,
+    "km_since_last": 820,
+    "kmpl": 4.23
+  },
+  {
+    "id": "cd487f82-b5cc-4099-88fc-509c0f66846d",
+    "vehicle_id": "7cba1e04-02a0-4913-b11f-4d77507bc321",
+    "date": "2026-11-29",
+    "litres": 135,
+    "amount_bdt": 15390,
+    "km_since_last": 374,
+    "kmpl": 2.77
+  },
+  {
+    "id": "90b8f530-539e-4dc7-913c-e0399f52c4f8",
+    "vehicle_id": "7cba1e04-02a0-4913-b11f-4d77507bc321",
+    "date": "2026-11-21",
+    "litres": 223,
+    "amount_bdt": 25422,
+    "km_since_last": 895,
+    "kmpl": 4.01
+  },
+  {
+    "id": "c4066cbf-7ce6-4d4e-84c4-443b0bd2dc6c",
+    "vehicle_id": "7cba1e04-02a0-4913-b11f-4d77507bc321",
+    "date": "2026-11-12",
+    "litres": 121,
+    "amount_bdt": 13794,
+    "km_since_last": 429,
+    "kmpl": 3.55
+  }
+]

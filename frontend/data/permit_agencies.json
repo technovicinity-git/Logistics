@@ -1,0 +1,42 @@
+[
+  {
+    "code": "BSTI",
+    "name": "Bangladesh Standards and Testing Institution",
+    "typical": "Import/quality certificate (mandatory product list)"
+  },
+  {
+    "code": "DGDA",
+    "name": "Directorate General of Drug Administration",
+    "typical": "Block List / Indent approval / Form 10A"
+  },
+  {
+    "code": "DOE",
+    "name": "Department of Environment",
+    "typical": "Environmental clearance"
+  },
+  {
+    "code": "DAE",
+    "name": "Department of Agricultural Extension (Plant Quarantine)",
+    "typical": "Phytosanitary import permit / release"
+  },
+  {
+    "code": "EPB",
+    "name": "Export Promotion Bureau",
+    "typical": "Certificate of Origin (GSP / non-preferential)"
+  },
+  {
+    "code": "BEZA",
+    "name": "Bangladesh Economic Zones Authority",
+    "typical": "Import permit for EZ units"
+  },
+  {
+    "code": "BEPZA",
+    "name": "Bangladesh Export Processing Zones Authority",
+    "typical": "Import/export permit for EPZ units"
+  },
+  {
+    "code": "DOEX",
+    "name": "Department of Explosives",
+    "typical": "Licence for hazardous / explosive goods"
+  }
+]

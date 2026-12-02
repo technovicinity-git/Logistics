@@ -1,0 +1,127 @@
+[
+  {
+    "locode": "CNSHA",
+    "name": "Shanghai",
+    "country": "China"
+  },
+  {
+    "locode": "CNTSN",
+    "name": "Tianjin",
+    "country": "China"
+  },
+  {
+    "locode": "CNNGB",
+    "name": "Ningbo",
+    "country": "China"
+  },
+  {
+    "locode": "CNCAN",
+    "name": "Guangzhou",
+    "country": "China"
+  },
+  {
+    "locode": "CNTAO",
+    "name": "Qingdao",
+    "country": "China"
+  },
+  {
+    "locode": "HKHKG",
+    "name": "Hong Kong",
+    "country": "Hong Kong"
+  },
+  {
+    "locode": "SGSIN",
+    "name": "Singapore",
+    "country": "Singapore"
+  },
+  {
+    "locode": "MYPKG",
+    "name": "Port Klang",
+    "country": "Malaysia"
+  },
+  {
+    "locode": "INBOM",
+    "name": "Mumbai",
+    "country": "India"
+  },
+  {
+    "locode": "INNSA",
+    "name": "Nhava Sheva",
+    "country": "India"
+  },
+  {
+    "locode": "INCCU",
+    "name": "Kolkata (Petrapole)",
+    "country": "India"
+  },
+  {
+    "locode": "DEHAM",
+    "name": "Hamburg",
+    "country": "Germany"
+  },
+  {
+    "locode": "NLRTM",
+    "name": "Rotterdam",
+    "country": "Netherlands"
+  },
+  {
+    "locode": "ESBCN",
+    "name": "Barcelona",
+    "country": "Spain"
+  },
+  {
+    "locode": "GBLHR",
+    "name": "London Heathrow",
+    "country": "United Kingdom"
+  },
+  {
+    "locode": "USNYC",
+    "name": "New York",
+    "country": "United States"
+  },
+  {
+    "locode": "AUMEL",
+    "name": "Melbourne",
+    "country": "Australia"
+  },
+  {
+    "locode": "NZAKL",
+    "name": "Auckland",
+    "country": "New Zealand"
+  },
+  {
+    "locode": "SAJED",
+    "name": "Jeddah",
+    "country": "Saudi Arabia"
+  },
+  {
+    "locode": "BRSSZ",
+    "name": "Santos",
+    "country": "Brazil"
+  },
+  {
+    "locode": "BDCGP",
+    "name": "Chattogram Port",
+    "country": "Bangladesh"
+  },
+  {
+    "locode": "BDKICD",
+    "name": "Kamalapur ICD, Dhaka",
+    "country": "Bangladesh"
+  },
+  {
+    "locode": "BDBEN",
+    "name": "Benapole Land Port",
+    "country": "Bangladesh"
+  },
+  {
+    "locode": "BDDAC",
+    "name": "HSIA Cargo Village, Dhaka",
+    "country": "Bangladesh"
+  },
+  {
+    "locode": "BDMGL",
+    "name": "Mongla Port",
+    "country": "Bangladesh"
+  }
+]

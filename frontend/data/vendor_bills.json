@@ -1,0 +1,466 @@
+[
+  {
+    "id": "a5931eb8-9267-47c3-a0a7-75bf7dac3c6a",
+    "bill_no": "VB-2026-0061",
+    "vendor_id": "a75fd2ca-ca09-40ce-90f4-2b6895137076",
+    "vendor_ref": "RTA/954",
+    "job_id": "71933f1c-9320-4cb6-8ff9-1eac8a6f0e78",
+    "trip_ids": [
+      "c11965c5-1750-4312-bee9-982fe337c0c7"
+    ],
+    "description": "Trip hire charges",
+    "amount_bdt": 28500,
+    "tds_bdt": 1425,
+    "vds_bdt": 2850,
+    "net_payable_bdt": 24225,
+    "match": {
+      "rate_card": true,
+      "execution": true,
+      "bill": true
+    },
+    "status": "VERIFIED",
+    "prepared_by": "77007fa1-79be-4596-9693-620b1fa15000",
+    "prepared_at": "2026-11-30T04:00:00.000Z",
+    "approved_by": null,
+    "voucher_no": null,
+    "received_at": "2026-11-28T04:00:00.000Z"
+  },
+  {
+    "id": "29b4eccd-b7f3-4391-95cb-b60a872f19b8",
+    "bill_no": "VB-2026-0062",
+    "vendor_id": "4a1488e5-98a9-4fd7-8979-2cca70f8c1a3",
+    "vendor_ref": "ICX-LC-7827",
+    "job_id": "71933f1c-9320-4cb6-8ff9-1eac8a6f0e78",
+    "trip_ids": [],
+    "description": "DO & local charges",
+    "amount_bdt": 13800,
+    "tds_bdt": 0,
+    "vds_bdt": 0,
+    "net_payable_bdt": 13800,
+    "match": {
+      "rate_card": true,
+      "execution": true,
+      "bill": true
+    },
+    "status": "PAID",
+    "prepared_by": "fa71d367-3b13-46fe-97bc-ea1017d2559d",
+    "prepared_at": "2026-11-03T04:00:00.000Z",
+    "approved_by": "da38f02c-f07a-45d3-9914-3eee7c0cc8b8",
+    "voucher_no": "PV-2026-0362",
+    "received_at": "2026-11-03T04:00:00.000Z"
+  },
+  {
+    "id": "4bae6bcb-1d20-4955-881a-ab34078b996a",
+    "bill_no": "VB-2026-0063",
+    "vendor_id": "a75fd2ca-ca09-40ce-90f4-2b6895137076",
+    "vendor_ref": "RTA/380",
+    "job_id": "42e8110c-e7fa-4740-b774-daec4fc8b904",
+    "trip_ids": [
+      "546b4761-4669-49a8-853c-2f2396ad0985",
+      "eb686448-6797-4031-99d8-b3792e404b34"
+    ],
+    "description": "Trip hire charges",
+    "amount_bdt": 57000,
+    "tds_bdt": 2850,
+    "vds_bdt": 5700,
+    "net_payable_bdt": 48450,
+    "match": {
+      "rate_card": true,
+      "execution": true,
+      "bill": true
+    },
+    "status": "APPROVED",
+    "prepared_by": "77007fa1-79be-4596-9693-620b1fa15000",
+    "prepared_at": "2026-12-01T04:00:00.000Z",
+    "approved_by": "da38f02c-f07a-45d3-9914-3eee7c0cc8b8",
+    "voucher_no": null,
+    "received_at": "2026-11-27T04:00:00.000Z"
+  },
+  {
+    "id": "d8916f38-5583-44a0-b30d-ced8a039ba8d",
+    "bill_no": "VB-2026-0064",
+    "vendor_id": "ed3d6daf-2022-4fae-9b37-0892a4c066b1",
+    "vendor_ref": "SGC/717",
+    "job_id": "d66750eb-daa1-4f22-b6e7-1cce0db50256",
+    "trip_ids": [
+      "1a41f92c-6386-40d5-a231-6c5c395926bf"
+    ],
+    "description": "Trip hire charges",
+    "amount_bdt": 28500,
+    "tds_bdt": 1425,
+    "vds_bdt": 2850,
+    "net_payable_bdt": 24225,
+    "match": {
+      "rate_card": true,
+      "execution": true,
+      "bill": true
+    },
+    "status": "VERIFIED",
+    "prepared_by": "77007fa1-79be-4596-9693-620b1fa15000",
+    "prepared_at": "2026-11-30T04:00:00.000Z",
+    "approved_by": null,
+    "voucher_no": null,
+    "received_at": "2026-11-30T04:00:00.000Z"
+  },
+  {
+    "id": "7ce84b6b-da8b-4c83-ab2a-cbe29bb29ef8",
+    "bill_no": "VB-2026-0065",
+    "vendor_id": "30a995de-25da-4f9c-af27-388bfc3eb5c7",
+    "vendor_ref": "BHM/757",
+    "job_id": "080c3ea2-8470-4ba4-bb41-a13a3c79d6db",
+    "trip_ids": [
+      "aeadf678-0f23-40a5-b36c-3dceda7a764c",
+      "fd3d8d40-13c0-49bf-8998-b3e31c2e44fb",
+      "fb965727-c842-4061-8c09-73ba48bf7726"
+    ],
+    "description": "Trip hire charges",
+    "amount_bdt": 43500,
+    "tds_bdt": 2175,
+    "vds_bdt": 4350,
+    "net_payable_bdt": 36975,
+    "match": {
+      "rate_card": true,
+      "execution": false,
+      "bill": true
+    },
+    "status": "RECEIVED",
+    "prepared_by": "77007fa1-79be-4596-9693-620b1fa15000",
+    "prepared_at": "2026-11-26T04:00:00.000Z",
+    "approved_by": null,
+    "voucher_no": null,
+    "received_at": "2026-11-26T04:00:00.000Z"
+  },
+  {
+    "id": "4f0c816c-8030-4798-8f5f-af41878c1d9c",
+    "bill_no": "VB-2026-0066",
+    "vendor_id": "a75fd2ca-ca09-40ce-90f4-2b6895137076",
+    "vendor_ref": "RTA/131",
+    "job_id": "ba654668-6b37-4226-8138-40d78d5b682e",
+    "trip_ids": [
+      "746fc8ae-d8ea-4406-ab59-3f8d9f408208",
+      "ff3a28dc-7f5e-413c-ad1c-d62a99231310"
+    ],
+    "description": "Trip hire charges",
+    "amount_bdt": 57000,
+    "tds_bdt": 2850,
+    "vds_bdt": 5700,
+    "net_payable_bdt": 48450,
+    "match": {
+      "rate_card": true,
+      "execution": false,
+      "bill": true
+    },
+    "status": "RECEIVED",
+    "prepared_by": "77007fa1-79be-4596-9693-620b1fa15000",
+    "prepared_at": "2026-11-26T04:00:00.000Z",
+    "approved_by": null,
+    "voucher_no": null,
+    "received_at": "2026-11-25T04:00:00.000Z"
+  },
+  {
+    "id": "94dd70a9-5b38-44ee-88fd-ee6944ac852c",
+    "bill_no": "VB-2026-0067",
+    "vendor_id": "59815839-a8c9-4825-936f-385857d69ecd",
+    "vendor_ref": "BOL-LC-1133",
+    "job_id": "ba654668-6b37-4226-8138-40d78d5b682e",
+    "trip_ids": [],
+    "description": "DO & local charges",
+    "amount_bdt": 27600,
+    "tds_bdt": 0,
+    "vds_bdt": 0,
+    "net_payable_bdt": 27600,
+    "match": {
+      "rate_card": true,
+      "execution": true,
+      "bill": true
+    },
+    "status": "PAID",
+    "prepared_by": "fa71d367-3b13-46fe-97bc-ea1017d2559d",
+    "prepared_at": "2026-11-26T04:00:00.000Z",
+    "approved_by": "da38f02c-f07a-45d3-9914-3eee7c0cc8b8",
+    "voucher_no": "PV-2026-0367",
+    "received_at": "2026-11-26T04:00:00.000Z"
+  },
+  {
+    "id": "ba880216-7176-4d9e-9439-fae555be1f5d",
+    "bill_no": "VB-2026-0068",
+    "vendor_id": "ed3d6daf-2022-4fae-9b37-0892a4c066b1",
+    "vendor_ref": "SGC/506",
+    "job_id": "94d21751-c81d-4a52-9b68-a6f23eb1b059",
+    "trip_ids": [
+      "d374a4fe-f3e1-47d4-a61e-53457a0be060"
+    ],
+    "description": "Trip hire charges",
+    "amount_bdt": 9500,
+    "tds_bdt": 475,
+    "vds_bdt": 950,
+    "net_payable_bdt": 8075,
+    "match": {
+      "rate_card": true,
+      "execution": true,
+      "bill": true
+    },
+    "status": "APPROVED",
+    "prepared_by": "77007fa1-79be-4596-9693-620b1fa15000",
+    "prepared_at": "2026-12-01T04:00:00.000Z",
+    "approved_by": "da38f02c-f07a-45d3-9914-3eee7c0cc8b8",
+    "voucher_no": null,
+    "received_at": "2026-11-26T04:00:00.000Z"
+  },
+  {
+    "id": "9f17f3b7-2011-437c-b498-0ab9f728acd1",
+    "bill_no": "VB-2026-0069",
+    "vendor_id": "a75fd2ca-ca09-40ce-90f4-2b6895137076",
+    "vendor_ref": "RTA/582",
+    "job_id": "e0915124-d26c-4525-a532-fddb59fa2394",
+    "trip_ids": [
+      "a9fa034c-18d7-4de2-9e42-c78a4ece3e3b",
+      "79a8d290-2eab-4ad4-b2db-a81656925c7a"
+    ],
+    "description": "Trip hire charges",
+    "amount_bdt": 57000,
+    "tds_bdt": 2850,
+    "vds_bdt": 5700,
+    "net_payable_bdt": 48450,
+    "match": {
+      "rate_card": true,
+      "execution": true,
+      "bill": true
+    },
+    "status": "VERIFIED",
+    "prepared_by": "77007fa1-79be-4596-9693-620b1fa15000",
+    "prepared_at": "2026-12-01T04:00:00.000Z",
+    "approved_by": null,
+    "voucher_no": null,
+    "received_at": "2026-11-28T04:00:00.000Z"
+  },
+  {
+    "id": "5880979d-435e-4e73-9ea1-e6a8c9cc254c",
+    "bill_no": "VB-2026-0070",
+    "vendor_id": "55e5fa42-1214-4d84-afab-eb7dbb2cc8bd",
+    "vendor_ref": "OSS-LC-4222",
+    "job_id": "e0915124-d26c-4525-a532-fddb59fa2394",
+    "trip_ids": [],
+    "description": "DO & local charges",
+    "amount_bdt": 27600,
+    "tds_bdt": 0,
+    "vds_bdt": 0,
+    "net_payable_bdt": 27600,
+    "match": {
+      "rate_card": true,
+      "execution": true,
+      "bill": true
+    },
+    "status": "PAID",
+    "prepared_by": "fa71d367-3b13-46fe-97bc-ea1017d2559d",
+    "prepared_at": "2026-11-22T04:00:00.000Z",
+    "approved_by": "da38f02c-f07a-45d3-9914-3eee7c0cc8b8",
+    "voucher_no": "PV-2026-0370",
+    "received_at": "2026-11-22T04:00:00.000Z"
+  },
+  {
+    "id": "804a52f4-048e-4b57-abff-1b5b2777987d",
+    "bill_no": "VB-2026-0071",
+    "vendor_id": "a75fd2ca-ca09-40ce-90f4-2b6895137076",
+    "vendor_ref": "RTA/622",
+    "job_id": "1d5202e8-378b-46f6-a333-1f853f726865",
+    "trip_ids": [
+      "a19840e1-3e36-45c6-aaf1-fa8bb701be50",
+      "785f4031-963b-435a-a16b-b76bb9c4dafe",
+      "158513a3-467c-4f09-b6e4-b7df3c366c06"
+    ],
+    "description": "Trip hire charges",
+    "amount_bdt": 85500,
+    "tds_bdt": 4275,
+    "vds_bdt": 8550,
+    "net_payable_bdt": 72675,
+    "match": {
+      "rate_card": true,
+      "execution": true,
+      "bill": true
+    },
+    "status": "PAID",
+    "prepared_by": "77007fa1-79be-4596-9693-620b1fa15000",
+    "prepared_at": "2026-11-28T04:00:00.000Z",
+    "approved_by": "da38f02c-f07a-45d3-9914-3eee7c0cc8b8",
+    "voucher_no": "PV-2026-0371",
+    "received_at": "2026-11-28T04:00:00.000Z"
+  },
+  {
+    "id": "0edce559-bc1b-4e38-b701-c615f4803576",
+    "bill_no": "VB-2026-0072",
+    "vendor_id": "4a1488e5-98a9-4fd7-8979-2cca70f8c1a3",
+    "vendor_ref": "ICX-LC-8691",
+    "job_id": "1d5202e8-378b-46f6-a333-1f853f726865",
+    "trip_ids": [],
+    "description": "DO & local charges",
+    "amount_bdt": 41400,
+    "tds_bdt": 0,
+    "vds_bdt": 0,
+    "net_payable_bdt": 41400,
+    "match": {
+      "rate_card": true,
+      "execution": true,
+      "bill": true
+    },
+    "status": "PAID",
+    "prepared_by": "fa71d367-3b13-46fe-97bc-ea1017d2559d",
+    "prepared_at": "2026-10-02T04:00:00.000Z",
+    "approved_by": "da38f02c-f07a-45d3-9914-3eee7c0cc8b8",
+    "voucher_no": "PV-2026-0372",
+    "received_at": "2026-10-02T04:00:00.000Z"
+  },
+  {
+    "id": "f732056a-c354-4a6a-846d-610863d1d94e",
+    "bill_no": "VB-2026-0073",
+    "vendor_id": "30a995de-25da-4f9c-af27-388bfc3eb5c7",
+    "vendor_ref": "BHM/773",
+    "job_id": "d7220431-3f45-4499-89ec-c6922badc5df",
+    "trip_ids": [
+      "82f7cf48-a099-450a-a1d8-fed47f2f3596",
+      "de283a28-a578-4aca-a082-0d70df0b7dfa"
+    ],
+    "description": "Trip hire charges",
+    "amount_bdt": 29000,
+    "tds_bdt": 1450,
+    "vds_bdt": 2900,
+    "net_payable_bdt": 24650,
+    "match": {
+      "rate_card": true,
+      "execution": true,
+      "bill": true
+    },
+    "status": "PAID",
+    "prepared_by": "77007fa1-79be-4596-9693-620b1fa15000",
+    "prepared_at": "2026-11-27T04:00:00.000Z",
+    "approved_by": "da38f02c-f07a-45d3-9914-3eee7c0cc8b8",
+    "voucher_no": "PV-2026-0373",
+    "received_at": "2026-11-25T04:00:00.000Z"
+  },
+  {
+    "id": "d9f8276a-1206-4374-89ca-ae0464473ae9",
+    "bill_no": "VB-2026-0074",
+    "vendor_id": "a75fd2ca-ca09-40ce-90f4-2b6895137076",
+    "vendor_ref": "RTA/695",
+    "job_id": "10ec8935-b6d1-49ae-920e-ab79ac9d3d99",
+    "trip_ids": [
+      "e12ae3f2-8020-4f47-93a1-6405286d560e"
+    ],
+    "description": "Trip hire charges",
+    "amount_bdt": 28500,
+    "tds_bdt": 1425,
+    "vds_bdt": 2850,
+    "net_payable_bdt": 24225,
+    "match": {
+      "rate_card": true,
+      "execution": true,
+      "bill": true
+    },
+    "status": "APPROVED",
+    "prepared_by": "77007fa1-79be-4596-9693-620b1fa15000",
+    "prepared_at": "2026-11-30T04:00:00.000Z",
+    "approved_by": "da38f02c-f07a-45d3-9914-3eee7c0cc8b8",
+    "voucher_no": null,
+    "received_at": "2026-11-27T04:00:00.000Z"
+  },
+  {
+    "id": "da4f1348-3a38-448c-b187-0f4dbf0b7b05",
+    "bill_no": "VB-2026-0075",
+    "vendor_id": "a75fd2ca-ca09-40ce-90f4-2b6895137076",
+    "vendor_ref": "RTA/391",
+    "job_id": "ce92379b-3815-4614-a973-619a9f255f2c",
+    "trip_ids": [
+      "1d9d29f7-0538-4f3e-bde8-5e36a79fd4a1"
+    ],
+    "description": "Trip hire charges",
+    "amount_bdt": 31920,
+    "tds_bdt": 1596,
+    "vds_bdt": 3192,
+    "net_payable_bdt": 27132,
+    "match": {
+      "rate_card": true,
+      "execution": true,
+      "bill": true
+    },
+    "status": "VERIFIED",
+    "prepared_by": "77007fa1-79be-4596-9693-620b1fa15000",
+    "prepared_at": "2026-11-26T04:00:00.000Z",
+    "approved_by": null,
+    "voucher_no": null,
+    "received_at": "2026-11-29T04:00:00.000Z"
+  },
+  {
+    "id": "aebc9a4e-a3d7-49e6-af8a-954dfc3ffbfa",
+    "bill_no": "VB-2026-0076",
+    "vendor_id": "55e5fa42-1214-4d84-afab-eb7dbb2cc8bd",
+    "vendor_ref": "OSS-LC-4557",
+    "job_id": "ce92379b-3815-4614-a973-619a9f255f2c",
+    "trip_ids": [],
+    "description": "DO & local charges",
+    "amount_bdt": 13800,
+    "tds_bdt": 0,
+    "vds_bdt": 0,
+    "net_payable_bdt": 13800,
+    "match": {
+      "rate_card": true,
+      "execution": true,
+      "bill": true
+    },
+    "status": "PAID",
+    "prepared_by": "fa71d367-3b13-46fe-97bc-ea1017d2559d",
+    "prepared_at": "2026-11-19T04:00:00.000Z",
+    "approved_by": "da38f02c-f07a-45d3-9914-3eee7c0cc8b8",
+    "voucher_no": "PV-2026-0376",
+    "received_at": "2026-11-19T04:00:00.000Z"
+  },
+  {
+    "id": "a9c10fca-ae42-4247-bc1a-d4b086377649",
+    "bill_no": "VB-2026-0077",
+    "vendor_id": "ed3d6daf-2022-4fae-9b37-0892a4c066b1",
+    "vendor_ref": "SGC/871",
+    "job_id": "959b3eed-777e-40dc-912d-5979ac19eda5",
+    "trip_ids": [
+      "83242896-3be5-45a4-b07f-27728bf46c03"
+    ],
+    "description": "Trip hire charges",
+    "amount_bdt": 9500,
+    "tds_bdt": 475,
+    "vds_bdt": 950,
+    "net_payable_bdt": 8075,
+    "match": {
+      "rate_card": true,
+      "execution": true,
+      "bill": true
+    },
+    "status": "PAID",
+    "prepared_by": "77007fa1-79be-4596-9693-620b1fa15000",
+    "prepared_at": "2026-12-01T04:00:00.000Z",
+    "approved_by": "da38f02c-f07a-45d3-9914-3eee7c0cc8b8",
+    "voucher_no": "PV-2026-0377",
+    "received_at": "2026-11-30T04:00:00.000Z"
+  },
+  {
+    "id": "6c89b711-d3ca-4277-8ef1-f67f69e965c8",
+    "bill_no": "VB-2026-0078",
+    "vendor_id": "06df0f7b-5a32-49d4-a5d1-0e4f3375472a",
+    "vendor_ref": "GFA-LC-8784",
+    "job_id": "959b3eed-777e-40dc-912d-5979ac19eda5",
+    "trip_ids": [],
+    "description": "DO & local charges",
+    "amount_bdt": 13800,
+    "tds_bdt": 0,
+    "vds_bdt": 0,
+    "net_payable_bdt": 13800,
+    "match": {
+      "rate_card": true,
+      "execution": true,
+      "bill": true
+    },
+    "status": "PAID",
+    "prepared_by": "fa71d367-3b13-46fe-97bc-ea1017d2559d",
+    "prepared_at": "2026-10-11T04:00:00.000Z",
+    "approved_by": "da38f02c-f07a-45d3-9914-3eee7c0cc8b8",
+    "voucher_no": "PV-2026-0378",
+    "received_at": "2026-10-11T04:00:00.000Z"
+  }
+]

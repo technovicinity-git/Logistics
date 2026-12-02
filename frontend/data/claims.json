@@ -1,0 +1,62 @@
+[
+  {
+    "id": "424b5805-229a-48d7-8d84-3905b6993e99",
+    "claim_no": "CLM-2026-011",
+    "job_id": "ce92379b-3815-4614-a973-619a9f255f2c",
+    "type": "CARGO_DAMAGE",
+    "source": "E_POD",
+    "claimed_bdt": 412000,
+    "recovered_bdt": 0,
+    "counterparty": "Mohona General Insurance Co.",
+    "status": "SURVEY",
+    "opened_at": "2026-11-29T04:00:00.000Z",
+    "limitation_date": "2029-11-28",
+    "survey_report": "Surveyor appointed (Ref MGI/SV/2026/118). Visit scheduled 2026-12-04.",
+    "correspondence": 3
+  },
+  {
+    "id": "f3166bbc-288c-46b2-85d9-0429c18bb02a",
+    "claim_no": "CLM-2026-012",
+    "job_id": "1d5202e8-378b-46f6-a333-1f853f726865",
+    "type": "DEMURRAGE_DISPUTE",
+    "source": "MANUAL",
+    "claimed_bdt": 186000,
+    "recovered_bdt": 0,
+    "counterparty": "Chittagong Port Authority (Traffic Dept.)",
+    "status": "NEGOTIATION",
+    "opened_at": "2026-11-08T04:00:00.000Z",
+    "limitation_date": "2029-11-07",
+    "survey_report": "Port rent billed for 4 days while the B/E was held for RED-lane examination at Customs' instance. Waiver application filed with the Traffic Manager citing the examination memo. 2026-11-20: CPA asked for the examination order copy; sent.",
+    "correspondence": 5
+  },
+  {
+    "id": "2f99880a-3599-47c2-8448-2bbc3d769c82",
+    "claim_no": "CLM-2026-013",
+    "job_id": "e0915124-d26c-4525-a532-fddb59fa2394",
+    "type": "DETENTION_REFUND",
+    "source": "MANUAL",
+    "claimed_bdt": 64800,
+    "recovered_bdt": 0,
+    "counterparty": "Orient Star Shipping",
+    "status": "SUBMITTED",
+    "opened_at": "2026-10-23T04:00:00.000Z",
+    "limitation_date": "2027-01-26",
+    "survey_report": "Line withheld the container deposit citing damage; EIR at Karnafuli depot shows a clean return. Limitation counts from the original deposit on the line's standing account.",
+    "correspondence": 4
+  },
+  {
+    "id": "7d8511eb-a43f-44d3-9184-ccfc246992d7",
+    "claim_no": "CLM-2026-014",
+    "job_id": "d7220431-3f45-4499-89ec-c6922badc5df",
+    "type": "MARINE_INSURANCE",
+    "source": "MANUAL",
+    "claimed_bdt": 238000,
+    "recovered_bdt": 214200,
+    "counterparty": "Pragati Insurance Ltd",
+    "status": "SETTLED",
+    "opened_at": "2026-09-23T04:00:00.000Z",
+    "limitation_date": "2029-09-22",
+    "survey_report": "Wet damage to 12 cartons in transit. Joint survey on 2026-09-28; insurer settled at 90 % under the open cover, less excess.",
+    "correspondence": 7
+  }
+]

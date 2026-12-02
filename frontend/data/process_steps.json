@@ -1,0 +1,393 @@
+{
+  "phases": [
+    {
+      "phase": 1,
+      "name": "Business Acquisition & Quotation",
+      "steps": [
+        1,
+        3
+      ],
+      "module": "M1"
+    },
+    {
+      "phase": 2,
+      "name": "Job Creation & Documentation",
+      "steps": [
+        4,
+        6
+      ],
+      "module": "M2"
+    },
+    {
+      "phase": 3,
+      "name": "Freight & Shipment Handling",
+      "steps": [
+        7,
+        10
+      ],
+      "module": "M3"
+    },
+    {
+      "phase": 4,
+      "name": "Customs Clearing & Port Operations",
+      "steps": [
+        11,
+        16
+      ],
+      "module": "M4"
+    },
+    {
+      "phase": 5,
+      "name": "Transport & Delivery",
+      "steps": [
+        17,
+        22
+      ],
+      "module": "M5"
+    },
+    {
+      "phase": 6,
+      "name": "Warehousing (conditional)",
+      "steps": [
+        23,
+        25
+      ],
+      "module": "M6"
+    },
+    {
+      "phase": 7,
+      "name": "Billing, Accounts & Job Closing",
+      "steps": [
+        26,
+        30
+      ],
+      "module": "M7"
+    },
+    {
+      "phase": 8,
+      "name": "Management & Support",
+      "steps": [
+        31,
+        35
+      ],
+      "module": "M8"
+    }
+  ],
+  "steps": [
+    {
+      "step": 1,
+      "phase": 1,
+      "name": "Customer inquiry",
+      "activities": "Receive cargo details: commodity, HS code, weight/CBM, origin, destination, Incoterms and mode.",
+      "owner": "Sales / Customer Service",
+      "output": "Inquiry record",
+      "module": "M1"
+    },
+    {
+      "step": 2,
+      "phase": 1,
+      "name": "Costing and rate collection",
+      "activities": "Collect rates from shipping lines, airlines, truck owners, CFS/terminals; add customs, port, handling and service charges plus margin.",
+      "owner": "Pricing / Operations",
+      "output": "Cost sheet",
+      "module": "M1"
+    },
+    {
+      "step": 3,
+      "phase": 1,
+      "name": "Quotation, negotiation and agreement",
+      "activities": "Send the quote, negotiate, confirm validity and payment terms, run credit/KYC checks, sign service agreement / work order.",
+      "owner": "Sales / Accounts",
+      "output": "Approved quotation, work order",
+      "module": "M1"
+    },
+    {
+      "step": 4,
+      "phase": 2,
+      "name": "Job opening",
+      "activities": "Generate a job number; record customer, shipment type, cargo details and assigned staff.",
+      "owner": "Operations",
+      "output": "Job file",
+      "module": "M2"
+    },
+    {
+      "step": 5,
+      "phase": 2,
+      "name": "Document collection",
+      "activities": "Collect the import or export document packet (LC, invoice, packing list, BL/AWB, CO, insurance, IRC/TIN/BIN or EXP, UD/UP).",
+      "owner": "Documentation Team",
+      "output": "Complete document set",
+      "module": "M2"
+    },
+    {
+      "step": 6,
+      "phase": 2,
+      "name": "Verification and permits",
+      "activities": "Cross-check LC, invoice, packing list and BL/AWB; obtain commodity clearances (BSTI, DoE, DGDA, plant quarantine).",
+      "owner": "Documentation / Compliance",
+      "output": "Verified checklist, permits",
+      "module": "M2"
+    },
+    {
+      "step": 7,
+      "phase": 3,
+      "name": "Booking",
+      "activities": "Book space with the shipping line or airline (export), or confirm the nominated carrier and terms (import).",
+      "owner": "Freight Forwarding",
+      "output": "Booking confirmation",
+      "module": "M3"
+    },
+    {
+      "step": 8,
+      "phase": 3,
+      "name": "Origin handling (export)",
+      "activities": "Cargo pickup, stuffing/consolidation, factory/ICD examination, sealing and movement to port or airport.",
+      "owner": "Operations / Transport",
+      "output": "Stuffing report, seal number",
+      "module": "M3"
+    },
+    {
+      "step": 9,
+      "phase": 3,
+      "name": "Transit tracking",
+      "activities": "Monitor vessel/flight schedules, transshipment and ETA; keep the customer updated.",
+      "owner": "Operations / Customer Service",
+      "output": "Status updates",
+      "module": "M3"
+    },
+    {
+      "step": 10,
+      "phase": 3,
+      "name": "Pre-arrival preparation (import)",
+      "activities": "Receive arrival notice, check IGM, prepare DO request and arrange advance funds.",
+      "owner": "Clearing Team",
+      "output": "Arrival notice, IGM check",
+      "module": "M3"
+    },
+    {
+      "step": 11,
+      "phase": 4,
+      "name": "HS classification and duty estimate",
+      "activities": "Confirm HS code and assessable value; calculate CD, RD, SD, VAT, AT and AIT in BDT.",
+      "owner": "C&F / Clearing Team",
+      "output": "Duty estimate",
+      "module": "M4"
+    },
+    {
+      "step": 12,
+      "phase": 4,
+      "name": "Bill of Entry / Bill of Export",
+      "activities": "File the declaration through ASYCUDA World with supporting documents.",
+      "owner": "C&F Agent",
+      "output": "Bill of Entry / Export",
+      "module": "M4"
+    },
+    {
+      "step": 13,
+      "phase": 4,
+      "name": "Assessment and examination",
+      "activities": "Document check, valuation review, physical examination or scanning, resolution of customs queries.",
+      "owner": "C&F / Customs",
+      "output": "Assessment notice",
+      "module": "M4"
+    },
+    {
+      "step": 14,
+      "phase": 4,
+      "name": "Duty and tax payment",
+      "activities": "Pay assessed duty via bank/online channel; record as reimbursable job advance.",
+      "owner": "C&F / Accounts",
+      "output": "Payment receipt",
+      "module": "M4"
+    },
+    {
+      "step": 15,
+      "phase": 4,
+      "name": "Release order and DO",
+      "activities": "Obtain customs release (OOC); carrier issues Delivery Order after charges are paid.",
+      "owner": "C&F Agent",
+      "output": "Release order, DO",
+      "module": "M4"
+    },
+    {
+      "step": 16,
+      "phase": 4,
+      "name": "Port and terminal formalities",
+      "activities": "Pay port/terminal charges, arrange equipment and gate pass; track free time.",
+      "owner": "C&F / Port Liaison",
+      "output": "Gate pass, port bills",
+      "module": "M4"
+    },
+    {
+      "step": 17,
+      "phase": 5,
+      "name": "Trip planning",
+      "activities": "Choose vehicle, driver and route; decide FTL, PTL or multi-drop.",
+      "owner": "Transport Team",
+      "output": "Trip sheet",
+      "module": "M5"
+    },
+    {
+      "step": 18,
+      "phase": 5,
+      "name": "Dispatch documents",
+      "activities": "Issue challan, gate pass and loading records; confirm seals and quantities.",
+      "owner": "Transport / Warehouse",
+      "output": "Challan, gate pass",
+      "module": "M5"
+    },
+    {
+      "step": 19,
+      "phase": 5,
+      "name": "Trip expense control",
+      "activities": "Record fuel, toll, ferry, loading/unloading costs; issue and settle driver advance.",
+      "owner": "Transport / Accounts",
+      "output": "Trip expense ledger",
+      "module": "M5"
+    },
+    {
+      "step": 20,
+      "phase": 5,
+      "name": "In-transit monitoring",
+      "activities": "Track by driver calls or GPS; raise alerts for delay, deviation or incidents.",
+      "owner": "Transport / Operations",
+      "output": "Status log",
+      "module": "M5"
+    },
+    {
+      "step": 21,
+      "phase": 5,
+      "name": "Delivery and proof of delivery",
+      "activities": "Unload; obtain signed challan/receipt; record shortage or damage.",
+      "owner": "Transport / Driver",
+      "output": "POD",
+      "module": "M5"
+    },
+    {
+      "step": 22,
+      "phase": 5,
+      "name": "Empty container return",
+      "activities": "Return empty container to depot within free time; recover deposits.",
+      "owner": "Operations",
+      "output": "Return receipt",
+      "module": "M5"
+    },
+    {
+      "step": 23,
+      "phase": 6,
+      "name": "Receiving and put-away",
+      "activities": "Inspect and count inbound goods, record variances, place stock in locations.",
+      "owner": "Warehouse Team",
+      "output": "Goods receipt note",
+      "module": "M6"
+    },
+    {
+      "step": 24,
+      "phase": 6,
+      "name": "Inventory control",
+      "activities": "Bonded/general stock records, location control, cycle counts, expiry and damage tracking.",
+      "owner": "Warehouse Team",
+      "output": "Stock report",
+      "module": "M6"
+    },
+    {
+      "step": 25,
+      "phase": 6,
+      "name": "Picking, packing and dispatch",
+      "activities": "Pick, pack, label and dispatch with documents incl. bonded / re-export papers.",
+      "owner": "Warehouse / Transport",
+      "output": "Delivery note",
+      "module": "M6"
+    },
+    {
+      "step": 26,
+      "phase": 7,
+      "name": "Job costing",
+      "activities": "Compare estimated and actual cost across freight, port, customs, transport, labour, misc.",
+      "owner": "Accounts / Operations",
+      "output": "Job cost sheet",
+      "module": "M7"
+    },
+    {
+      "step": 27,
+      "phase": 7,
+      "name": "Invoicing",
+      "activities": "Separate reimbursables from service charges; apply VAT as applicable.",
+      "owner": "Accounts",
+      "output": "Invoice, bill statement",
+      "module": "M7"
+    },
+    {
+      "step": 28,
+      "phase": 7,
+      "name": "Collection and follow-up",
+      "activities": "Track receivables ageing, collect payment, settle advances and pay orders.",
+      "owner": "Accounts / Sales",
+      "output": "Money receipt",
+      "module": "M7"
+    },
+    {
+      "step": 29,
+      "phase": 7,
+      "name": "Vendor payments",
+      "activities": "Pay truck owners, shipping agents, CFS/terminals and labour against verified bills.",
+      "owner": "Accounts",
+      "output": "Payment vouchers",
+      "module": "M7"
+    },
+    {
+      "step": 30,
+      "phase": 7,
+      "name": "Job closing and claims",
+      "activities": "Confirm profit, archive documents, handle claims.",
+      "owner": "Operations / Accounts",
+      "output": "Closed job file",
+      "module": "M7"
+    },
+    {
+      "step": 31,
+      "phase": 8,
+      "name": "MIS and reporting",
+      "activities": "Job status, profitability, receivables, trip and fleet performance.",
+      "owner": "Management",
+      "output": "MIS reports",
+      "module": "M8"
+    },
+    {
+      "step": 32,
+      "phase": 8,
+      "name": "Fleet management",
+      "activities": "Maintenance schedule, licence and fitness renewals, fuel monitoring.",
+      "owner": "Transport Manager",
+      "output": "Fleet register",
+      "module": "M8"
+    },
+    {
+      "step": 33,
+      "phase": 8,
+      "name": "HR and payroll",
+      "activities": "Staff, drivers and labour records, attendance, trip allowances, incentives and payroll.",
+      "owner": "HR / Accounts",
+      "output": "Payroll, driver records",
+      "module": "M8"
+    },
+    {
+      "step": 34,
+      "phase": 8,
+      "name": "Compliance",
+      "activities": "Trade licence, C&F licence, TIN/VAT returns, port and carrier registrations.",
+      "owner": "Compliance / Accounts",
+      "output": "Licence and return files",
+      "module": "M8"
+    },
+    {
+      "step": 35,
+      "phase": 8,
+      "name": "Customer feedback",
+      "activities": "Collect feedback, review service failures, maintain relationships.",
+      "owner": "Sales / Customer Service",
+      "output": "Feedback log",
+      "module": "M8"
+    }
+  ]
+}

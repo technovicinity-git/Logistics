@@ -1,0 +1,80 @@
+[
+  {
+    "id": "eb9cae3e-b0b0-411e-a45b-45d2d3a8eafd",
+    "code": "WH-CTG-SBW",
+    "name": "Mirsharai Special Bonded Warehouse",
+    "type": "SBW",
+    "branch_id": "b02fdefb-6bd6-4c82-b77c-1a712ae41247",
+    "address": "Mirsharai EZ access road, Chattogram",
+    "capacity_sqft": 42000,
+    "capacity_cbm": 9800,
+    "pallet_slots": 1800,
+    "occupied_slots": 1312,
+    "bond_licence_no": "CBMS/SBW/CTG/2024/0187",
+    "bond_licence_expiry": "2027-08-31",
+    "compliance": {
+      "area_ok": true,
+      "lease_until": "2031-06-30",
+      "guarantee_limit_bdt": 50000000,
+      "machinery_notice_due": null,
+      "ownership_change_notice_due": null,
+      "audited_years": 2
+    },
+    "customers": [
+      "nilkantha",
+      "kadam"
+    ]
+  },
+  {
+    "id": "24b84324-f422-47fb-a3f5-eb1084abfc9a",
+    "code": "WH-CTG-GEN",
+    "name": "Patenga General Warehouse",
+    "type": "GENERAL",
+    "branch_id": "b02fdefb-6bd6-4c82-b77c-1a712ae41247",
+    "address": "North Patenga, Chattogram",
+    "capacity_sqft": 28000,
+    "capacity_cbm": 6400,
+    "pallet_slots": 1200,
+    "occupied_slots": 1046,
+    "bond_licence_no": null,
+    "bond_licence_expiry": null,
+    "compliance": {
+      "area_ok": true,
+      "lease_until": "2028-12-31",
+      "guarantee_limit_bdt": null,
+      "machinery_notice_due": "2026-12-20",
+      "ownership_change_notice_due": null,
+      "audited_years": null
+    },
+    "customers": [
+      "shapla",
+      "krishnachura"
+    ]
+  },
+  {
+    "id": "9502ea42-f32a-42bd-8f48-59df727cd10d",
+    "code": "WH-DHK-GEN",
+    "name": "Tongi Distribution Hub",
+    "type": "GENERAL",
+    "branch_id": "dd4e02f8-eaa3-42cf-afac-aaa572feb8e3",
+    "address": "Tongi I/A, Gazipur",
+    "capacity_sqft": 18000,
+    "capacity_cbm": 4100,
+    "pallet_slots": 760,
+    "occupied_slots": 402,
+    "bond_licence_no": null,
+    "bond_licence_expiry": null,
+    "compliance": {
+      "area_ok": true,
+      "lease_until": "2027-03-31",
+      "guarantee_limit_bdt": null,
+      "machinery_notice_due": null,
+      "ownership_change_notice_due": null,
+      "audited_years": null
+    },
+    "customers": [
+      "doyel",
+      "shimul"
+    ]
+  }
+]

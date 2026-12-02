@@ -1,0 +1,9 @@
+{
+  "name": "Logistics ERP — Field",
+  "short_name": "ERP Field",
+  "start_url": "/field",
+  "display": "standalone",
+  "background_color": "#f7f8fb",
+  "theme_color": "#1d3f7a",
+  "icons": []
+}

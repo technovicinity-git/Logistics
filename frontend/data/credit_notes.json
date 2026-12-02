@@ -1,0 +1,15 @@
+[
+  {
+    "id": "2eb8eae2-6c1f-4660-b53c-6f5a4dac909f",
+    "cn_no": "CN-2026-0007",
+    "type": "CREDIT",
+    "invoice_id": "036f15f8-0a37-40b6-baa2-1746342ae323",
+    "amount_bdt": 4600,
+    "vat_bdt": 690,
+    "reason": "Duplicate courier charge billed",
+    "status": "PENDING_APPROVAL",
+    "requested_by": "fa71d367-3b13-46fe-97bc-ea1017d2559d",
+    "requested_at": "2026-12-01T08:48:00.000Z",
+    "approved_by": null
+  }
+]

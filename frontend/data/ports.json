@@ -1,0 +1,67 @@
+[
+  {
+    "code": "BDCGP",
+    "name": "Chattogram Port",
+    "short": "Chattogram",
+    "type": "SEA",
+    "operator": "Chittagong Port Authority (CPA)",
+    "customs_office_code": "301",
+    "customs_office": "Custom House, Chattogram",
+    "free_days": 4,
+    "free_hours": null,
+    "branch": "CTG"
+  },
+  {
+    "code": "BDKICD",
+    "name": "Kamalapur ICD, Dhaka",
+    "short": "Kamalapur ICD",
+    "type": "ICD",
+    "operator": "Chittagong Port Authority (CPA)",
+    "customs_office_code": "101",
+    "customs_office": "Custom House, Dhaka (ICD)",
+    "free_days": 4,
+    "free_hours": null,
+    "branch": "DHK",
+    "blocked_equipment": [
+      "20RF",
+      "40RF",
+      "45HC"
+    ]
+  },
+  {
+    "code": "BDBEN",
+    "name": "Benapole Land Port",
+    "short": "Benapole",
+    "type": "LAND",
+    "operator": "Bangladesh Land Port Authority (BLPA)",
+    "customs_office_code": "601",
+    "customs_office": "Custom House, Benapole",
+    "free_days": 3,
+    "free_hours": null,
+    "branch": "BNP"
+  },
+  {
+    "code": "BDDAC",
+    "name": "HSIA Cargo Village, Dhaka",
+    "short": "Dhaka Airport",
+    "type": "AIR",
+    "operator": "Cargo Village operator (HSIA)",
+    "customs_office_code": "101",
+    "customs_office": "Custom House, Dhaka (Air)",
+    "free_days": 0,
+    "free_hours": 30,
+    "branch": "DHK"
+  },
+  {
+    "code": "BDMGL",
+    "name": "Mongla Port",
+    "short": "Mongla",
+    "type": "SEA",
+    "operator": "Mongla Port Authority",
+    "customs_office_code": "401",
+    "customs_office": "Custom House, Mongla",
+    "free_days": 4,
+    "free_hours": null,
+    "branch": "CTG"
+  }
+]

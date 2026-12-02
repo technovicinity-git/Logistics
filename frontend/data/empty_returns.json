@@ -1,0 +1,79 @@
+[
+  {
+    "id": "c3a18993-7323-4ef6-830d-c5c541c9ee11",
+    "job_id": "71933f1c-9320-4cb6-8ff9-1eac8a6f0e78",
+    "container_no": "ICXU9758038",
+    "depot": "Karnafuli Container Depot",
+    "eir_no": "EIR-107232",
+    "returned_at": "2026-11-08T04:00:00.000Z",
+    "deposit_bdt": 25000,
+    "deposit_status": "REFUND_PENDING",
+    "deduction_bdt": 0
+  },
+  {
+    "id": "946cb51d-3c43-41fb-9007-1af8cb39fa0e",
+    "job_id": "e0915124-d26c-4525-a532-fddb59fa2394",
+    "container_no": "OSSU4512453",
+    "depot": null,
+    "eir_no": null,
+    "returned_at": null,
+    "deposit_bdt": 25000,
+    "deposit_status": "HELD",
+    "deduction_bdt": 0
+  },
+  {
+    "id": "a95f9c49-a5aa-4925-ad5b-4beb82891a23",
+    "job_id": "e0915124-d26c-4525-a532-fddb59fa2394",
+    "container_no": "OSSU4034040",
+    "depot": null,
+    "eir_no": null,
+    "returned_at": null,
+    "deposit_bdt": 25000,
+    "deposit_status": "HELD",
+    "deduction_bdt": 0
+  },
+  {
+    "id": "4fd72278-f729-4a4c-aedf-b2e2e287a1fa",
+    "job_id": "1d5202e8-378b-46f6-a333-1f853f726865",
+    "container_no": "ICXU4076570",
+    "depot": "Karnafuli Container Depot",
+    "eir_no": "EIR-175305",
+    "returned_at": "2026-10-07T04:00:00.000Z",
+    "deposit_bdt": 25000,
+    "deposit_status": "REFUNDED",
+    "deduction_bdt": 0
+  },
+  {
+    "id": "64d149eb-02a3-4c08-bd13-e001265576fe",
+    "job_id": "1d5202e8-378b-46f6-a333-1f853f726865",
+    "container_no": "ICXU9995528",
+    "depot": "Karnafuli Container Depot",
+    "eir_no": "EIR-233811",
+    "returned_at": "2026-10-07T04:00:00.000Z",
+    "deposit_bdt": 25000,
+    "deposit_status": "REFUNDED",
+    "deduction_bdt": 0
+  },
+  {
+    "id": "761a00ef-278b-4d81-b5dc-4a9f15c33af4",
+    "job_id": "1d5202e8-378b-46f6-a333-1f853f726865",
+    "container_no": "ICXU5006351",
+    "depot": "Karnafuli Container Depot",
+    "eir_no": "EIR-597262",
+    "returned_at": "2026-10-07T04:00:00.000Z",
+    "deposit_bdt": 25000,
+    "deposit_status": "REFUNDED",
+    "deduction_bdt": 0
+  },
+  {
+    "id": "cea25cc3-0839-47d1-8834-5e25359b4c15",
+    "job_id": "ce92379b-3815-4614-a973-619a9f255f2c",
+    "container_no": "OSSU9549408",
+    "depot": "Karnafuli Container Depot",
+    "eir_no": "EIR-835976",
+    "returned_at": "2026-11-24T04:00:00.000Z",
+    "deposit_bdt": 25000,
+    "deposit_status": "REFUND_PENDING",
+    "deduction_bdt": 0
+  }
+]

@@ -1,0 +1,154 @@
+[
+  {
+    "port_code": "BDCGP",
+    "clock": "PORT",
+    "free_days": 4,
+    "basis": "calendar days from common landing",
+    "slabs": [
+      {
+        "from_day": 1,
+        "to_day": 7,
+        "usd_20": 6,
+        "usd_40": 12
+      },
+      {
+        "from_day": 8,
+        "to_day": 14,
+        "usd_20": 12,
+        "usd_40": 24
+      },
+      {
+        "from_day": 15,
+        "to_day": null,
+        "usd_20": 24,
+        "usd_40": 48
+      }
+    ],
+    "penal_multiplier": 4,
+    "penal_after_day": 30,
+    "waivers": [
+      {
+        "ref": "CPA Board Decision No. 20350",
+        "effect": "4x penal rent suspended",
+        "from": "2026-12-01",
+        "to": "2027-02-28"
+      }
+    ],
+    "escalation_pct_annual": 0
+  },
+  {
+    "port_code": "BDKICD",
+    "clock": "PORT",
+    "free_days": 4,
+    "basis": "calendar days from landing at ICD",
+    "slabs": [
+      {
+        "from_day": 1,
+        "to_day": 7,
+        "usd_20": 6,
+        "usd_40": 12
+      },
+      {
+        "from_day": 8,
+        "to_day": 14,
+        "usd_20": 12,
+        "usd_40": 24
+      },
+      {
+        "from_day": 15,
+        "to_day": null,
+        "usd_20": 24,
+        "usd_40": 48
+      }
+    ],
+    "penal_multiplier": 4,
+    "penal_after_day": 30,
+    "waivers": [
+      {
+        "ref": "CPA Board Decision No. 20350",
+        "effect": "4x penal rent suspended",
+        "from": "2026-12-01",
+        "to": "2027-02-28"
+      }
+    ],
+    "escalation_pct_annual": 0
+  },
+  {
+    "port_code": "BDBEN",
+    "clock": "PORT",
+    "free_days": 3,
+    "basis": "calendar days, per truck / ton",
+    "slabs": [
+      {
+        "from_day": 1,
+        "to_day": 21,
+        "usd_20": 3,
+        "usd_40": 5
+      },
+      {
+        "from_day": 22,
+        "to_day": 50,
+        "usd_20": 6,
+        "usd_40": 10
+      },
+      {
+        "from_day": 51,
+        "to_day": null,
+        "usd_20": 9,
+        "usd_40": 15
+      }
+    ],
+    "penal_multiplier": 1,
+    "penal_after_day": null,
+    "export_discount_pct": 10,
+    "escalation_pct_annual": 5,
+    "waivers": []
+  },
+  {
+    "port_code": "BDDAC",
+    "clock": "PORT",
+    "free_days": 0,
+    "free_hours": 30,
+    "basis": "hours from flight arrival (admin-editable)",
+    "slabs": [
+      {
+        "from_day": 1,
+        "to_day": 3,
+        "usd_per_kg": 0.05
+      },
+      {
+        "from_day": 4,
+        "to_day": null,
+        "usd_per_kg": 0.1
+      }
+    ],
+    "penal_multiplier": 1,
+    "penal_after_day": null,
+    "escalation_pct_annual": 0,
+    "waivers": []
+  },
+  {
+    "port_code": "BDMGL",
+    "clock": "PORT",
+    "free_days": 4,
+    "basis": "calendar days from landing",
+    "slabs": [
+      {
+        "from_day": 1,
+        "to_day": 7,
+        "usd_20": 5,
+        "usd_40": 10
+      },
+      {
+        "from_day": 8,
+        "to_day": null,
+        "usd_20": 10,
+        "usd_40": 20
+      }
+    ],
+    "penal_multiplier": 1,
+    "penal_after_day": null,
+    "escalation_pct_annual": 0,
+    "waivers": []
+  }
+]

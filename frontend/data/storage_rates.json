@@ -1,0 +1,27 @@
+[
+  {
+    "warehouse_type": "GENERAL",
+    "basis": "PALLET_DAY",
+    "rate_bdt": 45
+  },
+  {
+    "warehouse_type": "GENERAL",
+    "basis": "CBM_DAY",
+    "rate_bdt": 30
+  },
+  {
+    "warehouse_type": "SBW",
+    "basis": "PALLET_DAY",
+    "rate_bdt": 60
+  },
+  {
+    "warehouse_type": "ANY",
+    "basis": "HANDLING_IN_PER_TON",
+    "rate_bdt": 350
+  },
+  {
+    "warehouse_type": "ANY",
+    "basis": "HANDLING_OUT_PER_TON",
+    "rate_bdt": 350
+  }
+]

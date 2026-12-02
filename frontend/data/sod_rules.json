@@ -1,0 +1,58 @@
+[
+  {
+    "id": "SOD-01",
+    "maker": "Create Cost Sheet / Quotation",
+    "checker": "Approve Below-Floor Margin Discount",
+    "guard": "Escalates to Branch Manager / Management.",
+    "entity": "cost_sheet"
+  },
+  {
+    "id": "SOD-02",
+    "maker": "Submit Customer Inquiry / Quote",
+    "checker": "Approve Customer Credit Limit Override",
+    "guard": "Credit approval restricted to Finance Controller.",
+    "entity": "credit_override"
+  },
+  {
+    "id": "SOD-03",
+    "maker": "Request Duty/Port Advance (C&F)",
+    "checker": "Authorize Disbursement / Pay Order (Finance)",
+    "guard": "Requires dual sign-off; DB CHECK (requested_by_id <> approved_by_id).",
+    "entity": "duty_payment"
+  },
+  {
+    "id": "SOD-04",
+    "maker": "Prepare Vendor Bill / Trip Expense",
+    "checker": "Approve Vendor Payment Voucher",
+    "guard": "Maker (Accounts/Transport) separated from Checker (Finance Controller).",
+    "entity": "vendor_bill"
+  },
+  {
+    "id": "SOD-05",
+    "maker": "Create/Edit Mushak 6.3 Draft Invoice",
+    "checker": "Issue Credit/Debit Note Adjustment",
+    "guard": "Reversal/adjustment note requires Finance Controller MFA approval.",
+    "entity": "credit_note"
+  },
+  {
+    "id": "SOD-06",
+    "maker": "Perform Operational Job Costing",
+    "checker": "Execute Final Financial Job Closing",
+    "guard": "Operations submits close readiness; Finance Controller applies immutable lock.",
+    "entity": "job_close"
+  },
+  {
+    "id": "SOD-07",
+    "maker": "Record Inbound Warehouse Stock / Cycle Count",
+    "checker": "Approve Bonded Write-Off",
+    "guard": "Write-off/shrinkage requires Warehouse Manager + Compliance + Management approval.",
+    "entity": "writeoff"
+  },
+  {
+    "id": "SOD-08",
+    "maker": "Create New User Account",
+    "checker": "Assign Super Admin / Finance Controller Role",
+    "guard": "Privileged role assignment requires dual-admin confirmation and alerts Security/Audit.",
+    "entity": "role_assignment"
+  }
+]

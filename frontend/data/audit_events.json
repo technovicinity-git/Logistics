@@ -1,0 +1,591 @@
+[
+  {
+    "id": "aa7c3e90-15e1-4f45-8c03-30889598aa22",
+    "at": "2026-12-01T23:12:00.000Z",
+    "actor_id": "5e36750d-7ff3-44fa-a33a-50b91433bbea",
+    "delegator_id": null,
+    "action": "JOB.TRANSITION",
+    "entity": "jobs.shipment_jobs",
+    "entity_ref": "JOB-CTG-IMP-2026-00401",
+    "ip_address": "10.20.6.79",
+    "correlation_id": "req_3a4451c80b25f6e3",
+    "reason_code": null,
+    "before": {
+      "stage": "—"
+    },
+    "after": {
+      "stage": "ASSESSED"
+    }
+  },
+  {
+    "id": "c976588e-ec30-4373-871b-89d4d2614746",
+    "at": "2026-12-01T06:24:00.000Z",
+    "actor_id": "015c207f-bb0d-4f97-83c0-b3fb4a53dd1f",
+    "delegator_id": "95e76c66-e1ef-4a73-a20c-45c255c30e07",
+    "action": "JOB.REASSIGN",
+    "entity": "jobs.job_staff_assignments",
+    "entity_ref": "JOB-CTG-IMP-2026-00406",
+    "ip_address": "10.20.4.30",
+    "correlation_id": "req_53d89684d0840826",
+    "reason_code": null,
+    "before": {
+      "cnf": "Mizanur Rahman"
+    },
+    "after": {
+      "cnf": "Mizanur Rahman",
+      "ops": "Sabbir Ahmed"
+    }
+  },
+  {
+    "id": "cb17888f-f196-4a74-94f6-149d3871e334",
+    "at": "2026-11-30T06:24:00.000Z",
+    "actor_id": "5e36750d-7ff3-44fa-a33a-50b91433bbea",
+    "delegator_id": null,
+    "action": "JOB.TRANSITION",
+    "entity": "jobs.shipment_jobs",
+    "entity_ref": "JOB-CTG-IMP-2026-00402",
+    "ip_address": "10.20.7.220",
+    "correlation_id": "req_cfe814f8b92fe4a3",
+    "reason_code": null,
+    "before": {
+      "stage": "—"
+    },
+    "after": {
+      "stage": "BILLED"
+    }
+  },
+  {
+    "id": "c3457dc9-2281-4be2-a9a6-21df21b444a7",
+    "at": "2026-11-30T01:36:00.000Z",
+    "actor_id": "9228b9a8-aa9d-401e-b90f-089103174441",
+    "delegator_id": null,
+    "action": "RBAC.ASSIGNMENT.UPDATE",
+    "entity": "auth_rbac.user_role_assignments",
+    "entity_ref": "Kamal Uddin",
+    "ip_address": "10.20.7.108",
+    "correlation_id": "req_fb8e6ae2f38cfda8",
+    "reason_code": "BRANCH_GROWTH",
+    "before": {
+      "max_approval_amount_bdt": 1000000
+    },
+    "after": {
+      "max_approval_amount_bdt": 2000000
+    }
+  },
+  {
+    "id": "0c43a528-a08a-4703-8e98-cf52b57f1a4e",
+    "at": "2026-11-29T04:00:00.000Z",
+    "actor_id": "da38f02c-f07a-45d3-9914-3eee7c0cc8b8",
+    "delegator_id": null,
+    "action": "CUSTOMS.DUTY_PAYMENT.APPROVE",
+    "entity": "customs.duty_payments",
+    "entity_ref": "DP-2026-0403",
+    "ip_address": "10.20.4.228",
+    "correlation_id": "req_8e64084db02c0010",
+    "reason_code": "MFA_STEP_UP_OK",
+    "before": {
+      "status": "REQUESTED"
+    },
+    "after": {
+      "status": "APPROVED"
+    }
+  },
+  {
+    "id": "1c4b2f62-14e0-487e-817c-efa5772b95e6",
+    "at": "2026-11-29T04:00:00.000Z",
+    "actor_id": "da38f02c-f07a-45d3-9914-3eee7c0cc8b8",
+    "delegator_id": null,
+    "action": "CUSTOMS.DUTY_PAYMENT.APPROVE",
+    "entity": "customs.duty_payments",
+    "entity_ref": "DP-2026-0407",
+    "ip_address": "10.20.9.188",
+    "correlation_id": "req_5ae941ba751080e1",
+    "reason_code": "MFA_STEP_UP_OK",
+    "before": {
+      "status": "REQUESTED"
+    },
+    "after": {
+      "status": "APPROVED"
+    }
+  },
+  {
+    "id": "c102b361-6f69-4b9f-8a91-e568fe1b8e6e",
+    "at": "2026-11-28T13:36:00.000Z",
+    "actor_id": "5e36750d-7ff3-44fa-a33a-50b91433bbea",
+    "delegator_id": null,
+    "action": "JOB.TRANSITION",
+    "entity": "jobs.shipment_jobs",
+    "entity_ref": "JOB-CTG-EXP-2026-00403",
+    "ip_address": "10.20.9.218",
+    "correlation_id": "req_60e90f8c96492829",
+    "reason_code": null,
+    "before": {
+      "stage": "—"
+    },
+    "after": {
+      "stage": "SHIPPED"
+    }
+  },
+  {
+    "id": "0df9eaac-017b-4000-a07d-26ea344a7a08",
+    "at": "2026-11-28T04:00:00.000Z",
+    "actor_id": "da38f02c-f07a-45d3-9914-3eee7c0cc8b8",
+    "delegator_id": null,
+    "action": "CUSTOMS.DUTY_PAYMENT.APPROVE",
+    "entity": "customs.duty_payments",
+    "entity_ref": "DP-2026-0409",
+    "ip_address": "10.20.3.196",
+    "correlation_id": "req_9213a5d475893cab",
+    "reason_code": "MFA_STEP_UP_OK",
+    "before": {
+      "status": "REQUESTED"
+    },
+    "after": {
+      "status": "APPROVED"
+    }
+  },
+  {
+    "id": "7746b6dd-275d-4d37-bc5a-df2b8f9263c2",
+    "at": "2026-11-28T04:00:00.000Z",
+    "actor_id": "da38f02c-f07a-45d3-9914-3eee7c0cc8b8",
+    "delegator_id": null,
+    "action": "FINANCE.INVOICE.FINALIZE",
+    "entity": "finance.invoices",
+    "entity_ref": "INV-2026-0088",
+    "ip_address": "10.20.5.159",
+    "correlation_id": "req_a96cf627a423bc02",
+    "reason_code": null,
+    "before": {
+      "status": "DRAFT",
+      "mushak_serial": null
+    },
+    "after": {
+      "status": "FINALIZED",
+      "mushak_serial": "BNP/2026-27/000039"
+    }
+  },
+  {
+    "id": "1f5bf95c-d0cd-4a23-be5e-31b2bb587b63",
+    "at": "2026-11-26T20:48:00.000Z",
+    "actor_id": "5e36750d-7ff3-44fa-a33a-50b91433bbea",
+    "delegator_id": null,
+    "action": "JOB.TRANSITION",
+    "entity": "jobs.shipment_jobs",
+    "entity_ref": "JOB-DHK-EXP-2026-00404",
+    "ip_address": "10.20.5.61",
+    "correlation_id": "req_d4371db1308ad9d9",
+    "reason_code": null,
+    "before": {
+      "stage": "—"
+    },
+    "after": {
+      "stage": "STUFFED"
+    }
+  },
+  {
+    "id": "03399e3a-5d56-4092-9db0-003a1de72b2c",
+    "at": "2026-11-25T18:24:00.000Z",
+    "actor_id": "9228b9a8-aa9d-401e-b90f-089103174441",
+    "delegator_id": null,
+    "action": "CONFIG.TARIFF.UPDATE",
+    "entity": "master.port_tariff_slabs",
+    "entity_ref": "BDCGP",
+    "ip_address": "10.20.9.162",
+    "correlation_id": "req_81f5dc2c281d8078",
+    "reason_code": "PORT_CIRCULAR",
+    "before": {
+      "waiver": null
+    },
+    "after": {
+      "waiver": "CPA Board Decision No. 20350 (2026-12-01 → 2027-02-28)"
+    }
+  },
+  {
+    "id": "f0a42f5c-08da-492e-99a7-aef8e3c9f66a",
+    "at": "2026-11-25T04:00:00.000Z",
+    "actor_id": "5e36750d-7ff3-44fa-a33a-50b91433bbea",
+    "delegator_id": null,
+    "action": "JOB.TRANSITION",
+    "entity": "jobs.shipment_jobs",
+    "entity_ref": "JOB-DHK-IMP-2026-00405",
+    "ip_address": "10.20.8.229",
+    "correlation_id": "req_2972088087843471",
+    "reason_code": null,
+    "before": {
+      "stage": "—"
+    },
+    "after": {
+      "stage": "RELEASED"
+    }
+  },
+  {
+    "id": "ea959f19-7eea-45e0-81e9-192459200e07",
+    "at": "2026-11-24T04:00:00.000Z",
+    "actor_id": "da38f02c-f07a-45d3-9914-3eee7c0cc8b8",
+    "delegator_id": null,
+    "action": "CUSTOMS.DUTY_PAYMENT.APPROVE",
+    "entity": "customs.duty_payments",
+    "entity_ref": "DP-2026-0406",
+    "ip_address": "10.20.7.132",
+    "correlation_id": "req_41496619f3c0eb00",
+    "reason_code": "MFA_STEP_UP_OK",
+    "before": {
+      "status": "REQUESTED"
+    },
+    "after": {
+      "status": "APPROVED"
+    }
+  },
+  {
+    "id": "993711a4-dfdc-4296-9e0a-d39bb4e6fbf5",
+    "at": "2026-11-23T11:12:00.000Z",
+    "actor_id": "5e36750d-7ff3-44fa-a33a-50b91433bbea",
+    "delegator_id": null,
+    "action": "JOB.TRANSITION",
+    "entity": "jobs.shipment_jobs",
+    "entity_ref": "JOB-CTG-IMP-2026-00406",
+    "ip_address": "10.20.9.233",
+    "correlation_id": "req_85983a0d3475b6e9",
+    "reason_code": null,
+    "before": {
+      "stage": "—"
+    },
+    "after": {
+      "stage": "ARRIVED"
+    }
+  },
+  {
+    "id": "15eb85f4-389b-48cc-bc51-26a9a3fc4f68",
+    "at": "2026-11-23T04:00:00.000Z",
+    "actor_id": "da38f02c-f07a-45d3-9914-3eee7c0cc8b8",
+    "delegator_id": null,
+    "action": "CUSTOMS.DUTY_PAYMENT.APPROVE",
+    "entity": "customs.duty_payments",
+    "entity_ref": "DP-2026-0405",
+    "ip_address": "10.20.6.116",
+    "correlation_id": "req_adbb8f1bbb2ae954",
+    "reason_code": "MFA_STEP_UP_OK",
+    "before": {
+      "status": "REQUESTED"
+    },
+    "after": {
+      "status": "APPROVED"
+    }
+  },
+  {
+    "id": "30ec62aa-daf3-44b6-beea-28ce6122f25d",
+    "at": "2026-11-22T04:00:00.000Z",
+    "actor_id": "da38f02c-f07a-45d3-9914-3eee7c0cc8b8",
+    "delegator_id": null,
+    "action": "CUSTOMS.DUTY_PAYMENT.APPROVE",
+    "entity": "customs.duty_payments",
+    "entity_ref": "DP-2026-0402",
+    "ip_address": "10.20.2.104",
+    "correlation_id": "req_f9a10b3447fad77f",
+    "reason_code": "MFA_STEP_UP_OK",
+    "before": {
+      "status": "REQUESTED"
+    },
+    "after": {
+      "status": "APPROVED"
+    }
+  },
+  {
+    "id": "d23ae205-2f29-48fe-b645-d4968e681584",
+    "at": "2026-11-21T18:24:00.000Z",
+    "actor_id": "5e36750d-7ff3-44fa-a33a-50b91433bbea",
+    "delegator_id": null,
+    "action": "JOB.TRANSITION",
+    "entity": "jobs.shipment_jobs",
+    "entity_ref": "JOB-BNP-IMP-2026-00407",
+    "ip_address": "10.20.7.114",
+    "correlation_id": "req_1b09258bd582daa5",
+    "reason_code": null,
+    "before": {
+      "stage": "—"
+    },
+    "after": {
+      "stage": "IN_DELIVERY"
+    }
+  },
+  {
+    "id": "ec2bd89b-dc69-4cc9-a81c-eaa0931eb0b1",
+    "at": "2026-11-20T01:36:00.000Z",
+    "actor_id": "5e36750d-7ff3-44fa-a33a-50b91433bbea",
+    "delegator_id": null,
+    "action": "JOB.TRANSITION",
+    "entity": "jobs.shipment_jobs",
+    "entity_ref": "JOB-DHK-IMP-2026-00408",
+    "ip_address": "10.20.1.204",
+    "correlation_id": "req_a25c4eb35886a33e",
+    "reason_code": null,
+    "before": {
+      "stage": "—"
+    },
+    "after": {
+      "stage": "GD_FILED"
+    }
+  },
+  {
+    "id": "e7e85532-2521-40d8-8e75-04e616106e45",
+    "at": "2026-11-18T08:48:00.000Z",
+    "actor_id": "5e36750d-7ff3-44fa-a33a-50b91433bbea",
+    "delegator_id": null,
+    "action": "JOB.TRANSITION",
+    "entity": "jobs.shipment_jobs",
+    "entity_ref": "JOB-CTG-IMP-2026-00409",
+    "ip_address": "10.20.5.171",
+    "correlation_id": "req_3c0b6334ad4ccdc5",
+    "reason_code": null,
+    "before": {
+      "stage": "—"
+    },
+    "after": {
+      "stage": "IN_DELIVERY"
+    }
+  },
+  {
+    "id": "973647ac-ab9e-4f19-8796-a3a02fc9886b",
+    "at": "2026-11-16T16:00:00.000Z",
+    "actor_id": "5e36750d-7ff3-44fa-a33a-50b91433bbea",
+    "delegator_id": null,
+    "action": "JOB.TRANSITION",
+    "entity": "jobs.shipment_jobs",
+    "entity_ref": "JOB-CTG-IMP-2026-00410",
+    "ip_address": "10.20.7.151",
+    "correlation_id": "req_dfc67edff8b21669",
+    "reason_code": null,
+    "before": {
+      "stage": "—"
+    },
+    "after": {
+      "stage": "DOCS_VERIFIED"
+    }
+  },
+  {
+    "id": "0902bd3b-c377-4c5a-b378-46f7dcf71522",
+    "at": "2026-11-16T04:00:00.000Z",
+    "actor_id": "da38f02c-f07a-45d3-9914-3eee7c0cc8b8",
+    "delegator_id": null,
+    "action": "CUSTOMS.DUTY_PAYMENT.APPROVE",
+    "entity": "customs.duty_payments",
+    "entity_ref": "DP-2026-0408",
+    "ip_address": "10.20.1.78",
+    "correlation_id": "req_22db5ba262991bf9",
+    "reason_code": "MFA_STEP_UP_OK",
+    "before": {
+      "status": "REQUESTED"
+    },
+    "after": {
+      "status": "APPROVED"
+    }
+  },
+  {
+    "id": "db0dd2e0-df9f-47ca-ba8f-73aaba787cc9",
+    "at": "2026-11-16T04:00:00.000Z",
+    "actor_id": "da38f02c-f07a-45d3-9914-3eee7c0cc8b8",
+    "delegator_id": null,
+    "action": "CUSTOMS.DUTY_PAYMENT.APPROVE",
+    "entity": "customs.duty_payments",
+    "entity_ref": "DP-2026-0410",
+    "ip_address": "10.20.9.102",
+    "correlation_id": "req_5444d6b2e3eefb16",
+    "reason_code": "MFA_STEP_UP_OK",
+    "before": {
+      "status": "REQUESTED"
+    },
+    "after": {
+      "status": "APPROVED"
+    }
+  },
+  {
+    "id": "1721db45-fe57-437a-8bfd-20a6890d0b50",
+    "at": "2026-11-14T23:12:00.000Z",
+    "actor_id": "5e36750d-7ff3-44fa-a33a-50b91433bbea",
+    "delegator_id": null,
+    "action": "JOB.TRANSITION",
+    "entity": "jobs.shipment_jobs",
+    "entity_ref": "JOB-DHK-EXP-2026-00411",
+    "ip_address": "10.20.2.238",
+    "correlation_id": "req_a5fe9acf8fb8802f",
+    "reason_code": null,
+    "before": {
+      "stage": "—"
+    },
+    "after": {
+      "stage": "BILLED"
+    }
+  },
+  {
+    "id": "fcefdba0-702c-4ee6-b18a-b18877f399e9",
+    "at": "2026-11-13T06:24:00.000Z",
+    "actor_id": "5e36750d-7ff3-44fa-a33a-50b91433bbea",
+    "delegator_id": null,
+    "action": "JOB.TRANSITION",
+    "entity": "jobs.shipment_jobs",
+    "entity_ref": "JOB-CTG-IMP-2026-00412",
+    "ip_address": "10.20.2.153",
+    "correlation_id": "req_45f14cde2c09de20",
+    "reason_code": null,
+    "before": {
+      "stage": "—"
+    },
+    "after": {
+      "stage": "DELIVERED"
+    }
+  },
+  {
+    "id": "79f558a0-eb53-4d37-b322-c904bece2b96",
+    "at": "2026-11-13T04:00:00.000Z",
+    "actor_id": "da38f02c-f07a-45d3-9914-3eee7c0cc8b8",
+    "delegator_id": null,
+    "action": "CUSTOMS.DUTY_PAYMENT.APPROVE",
+    "entity": "customs.duty_payments",
+    "entity_ref": "DP-2026-0404",
+    "ip_address": "10.20.5.90",
+    "correlation_id": "req_0d3b205abebb76ec",
+    "reason_code": "MFA_STEP_UP_OK",
+    "before": {
+      "status": "REQUESTED"
+    },
+    "after": {
+      "status": "APPROVED"
+    }
+  },
+  {
+    "id": "ecd70b37-4ec2-4406-b3e2-3264d1c0c8bc",
+    "at": "2026-11-13T04:00:00.000Z",
+    "actor_id": "da38f02c-f07a-45d3-9914-3eee7c0cc8b8",
+    "delegator_id": null,
+    "action": "FINANCE.INVOICE.FINALIZE",
+    "entity": "finance.invoices",
+    "entity_ref": "INV-2026-0087",
+    "ip_address": "10.20.2.159",
+    "correlation_id": "req_000da22995684817",
+    "reason_code": null,
+    "before": {
+      "status": "DRAFT",
+      "mushak_serial": null
+    },
+    "after": {
+      "status": "FINALIZED",
+      "mushak_serial": "DHK/2026-27/000142"
+    }
+  },
+  {
+    "id": "f025ab42-5705-4c80-ae88-ec2038568262",
+    "at": "2026-11-11T13:36:00.000Z",
+    "actor_id": "5e36750d-7ff3-44fa-a33a-50b91433bbea",
+    "delegator_id": null,
+    "action": "JOB.TRANSITION",
+    "entity": "jobs.shipment_jobs",
+    "entity_ref": "JOB-CTG-IMP-2026-00413",
+    "ip_address": "10.20.7.118",
+    "correlation_id": "req_59d67894756d35ba",
+    "reason_code": null,
+    "before": {
+      "stage": "—"
+    },
+    "after": {
+      "stage": "IN_TRANSIT"
+    }
+  },
+  {
+    "id": "5642a0e7-8001-44b5-a0d2-0b6017480da0",
+    "at": "2026-11-09T20:48:00.000Z",
+    "actor_id": "5e36750d-7ff3-44fa-a33a-50b91433bbea",
+    "delegator_id": null,
+    "action": "JOB.TRANSITION",
+    "entity": "jobs.shipment_jobs",
+    "entity_ref": "JOB-DHK-IMP-2026-00414",
+    "ip_address": "10.20.5.164",
+    "correlation_id": "req_dafb6f8b3702fca0",
+    "reason_code": null,
+    "before": {
+      "stage": "—"
+    },
+    "after": {
+      "stage": "DUTY_PAID"
+    }
+  },
+  {
+    "id": "df540ce3-497e-4206-8d42-e1caac5f8f1b",
+    "at": "2026-11-06T04:00:00.000Z",
+    "actor_id": "da38f02c-f07a-45d3-9914-3eee7c0cc8b8",
+    "delegator_id": null,
+    "action": "FINANCE.INVOICE.FINALIZE",
+    "entity": "finance.invoices",
+    "entity_ref": "INV-2026-0084",
+    "ip_address": "10.20.6.72",
+    "correlation_id": "req_05f153bf7df80b2c",
+    "reason_code": null,
+    "before": {
+      "status": "DRAFT",
+      "mushak_serial": null
+    },
+    "after": {
+      "status": "FINALIZED",
+      "mushak_serial": "CTG/2026-27/000214"
+    }
+  },
+  {
+    "id": "fd9e53c7-4502-4677-89b9-2f76353b4645",
+    "at": "2026-11-04T04:00:00.000Z",
+    "actor_id": "da38f02c-f07a-45d3-9914-3eee7c0cc8b8",
+    "delegator_id": null,
+    "action": "FINANCE.INVOICE.FINALIZE",
+    "entity": "finance.invoices",
+    "entity_ref": "INV-2026-0081",
+    "ip_address": "10.20.7.175",
+    "correlation_id": "req_751d1a52392b5cde",
+    "reason_code": null,
+    "before": {
+      "status": "DRAFT",
+      "mushak_serial": null
+    },
+    "after": {
+      "status": "FINALIZED",
+      "mushak_serial": "CTG/2026-27/000213"
+    }
+  },
+  {
+    "id": "03df0f19-5267-472a-9c78-83296d1880ed",
+    "at": "2026-10-29T04:00:00.000Z",
+    "actor_id": "da38f02c-f07a-45d3-9914-3eee7c0cc8b8",
+    "delegator_id": null,
+    "action": "FINANCE.INVOICE.FINALIZE",
+    "entity": "finance.invoices",
+    "entity_ref": "INV-2026-0082",
+    "ip_address": "10.20.6.128",
+    "correlation_id": "req_064b8e1c4ae63f33",
+    "reason_code": null,
+    "before": {
+      "status": "DRAFT",
+      "mushak_serial": null
+    },
+    "after": {
+      "status": "FINALIZED",
+      "mushak_serial": "DHK/2026-27/000141"
+    }
+  },
+  {
+    "id": "a1aff74d-bb78-46b6-90f5-e1c2084c4661",
+    "at": "2026-10-27T04:00:00.000Z",
+    "actor_id": "da38f02c-f07a-45d3-9914-3eee7c0cc8b8",
+    "delegator_id": null,
+    "action": "FINANCE.INVOICE.FINALIZE",
+    "entity": "finance.invoices",
+    "entity_ref": "INV-2026-0085",
+    "ip_address": "10.20.5.177",
+    "correlation_id": "req_2483eb6c302e13cc",
+    "reason_code": null,
+    "before": {
+      "status": "DRAFT",
+      "mushak_serial": null
+    },
+    "after": {
+      "status": "FINALIZED",
+      "mushak_serial": "BNP/2026-27/000038"
+    }
+  }
+]

@@ -1,0 +1,1850 @@
+[
+  {
+    "id": "17102a31-f136-4314-8c90-d6e489d9bea3",
+    "job_id": "cd82c3cd-1b69-4149-b853-895383e6dda6",
+    "fields": [
+      {
+        "field": "Shipper / exporter name",
+        "lc": "✓ consistent",
+        "invoice": "✓ consistent",
+        "packing_list": "✓ consistent",
+        "transport_doc": "✓ consistent",
+        "match": true
+      },
+      {
+        "field": "Consignee name",
+        "lc": "✓ consistent",
+        "invoice": "✓ consistent",
+        "packing_list": "✓ consistent",
+        "transport_doc": "✓ consistent",
+        "match": true
+      },
+      {
+        "field": "Consignee BIN",
+        "lc": "✓ consistent",
+        "invoice": "✓ consistent",
+        "packing_list": "✓ consistent",
+        "transport_doc": "✓ consistent",
+        "match": true
+      },
+      {
+        "field": "Invoice no. / date",
+        "lc": "✓ consistent",
+        "invoice": "✓ consistent",
+        "packing_list": "✓ consistent",
+        "transport_doc": "✓ consistent",
+        "match": true
+      },
+      {
+        "field": "Currency",
+        "lc": "✓ consistent",
+        "invoice": "✓ consistent",
+        "packing_list": "✓ consistent",
+        "transport_doc": "✓ consistent",
+        "match": true
+      },
+      {
+        "field": "Total FOB / CIF value",
+        "lc": "✓ consistent",
+        "invoice": "✓ consistent",
+        "packing_list": "✓ consistent",
+        "transport_doc": "✓ consistent",
+        "match": true
+      },
+      {
+        "field": "Package quantity",
+        "lc": "1175",
+        "invoice": "1175",
+        "packing_list": "1175",
+        "transport_doc": "1175",
+        "match": true
+      },
+      {
+        "field": "Gross weight (kg)",
+        "lc": "19475",
+        "invoice": "19475",
+        "packing_list": "19475",
+        "transport_doc": "19475",
+        "match": true
+      },
+      {
+        "field": "HS code (8-digit)",
+        "lc": "85166000",
+        "invoice": "85166000",
+        "packing_list": "85166000",
+        "transport_doc": "85166000",
+        "match": true
+      }
+    ],
+    "result": "PASSED",
+    "discrepancy_count": 0,
+    "verified_by": "4a9afa04-8915-4547-9536-342d0b6c877e",
+    "verified_at": "2026-11-13T04:00:00.000Z",
+    "waiver_reason": null,
+    "waived_by": null
+  },
+  {
+    "id": "1c53027f-a5ef-4249-904b-b7cc84a784dc",
+    "job_id": "71933f1c-9320-4cb6-8ff9-1eac8a6f0e78",
+    "fields": [
+      {
+        "field": "Shipper / exporter name",
+        "lc": "✓ consistent",
+        "invoice": "✓ consistent",
+        "packing_list": "✓ consistent",
+        "transport_doc": "✓ consistent",
+        "match": true
+      },
+      {
+        "field": "Consignee name",
+        "lc": "✓ consistent",
+        "invoice": "✓ consistent",
+        "packing_list": "✓ consistent",
+        "transport_doc": "✓ consistent",
+        "match": true
+      },
+      {
+        "field": "Consignee BIN",
+        "lc": "✓ consistent",
+        "invoice": "✓ consistent",
+        "packing_list": "✓ consistent",
+        "transport_doc": "✓ consistent",
+        "match": true
+      },
+      {
+        "field": "Invoice no. / date",
+        "lc": "✓ consistent",
+        "invoice": "✓ consistent",
+        "packing_list": "✓ consistent",
+        "transport_doc": "✓ consistent",
+        "match": true
+      },
+      {
+        "field": "Currency",
+        "lc": "✓ consistent",
+        "invoice": "✓ consistent",
+        "packing_list": "✓ consistent",
+        "transport_doc": "✓ consistent",
+        "match": true
+      },
+      {
+        "field": "Total FOB / CIF value",
+        "lc": "✓ consistent",
+        "invoice": "✓ consistent",
+        "packing_list": "✓ consistent",
+        "transport_doc": "✓ consistent",
+        "match": true
+      },
+      {
+        "field": "Package quantity",
+        "lc": "736",
+        "invoice": "736",
+        "packing_list": "736",
+        "transport_doc": "736",
+        "match": true
+      },
+      {
+        "field": "Gross weight (kg)",
+        "lc": "15456",
+        "invoice": "15456",
+        "packing_list": "15456",
+        "transport_doc": "15456",
+        "match": true
+      },
+      {
+        "field": "HS code (8-digit)",
+        "lc": "72085100",
+        "invoice": "72085100",
+        "packing_list": "72085100",
+        "transport_doc": "72085100",
+        "match": true
+      }
+    ],
+    "result": "PASSED",
+    "discrepancy_count": 0,
+    "verified_by": "4a9afa04-8915-4547-9536-342d0b6c877e",
+    "verified_at": "2026-09-30T04:00:00.000Z",
+    "waiver_reason": null,
+    "waived_by": null
+  },
+  {
+    "id": "01707515-f322-47c0-adb7-c67e7715092a",
+    "job_id": "42e8110c-e7fa-4740-b774-daec4fc8b904",
+    "fields": [
+      {
+        "field": "Shipper / exporter name",
+        "lc": "✓ consistent",
+        "invoice": "✓ consistent",
+        "packing_list": "✓ consistent",
+        "transport_doc": "✓ consistent",
+        "match": true
+      },
+      {
+        "field": "Consignee name",
+        "lc": "✓ consistent",
+        "invoice": "✓ consistent",
+        "packing_list": "✓ consistent",
+        "transport_doc": "✓ consistent",
+        "match": true
+      },
+      {
+        "field": "Consignee BIN",
+        "lc": "✓ consistent",
+        "invoice": "✓ consistent",
+        "packing_list": "✓ consistent",
+        "transport_doc": "✓ consistent",
+        "match": true
+      },
+      {
+        "field": "Invoice no. / date",
+        "lc": "✓ consistent",
+        "invoice": "✓ consistent",
+        "packing_list": "✓ consistent",
+        "transport_doc": "✓ consistent",
+        "match": true
+      },
+      {
+        "field": "Currency",
+        "lc": "✓ consistent",
+        "invoice": "✓ consistent",
+        "packing_list": "✓ consistent",
+        "transport_doc": "✓ consistent",
+        "match": true
+      },
+      {
+        "field": "Total FOB / CIF value",
+        "lc": "✓ consistent",
+        "invoice": "✓ consistent",
+        "packing_list": "✓ consistent",
+        "transport_doc": "✓ consistent",
+        "match": true
+      },
+      {
+        "field": "Package quantity",
+        "lc": "1940",
+        "invoice": "1940",
+        "packing_list": "1940",
+        "transport_doc": "1940",
+        "match": true
+      },
+      {
+        "field": "Gross weight (kg)",
+        "lc": "41472",
+        "invoice": "41472",
+        "packing_list": "41472",
+        "transport_doc": "41472",
+        "match": true
+      },
+      {
+        "field": "HS code (8-digit)",
+        "lc": "61091000",
+        "invoice": "61091000",
+        "packing_list": "61091000",
+        "transport_doc": "61091000",
+        "match": true
+      }
+    ],
+    "result": "PASSED",
+    "discrepancy_count": 0,
+    "verified_by": "4a9afa04-8915-4547-9536-342d0b6c877e",
+    "verified_at": "2026-11-11T04:00:00.000Z",
+    "waiver_reason": null,
+    "waived_by": null
+  },
+  {
+    "id": "de09696e-524f-4d9d-ad3b-698a3fd16398",
+    "job_id": "d66750eb-daa1-4f22-b6e7-1cce0db50256",
+    "fields": [
+      {
+        "field": "Shipper / exporter name",
+        "lc": "✓ consistent",
+        "invoice": "✓ consistent",
+        "packing_list": "✓ consistent",
+        "transport_doc": "✓ consistent",
+        "match": true
+      },
+      {
+        "field": "Consignee name",
+        "lc": "✓ consistent",
+        "invoice": "✓ consistent",
+        "packing_list": "✓ consistent",
+        "transport_doc": "✓ consistent",
+        "match": true
+      },
+      {
+        "field": "Consignee BIN",
+        "lc": "✓ consistent",
+        "invoice": "✓ consistent",
+        "packing_list": "✓ consistent",
+        "transport_doc": "✓ consistent",
+        "match": true
+      },
+      {
+        "field": "Invoice no. / date",
+        "lc": "✓ consistent",
+        "invoice": "✓ consistent",
+        "packing_list": "✓ consistent",
+        "transport_doc": "✓ consistent",
+        "match": true
+      },
+      {
+        "field": "Currency",
+        "lc": "✓ consistent",
+        "invoice": "✓ consistent",
+        "packing_list": "✓ consistent",
+        "transport_doc": "✓ consistent",
+        "match": true
+      },
+      {
+        "field": "Total FOB / CIF value",
+        "lc": "✓ consistent",
+        "invoice": "✓ consistent",
+        "packing_list": "✓ consistent",
+        "transport_doc": "✓ consistent",
+        "match": true
+      },
+      {
+        "field": "Package quantity",
+        "lc": "1109",
+        "invoice": "1109",
+        "packing_list": "1109",
+        "transport_doc": "1109",
+        "match": true
+      },
+      {
+        "field": "Gross weight (kg)",
+        "lc": "23684",
+        "invoice": "23684",
+        "packing_list": "23684",
+        "transport_doc": "23684",
+        "match": true
+      },
+      {
+        "field": "HS code (8-digit)",
+        "lc": "61102000",
+        "invoice": "61102000",
+        "packing_list": "61102000",
+        "transport_doc": "61102000",
+        "match": true
+      }
+    ],
+    "result": "PASSED",
+    "discrepancy_count": 0,
+    "verified_by": "4a9afa04-8915-4547-9536-342d0b6c877e",
+    "verified_at": "2026-11-26T04:00:00.000Z",
+    "waiver_reason": null,
+    "waived_by": null
+  },
+  {
+    "id": "155197e7-c368-4d1c-81a0-0544489a8bc9",
+    "job_id": "1d5b52f4-19c9-48be-967b-19d3f5a09818",
+    "fields": [
+      {
+        "field": "Shipper / exporter name",
+        "lc": "✓ consistent",
+        "invoice": "✓ consistent",
+        "packing_list": "✓ consistent",
+        "transport_doc": "✓ consistent",
+        "match": true
+      },
+      {
+        "field": "Consignee name",
+        "lc": "✓ consistent",
+        "invoice": "✓ consistent",
+        "packing_list": "✓ consistent",
+        "transport_doc": "✓ consistent",
+        "match": true
+      },
+      {
+        "field": "Consignee BIN",
+        "lc": "✓ consistent",
+        "invoice": "✓ consistent",
+        "packing_list": "✓ consistent",
+        "transport_doc": "✓ consistent",
+        "match": true
+      },
+      {
+        "field": "Invoice no. / date",
+        "lc": "✓ consistent",
+        "invoice": "✓ consistent",
+        "packing_list": "✓ consistent",
+        "transport_doc": "✓ consistent",
+        "match": true
+      },
+      {
+        "field": "Currency",
+        "lc": "✓ consistent",
+        "invoice": "✓ consistent",
+        "packing_list": "✓ consistent",
+        "transport_doc": "✓ consistent",
+        "match": true
+      },
+      {
+        "field": "Total FOB / CIF value",
+        "lc": "✓ consistent",
+        "invoice": "✓ consistent",
+        "packing_list": "✓ consistent",
+        "transport_doc": "✓ consistent",
+        "match": true
+      },
+      {
+        "field": "Package quantity",
+        "lc": "163",
+        "invoice": "163",
+        "packing_list": "163",
+        "transport_doc": "163",
+        "match": true
+      },
+      {
+        "field": "Gross weight (kg)",
+        "lc": "720",
+        "invoice": "720",
+        "packing_list": "720",
+        "transport_doc": "720",
+        "match": true
+      },
+      {
+        "field": "HS code (8-digit)",
+        "lc": "30049099",
+        "invoice": "30049099",
+        "packing_list": "30049099",
+        "transport_doc": "30049099",
+        "match": true
+      }
+    ],
+    "result": "PASSED",
+    "discrepancy_count": 0,
+    "verified_by": "4a9afa04-8915-4547-9536-342d0b6c877e",
+    "verified_at": "2026-11-11T04:00:00.000Z",
+    "waiver_reason": null,
+    "waived_by": null
+  },
+  {
+    "id": "fe8d4248-7368-4448-a0b9-6a50a53312f6",
+    "job_id": "3f8dc019-8bc6-4cdf-bd22-8a4a2b925a0d",
+    "fields": [
+      {
+        "field": "Shipper / exporter name",
+        "lc": "✓ consistent",
+        "invoice": "✓ consistent",
+        "packing_list": "✓ consistent",
+        "transport_doc": "✓ consistent",
+        "match": true
+      },
+      {
+        "field": "Consignee name",
+        "lc": "✓ consistent",
+        "invoice": "✓ consistent",
+        "packing_list": "✓ consistent",
+        "transport_doc": "✓ consistent",
+        "match": true
+      },
+      {
+        "field": "Consignee BIN",
+        "lc": "✓ consistent",
+        "invoice": "✓ consistent",
+        "packing_list": "✓ consistent",
+        "transport_doc": "✓ consistent",
+        "match": true
+      },
+      {
+        "field": "Invoice no. / date",
+        "lc": "✓ consistent",
+        "invoice": "✓ consistent",
+        "packing_list": "✓ consistent",
+        "transport_doc": "✓ consistent",
+        "match": true
+      },
+      {
+        "field": "Currency",
+        "lc": "✓ consistent",
+        "invoice": "✓ consistent",
+        "packing_list": "✓ consistent",
+        "transport_doc": "✓ consistent",
+        "match": true
+      },
+      {
+        "field": "Total FOB / CIF value",
+        "lc": "✓ consistent",
+        "invoice": "✓ consistent",
+        "packing_list": "✓ consistent",
+        "transport_doc": "✓ consistent",
+        "match": true
+      },
+      {
+        "field": "Package quantity",
+        "lc": "904",
+        "invoice": "904",
+        "packing_list": "904",
+        "transport_doc": "904",
+        "match": true
+      },
+      {
+        "field": "Gross weight (kg)",
+        "lc": "44082",
+        "invoice": "44082",
+        "packing_list": "44082",
+        "transport_doc": "44082",
+        "match": true
+      },
+      {
+        "field": "HS code (8-digit)",
+        "lc": "08081000",
+        "invoice": "08081000",
+        "packing_list": "08081000",
+        "transport_doc": "08081000",
+        "match": true
+      }
+    ],
+    "result": "PASSED",
+    "discrepancy_count": 0,
+    "verified_by": "4a9afa04-8915-4547-9536-342d0b6c877e",
+    "verified_at": "2026-11-14T04:00:00.000Z",
+    "waiver_reason": null,
+    "waived_by": null
+  },
+  {
+    "id": "cb20ba87-6b2d-4925-88d7-c0c0dbc5194a",
+    "job_id": "080c3ea2-8470-4ba4-bb41-a13a3c79d6db",
+    "fields": [
+      {
+        "field": "Shipper / exporter name",
+        "lc": "✓ consistent",
+        "invoice": "✓ consistent",
+        "packing_list": "✓ consistent",
+        "transport_doc": "✓ consistent",
+        "match": true
+      },
+      {
+        "field": "Consignee name",
+        "lc": "✓ consistent",
+        "invoice": "✓ consistent",
+        "packing_list": "✓ consistent",
+        "transport_doc": "✓ consistent",
+        "match": true
+      },
+      {
+        "field": "Consignee BIN",
+        "lc": "✓ consistent",
+        "invoice": "✓ consistent",
+        "packing_list": "✓ consistent",
+        "transport_doc": "✓ consistent",
+        "match": true
+      },
+      {
+        "field": "Invoice no. / date",
+        "lc": "✓ consistent",
+        "invoice": "✓ consistent",
+        "packing_list": "✓ consistent",
+        "transport_doc": "✓ consistent",
+        "match": true
+      },
+      {
+        "field": "Currency",
+        "lc": "✓ consistent",
+        "invoice": "✓ consistent",
+        "packing_list": "✓ consistent",
+        "transport_doc": "✓ consistent",
+        "match": true
+      },
+      {
+        "field": "Total FOB / CIF value",
+        "lc": "✓ consistent",
+        "invoice": "✓ consistent",
+        "packing_list": "✓ consistent",
+        "transport_doc": "✓ consistent",
+        "match": true
+      },
+      {
+        "field": "Package quantity",
+        "lc": "31",
+        "invoice": "31",
+        "packing_list": "31",
+        "transport_doc": "31",
+        "match": true
+      },
+      {
+        "field": "Gross weight (kg)",
+        "lc": "42981",
+        "invoice": "42981",
+        "packing_list": "42981",
+        "transport_doc": "42981",
+        "match": true
+      },
+      {
+        "field": "HS code (8-digit)",
+        "lc": "07031019",
+        "invoice": "07031019",
+        "packing_list": "07031019",
+        "transport_doc": "07031019",
+        "match": true
+      }
+    ],
+    "result": "PASSED",
+    "discrepancy_count": 0,
+    "verified_by": "4a9afa04-8915-4547-9536-342d0b6c877e",
+    "verified_at": "2026-11-07T04:00:00.000Z",
+    "waiver_reason": null,
+    "waived_by": null
+  },
+  {
+    "id": "c5b8457d-3ef6-4bdb-9edf-764482395463",
+    "job_id": "ce9e1555-0029-4c32-b592-d810338ea4d5",
+    "fields": [
+      {
+        "field": "Shipper / exporter name",
+        "lc": "✓ consistent",
+        "invoice": "✓ consistent",
+        "packing_list": "✓ consistent",
+        "transport_doc": "✓ consistent",
+        "match": true
+      },
+      {
+        "field": "Consignee name",
+        "lc": "✓ consistent",
+        "invoice": "✓ consistent",
+        "packing_list": "✓ consistent",
+        "transport_doc": "✓ consistent",
+        "match": true
+      },
+      {
+        "field": "Consignee BIN",
+        "lc": "✓ consistent",
+        "invoice": "✓ consistent",
+        "packing_list": "✓ consistent",
+        "transport_doc": "✓ consistent",
+        "match": true
+      },
+      {
+        "field": "Invoice no. / date",
+        "lc": "✓ consistent",
+        "invoice": "✓ consistent",
+        "packing_list": "✓ consistent",
+        "transport_doc": "✓ consistent",
+        "match": true
+      },
+      {
+        "field": "Currency",
+        "lc": "✓ consistent",
+        "invoice": "✓ consistent",
+        "packing_list": "✓ consistent",
+        "transport_doc": "✓ consistent",
+        "match": true
+      },
+      {
+        "field": "Total FOB / CIF value",
+        "lc": "✓ consistent",
+        "invoice": "✓ consistent",
+        "packing_list": "✓ consistent",
+        "transport_doc": "✓ consistent",
+        "match": true
+      },
+      {
+        "field": "Package quantity",
+        "lc": "73",
+        "invoice": "73",
+        "packing_list": "73",
+        "transport_doc": "73",
+        "match": true
+      },
+      {
+        "field": "Gross weight (kg)",
+        "lc": "1850",
+        "invoice": "1850",
+        "packing_list": "1850",
+        "transport_doc": "1850",
+        "match": true
+      },
+      {
+        "field": "HS code (8-digit)",
+        "lc": "85176200",
+        "invoice": "85176200",
+        "packing_list": "85176200",
+        "transport_doc": "85176200",
+        "match": true
+      }
+    ],
+    "result": "PASSED",
+    "discrepancy_count": 0,
+    "verified_by": "4a9afa04-8915-4547-9536-342d0b6c877e",
+    "verified_at": "2026-11-13T04:00:00.000Z",
+    "waiver_reason": null,
+    "waived_by": null
+  },
+  {
+    "id": "8a1787df-0c90-4116-b628-cfabc167bb6b",
+    "job_id": "ba654668-6b37-4226-8138-40d78d5b682e",
+    "fields": [
+      {
+        "field": "Shipper / exporter name",
+        "lc": "✓ consistent",
+        "invoice": "✓ consistent",
+        "packing_list": "✓ consistent",
+        "transport_doc": "✓ consistent",
+        "match": true
+      },
+      {
+        "field": "Consignee name",
+        "lc": "✓ consistent",
+        "invoice": "✓ consistent",
+        "packing_list": "✓ consistent",
+        "transport_doc": "✓ consistent",
+        "match": true
+      },
+      {
+        "field": "Consignee BIN",
+        "lc": "✓ consistent",
+        "invoice": "✓ consistent",
+        "packing_list": "✓ consistent",
+        "transport_doc": "✓ consistent",
+        "match": true
+      },
+      {
+        "field": "Invoice no. / date",
+        "lc": "✓ consistent",
+        "invoice": "✓ consistent",
+        "packing_list": "✓ consistent",
+        "transport_doc": "✓ consistent",
+        "match": true
+      },
+      {
+        "field": "Currency",
+        "lc": "✓ consistent",
+        "invoice": "✓ consistent",
+        "packing_list": "✓ consistent",
+        "transport_doc": "✓ consistent",
+        "match": true
+      },
+      {
+        "field": "Total FOB / CIF value",
+        "lc": "✓ consistent",
+        "invoice": "✓ consistent",
+        "packing_list": "✓ consistent",
+        "transport_doc": "✓ consistent",
+        "match": true
+      },
+      {
+        "field": "Package quantity",
+        "lc": "1726",
+        "invoice": "1726",
+        "packing_list": "1726",
+        "transport_doc": "1726",
+        "match": true
+      },
+      {
+        "field": "Gross weight (kg)",
+        "lc": "38807",
+        "invoice": "38807",
+        "packing_list": "38807",
+        "transport_doc": "38807",
+        "match": true
+      },
+      {
+        "field": "HS code (8-digit)",
+        "lc": "55095300",
+        "invoice": "55095300",
+        "packing_list": "55095300",
+        "transport_doc": "55095300",
+        "match": true
+      }
+    ],
+    "result": "PASSED",
+    "discrepancy_count": 0,
+    "verified_by": "4a9afa04-8915-4547-9536-342d0b6c877e",
+    "verified_at": "2026-11-09T04:00:00.000Z",
+    "waiver_reason": null,
+    "waived_by": null
+  },
+  {
+    "id": "8482a72b-f987-43d4-85ad-a50bf7a2ecca",
+    "job_id": "1001f76b-25a2-4cdd-9e92-ba5c9cb03b59",
+    "fields": [
+      {
+        "field": "Shipper / exporter name",
+        "lc": "✓ consistent",
+        "invoice": "✓ consistent",
+        "packing_list": "✓ consistent",
+        "transport_doc": "✓ consistent",
+        "match": true
+      },
+      {
+        "field": "Consignee name",
+        "lc": "✓ consistent",
+        "invoice": "✓ consistent",
+        "packing_list": "✓ consistent",
+        "transport_doc": "✓ consistent",
+        "match": true
+      },
+      {
+        "field": "Consignee BIN",
+        "lc": "✓ consistent",
+        "invoice": "✓ consistent",
+        "packing_list": "✓ consistent",
+        "transport_doc": "✓ consistent",
+        "match": true
+      },
+      {
+        "field": "Invoice no. / date",
+        "lc": "✓ consistent",
+        "invoice": "✓ consistent",
+        "packing_list": "✓ consistent",
+        "transport_doc": "✓ consistent",
+        "match": true
+      },
+      {
+        "field": "Currency",
+        "lc": "✓ consistent",
+        "invoice": "✓ consistent",
+        "packing_list": "✓ consistent",
+        "transport_doc": "✓ consistent",
+        "match": true
+      },
+      {
+        "field": "Total FOB / CIF value",
+        "lc": "✓ consistent",
+        "invoice": "✓ consistent",
+        "packing_list": "✓ consistent",
+        "transport_doc": "✓ consistent",
+        "match": true
+      },
+      {
+        "field": "Package quantity",
+        "lc": "807",
+        "invoice": "807",
+        "packing_list": "807",
+        "transport_doc": "767",
+        "match": false
+      },
+      {
+        "field": "Gross weight (kg)",
+        "lc": "18372",
+        "invoice": "18372",
+        "packing_list": "18372",
+        "transport_doc": "18372",
+        "match": true
+      },
+      {
+        "field": "HS code (8-digit)",
+        "lc": "87089900",
+        "invoice": "87089900",
+        "packing_list": "87089900",
+        "transport_doc": "87089900",
+        "match": true
+      }
+    ],
+    "result": "DISCREPANCY_OPEN",
+    "discrepancy_count": 1,
+    "verified_by": "4a9afa04-8915-4547-9536-342d0b6c877e",
+    "verified_at": "2026-11-26T04:00:00.000Z",
+    "waiver_reason": null,
+    "waived_by": null
+  },
+  {
+    "id": "a3203999-87d0-45c5-8ad0-ac48923b3d75",
+    "job_id": "94d21751-c81d-4a52-9b68-a6f23eb1b059",
+    "fields": [
+      {
+        "field": "Shipper / exporter name",
+        "lc": "✓ consistent",
+        "invoice": "✓ consistent",
+        "packing_list": "✓ consistent",
+        "transport_doc": "✓ consistent",
+        "match": true
+      },
+      {
+        "field": "Consignee name",
+        "lc": "✓ consistent",
+        "invoice": "✓ consistent",
+        "packing_list": "✓ consistent",
+        "transport_doc": "✓ consistent",
+        "match": true
+      },
+      {
+        "field": "Consignee BIN",
+        "lc": "✓ consistent",
+        "invoice": "✓ consistent",
+        "packing_list": "✓ consistent",
+        "transport_doc": "✓ consistent",
+        "match": true
+      },
+      {
+        "field": "Invoice no. / date",
+        "lc": "✓ consistent",
+        "invoice": "✓ consistent",
+        "packing_list": "✓ consistent",
+        "transport_doc": "✓ consistent",
+        "match": true
+      },
+      {
+        "field": "Currency",
+        "lc": "✓ consistent",
+        "invoice": "✓ consistent",
+        "packing_list": "✓ consistent",
+        "transport_doc": "✓ consistent",
+        "match": true
+      },
+      {
+        "field": "Total FOB / CIF value",
+        "lc": "✓ consistent",
+        "invoice": "✓ consistent",
+        "packing_list": "✓ consistent",
+        "transport_doc": "✓ consistent",
+        "match": true
+      },
+      {
+        "field": "Package quantity",
+        "lc": "168",
+        "invoice": "168",
+        "packing_list": "168",
+        "transport_doc": "168",
+        "match": true
+      },
+      {
+        "field": "Gross weight (kg)",
+        "lc": "1100",
+        "invoice": "1100",
+        "packing_list": "1100",
+        "transport_doc": "1100",
+        "match": true
+      },
+      {
+        "field": "HS code (8-digit)",
+        "lc": "62034200",
+        "invoice": "62034200",
+        "packing_list": "62034200",
+        "transport_doc": "62034200",
+        "match": true
+      }
+    ],
+    "result": "PASSED",
+    "discrepancy_count": 0,
+    "verified_by": "4a9afa04-8915-4547-9536-342d0b6c877e",
+    "verified_at": "2026-10-13T04:00:00.000Z",
+    "waiver_reason": null,
+    "waived_by": null
+  },
+  {
+    "id": "ab8c6c4b-fd9a-4fd4-958e-3cfe5477b9fb",
+    "job_id": "e0915124-d26c-4525-a532-fddb59fa2394",
+    "fields": [
+      {
+        "field": "Shipper / exporter name",
+        "lc": "✓ consistent",
+        "invoice": "✓ consistent",
+        "packing_list": "✓ consistent",
+        "transport_doc": "✓ consistent",
+        "match": true
+      },
+      {
+        "field": "Consignee name",
+        "lc": "✓ consistent",
+        "invoice": "✓ consistent",
+        "packing_list": "✓ consistent",
+        "transport_doc": "✓ consistent",
+        "match": true
+      },
+      {
+        "field": "Consignee BIN",
+        "lc": "✓ consistent",
+        "invoice": "✓ consistent",
+        "packing_list": "✓ consistent",
+        "transport_doc": "✓ consistent",
+        "match": true
+      },
+      {
+        "field": "Invoice no. / date",
+        "lc": "✓ consistent",
+        "invoice": "✓ consistent",
+        "packing_list": "✓ consistent",
+        "transport_doc": "✓ consistent",
+        "match": true
+      },
+      {
+        "field": "Currency",
+        "lc": "✓ consistent",
+        "invoice": "✓ consistent",
+        "packing_list": "✓ consistent",
+        "transport_doc": "✓ consistent",
+        "match": true
+      },
+      {
+        "field": "Total FOB / CIF value",
+        "lc": "✓ consistent",
+        "invoice": "✓ consistent",
+        "packing_list": "✓ consistent",
+        "transport_doc": "✓ consistent",
+        "match": true
+      },
+      {
+        "field": "Package quantity",
+        "lc": "1848",
+        "invoice": "1848",
+        "packing_list": "1848",
+        "transport_doc": "1848",
+        "match": true
+      },
+      {
+        "field": "Gross weight (kg)",
+        "lc": "35213",
+        "invoice": "35213",
+        "packing_list": "35213",
+        "transport_doc": "35213",
+        "match": true
+      },
+      {
+        "field": "HS code (8-digit)",
+        "lc": "21069099",
+        "invoice": "21069099",
+        "packing_list": "21069099",
+        "transport_doc": "21069099",
+        "match": true
+      }
+    ],
+    "result": "PASSED",
+    "discrepancy_count": 0,
+    "verified_by": "4a9afa04-8915-4547-9536-342d0b6c877e",
+    "verified_at": "2026-11-03T04:00:00.000Z",
+    "waiver_reason": null,
+    "waived_by": null
+  },
+  {
+    "id": "059b2b22-710d-4d0c-8144-803de57d96da",
+    "job_id": "9c015afa-db31-4b3a-9b73-3eec22481259",
+    "fields": [
+      {
+        "field": "Shipper / exporter name",
+        "lc": "✓ consistent",
+        "invoice": "✓ consistent",
+        "packing_list": "✓ consistent",
+        "transport_doc": "✓ consistent",
+        "match": true
+      },
+      {
+        "field": "Consignee name",
+        "lc": "✓ consistent",
+        "invoice": "✓ consistent",
+        "packing_list": "✓ consistent",
+        "transport_doc": "✓ consistent",
+        "match": true
+      },
+      {
+        "field": "Consignee BIN",
+        "lc": "✓ consistent",
+        "invoice": "✓ consistent",
+        "packing_list": "✓ consistent",
+        "transport_doc": "✓ consistent",
+        "match": true
+      },
+      {
+        "field": "Invoice no. / date",
+        "lc": "✓ consistent",
+        "invoice": "✓ consistent",
+        "packing_list": "✓ consistent",
+        "transport_doc": "✓ consistent",
+        "match": true
+      },
+      {
+        "field": "Currency",
+        "lc": "✓ consistent",
+        "invoice": "✓ consistent",
+        "packing_list": "✓ consistent",
+        "transport_doc": "✓ consistent",
+        "match": true
+      },
+      {
+        "field": "Total FOB / CIF value",
+        "lc": "✓ consistent",
+        "invoice": "✓ consistent",
+        "packing_list": "✓ consistent",
+        "transport_doc": "✓ consistent",
+        "match": true
+      },
+      {
+        "field": "Package quantity",
+        "lc": "2934",
+        "invoice": "2934",
+        "packing_list": "2934",
+        "transport_doc": "2934",
+        "match": true
+      },
+      {
+        "field": "Gross weight (kg)",
+        "lc": "71346",
+        "invoice": "71346",
+        "packing_list": "71346",
+        "transport_doc": "71346",
+        "match": true
+      },
+      {
+        "field": "HS code (8-digit)",
+        "lc": "39011000",
+        "invoice": "39011000",
+        "packing_list": "39011000",
+        "transport_doc": "39011000",
+        "match": true
+      }
+    ],
+    "result": "PASSED",
+    "discrepancy_count": 0,
+    "verified_by": "4a9afa04-8915-4547-9536-342d0b6c877e",
+    "verified_at": "2026-11-19T04:00:00.000Z",
+    "waiver_reason": null,
+    "waived_by": null
+  },
+  {
+    "id": "a746ec00-822f-4929-a7ce-297c3b5491a3",
+    "job_id": "c8f59ff7-a0e8-439c-833d-e89ac0aef6cc",
+    "fields": [
+      {
+        "field": "Shipper / exporter name",
+        "lc": "✓ consistent",
+        "invoice": "✓ consistent",
+        "packing_list": "✓ consistent",
+        "transport_doc": "✓ consistent",
+        "match": true
+      },
+      {
+        "field": "Consignee name",
+        "lc": "✓ consistent",
+        "invoice": "✓ consistent",
+        "packing_list": "✓ consistent",
+        "transport_doc": "✓ consistent",
+        "match": true
+      },
+      {
+        "field": "Consignee BIN",
+        "lc": "✓ consistent",
+        "invoice": "✓ consistent",
+        "packing_list": "✓ consistent",
+        "transport_doc": "✓ consistent",
+        "match": true
+      },
+      {
+        "field": "Invoice no. / date",
+        "lc": "✓ consistent",
+        "invoice": "✓ consistent",
+        "packing_list": "✓ consistent",
+        "transport_doc": "✓ consistent",
+        "match": true
+      },
+      {
+        "field": "Currency",
+        "lc": "✓ consistent",
+        "invoice": "✓ consistent",
+        "packing_list": "✓ consistent",
+        "transport_doc": "✓ consistent",
+        "match": true
+      },
+      {
+        "field": "Total FOB / CIF value",
+        "lc": "✓ consistent",
+        "invoice": "✓ consistent",
+        "packing_list": "✓ consistent",
+        "transport_doc": "✓ consistent",
+        "match": true
+      },
+      {
+        "field": "Package quantity",
+        "lc": "446",
+        "invoice": "446",
+        "packing_list": "446",
+        "transport_doc": "446",
+        "match": true
+      },
+      {
+        "field": "Gross weight (kg)",
+        "lc": "25638",
+        "invoice": "25638",
+        "packing_list": "25638",
+        "transport_doc": "25638",
+        "match": true
+      },
+      {
+        "field": "HS code (8-digit)",
+        "lc": "85414300",
+        "invoice": "85414300",
+        "packing_list": "85414300",
+        "transport_doc": "85414300",
+        "match": true
+      }
+    ],
+    "result": "PASSED",
+    "discrepancy_count": 0,
+    "verified_by": "4a9afa04-8915-4547-9536-342d0b6c877e",
+    "verified_at": "2026-11-11T04:00:00.000Z",
+    "waiver_reason": null,
+    "waived_by": null
+  },
+  {
+    "id": "73cff576-1abf-46c8-a085-6982027bd3e6",
+    "job_id": "ea540b6b-b4aa-4105-a556-2647ffbcb745",
+    "fields": [
+      {
+        "field": "Shipper / exporter name",
+        "lc": "✓ consistent",
+        "invoice": "✓ consistent",
+        "packing_list": "✓ consistent",
+        "transport_doc": "✓ consistent",
+        "match": true
+      },
+      {
+        "field": "Consignee name",
+        "lc": "✓ consistent",
+        "invoice": "✓ consistent",
+        "packing_list": "✓ consistent",
+        "transport_doc": "✓ consistent",
+        "match": true
+      },
+      {
+        "field": "Consignee BIN",
+        "lc": "✓ consistent",
+        "invoice": "✓ consistent",
+        "packing_list": "✓ consistent",
+        "transport_doc": "✓ consistent",
+        "match": true
+      },
+      {
+        "field": "Invoice no. / date",
+        "lc": "✓ consistent",
+        "invoice": "✓ consistent",
+        "packing_list": "✓ consistent",
+        "transport_doc": "✓ consistent",
+        "match": true
+      },
+      {
+        "field": "Currency",
+        "lc": "✓ consistent",
+        "invoice": "✓ consistent",
+        "packing_list": "✓ consistent",
+        "transport_doc": "✓ consistent",
+        "match": true
+      },
+      {
+        "field": "Total FOB / CIF value",
+        "lc": "✓ consistent",
+        "invoice": "✓ consistent",
+        "packing_list": "✓ consistent",
+        "transport_doc": "✓ consistent",
+        "match": true
+      },
+      {
+        "field": "Package quantity",
+        "lc": "1196",
+        "invoice": "1196",
+        "packing_list": "1196",
+        "transport_doc": "1196",
+        "match": true
+      },
+      {
+        "field": "Gross weight (kg)",
+        "lc": "44248",
+        "invoice": "44248",
+        "packing_list": "44248",
+        "transport_doc": "44248",
+        "match": true
+      },
+      {
+        "field": "HS code (8-digit)",
+        "lc": "61046200",
+        "invoice": "61046200",
+        "packing_list": "61046200",
+        "transport_doc": "61046200",
+        "match": true
+      }
+    ],
+    "result": "PASSED",
+    "discrepancy_count": 0,
+    "verified_by": "4a9afa04-8915-4547-9536-342d0b6c877e",
+    "verified_at": "2026-11-28T04:00:00.000Z",
+    "waiver_reason": null,
+    "waived_by": null
+  },
+  {
+    "id": "61ebea35-85b9-485e-9bb8-3a10e94002ae",
+    "job_id": "1d5202e8-378b-46f6-a333-1f853f726865",
+    "fields": [
+      {
+        "field": "Shipper / exporter name",
+        "lc": "✓ consistent",
+        "invoice": "✓ consistent",
+        "packing_list": "✓ consistent",
+        "transport_doc": "✓ consistent",
+        "match": true
+      },
+      {
+        "field": "Consignee name",
+        "lc": "✓ consistent",
+        "invoice": "✓ consistent",
+        "packing_list": "✓ consistent",
+        "transport_doc": "✓ consistent",
+        "match": true
+      },
+      {
+        "field": "Consignee BIN",
+        "lc": "✓ consistent",
+        "invoice": "✓ consistent",
+        "packing_list": "✓ consistent",
+        "transport_doc": "✓ consistent",
+        "match": true
+      },
+      {
+        "field": "Invoice no. / date",
+        "lc": "✓ consistent",
+        "invoice": "✓ consistent",
+        "packing_list": "✓ consistent",
+        "transport_doc": "✓ consistent",
+        "match": true
+      },
+      {
+        "field": "Currency",
+        "lc": "✓ consistent",
+        "invoice": "✓ consistent",
+        "packing_list": "✓ consistent",
+        "transport_doc": "✓ consistent",
+        "match": true
+      },
+      {
+        "field": "Total FOB / CIF value",
+        "lc": "✓ consistent",
+        "invoice": "✓ consistent",
+        "packing_list": "✓ consistent",
+        "transport_doc": "✓ consistent",
+        "match": true
+      },
+      {
+        "field": "Package quantity",
+        "lc": "1713",
+        "invoice": "1713",
+        "packing_list": "1713",
+        "transport_doc": "1713",
+        "match": true
+      },
+      {
+        "field": "Gross weight (kg)",
+        "lc": "54065",
+        "invoice": "54065",
+        "packing_list": "54065",
+        "transport_doc": "54065",
+        "match": true
+      },
+      {
+        "field": "HS code (8-digit)",
+        "lc": "17019900",
+        "invoice": "17019900",
+        "packing_list": "17019900",
+        "transport_doc": "17019900",
+        "match": true
+      }
+    ],
+    "result": "PASSED",
+    "discrepancy_count": 0,
+    "verified_by": "4a9afa04-8915-4547-9536-342d0b6c877e",
+    "verified_at": "2026-07-29T04:00:00.000Z",
+    "waiver_reason": null,
+    "waived_by": null
+  },
+  {
+    "id": "218ba4e8-49e9-409a-a594-82b825d60c74",
+    "job_id": "d7220431-3f45-4499-89ec-c6922badc5df",
+    "fields": [
+      {
+        "field": "Shipper / exporter name",
+        "lc": "✓ consistent",
+        "invoice": "✓ consistent",
+        "packing_list": "✓ consistent",
+        "transport_doc": "✓ consistent",
+        "match": true
+      },
+      {
+        "field": "Consignee name",
+        "lc": "✓ consistent",
+        "invoice": "✓ consistent",
+        "packing_list": "✓ consistent",
+        "transport_doc": "✓ consistent",
+        "match": true
+      },
+      {
+        "field": "Consignee BIN",
+        "lc": "✓ consistent",
+        "invoice": "✓ consistent",
+        "packing_list": "✓ consistent",
+        "transport_doc": "✓ consistent",
+        "match": true
+      },
+      {
+        "field": "Invoice no. / date",
+        "lc": "✓ consistent",
+        "invoice": "✓ consistent",
+        "packing_list": "✓ consistent",
+        "transport_doc": "✓ consistent",
+        "match": true
+      },
+      {
+        "field": "Currency",
+        "lc": "✓ consistent",
+        "invoice": "✓ consistent",
+        "packing_list": "✓ consistent",
+        "transport_doc": "✓ consistent",
+        "match": true
+      },
+      {
+        "field": "Total FOB / CIF value",
+        "lc": "✓ consistent",
+        "invoice": "✓ consistent",
+        "packing_list": "✓ consistent",
+        "transport_doc": "✓ consistent",
+        "match": true
+      },
+      {
+        "field": "Package quantity",
+        "lc": "67",
+        "invoice": "67",
+        "packing_list": "67",
+        "transport_doc": "67",
+        "match": true
+      },
+      {
+        "field": "Gross weight (kg)",
+        "lc": "28636",
+        "invoice": "28636",
+        "packing_list": "28636",
+        "transport_doc": "28636",
+        "match": true
+      },
+      {
+        "field": "HS code (8-digit)",
+        "lc": "63079000",
+        "invoice": "63079000",
+        "packing_list": "63079000",
+        "transport_doc": "63079000",
+        "match": true
+      }
+    ],
+    "result": "PASSED",
+    "discrepancy_count": 0,
+    "verified_by": "4a9afa04-8915-4547-9536-342d0b6c877e",
+    "verified_at": "2026-09-09T04:00:00.000Z",
+    "waiver_reason": null,
+    "waived_by": null
+  },
+  {
+    "id": "698a6432-f69a-44b2-b8fd-c78d236ee324",
+    "job_id": "97343ff5-a170-48a7-8f56-d88015398fba",
+    "fields": [
+      {
+        "field": "Shipper / exporter name",
+        "lc": "✓ consistent",
+        "invoice": "✓ consistent",
+        "packing_list": "✓ consistent",
+        "transport_doc": "✓ consistent",
+        "match": true
+      },
+      {
+        "field": "Consignee name",
+        "lc": "✓ consistent",
+        "invoice": "✓ consistent",
+        "packing_list": "✓ consistent",
+        "transport_doc": "✓ consistent",
+        "match": true
+      },
+      {
+        "field": "Consignee BIN",
+        "lc": "✓ consistent",
+        "invoice": "✓ consistent",
+        "packing_list": "✓ consistent",
+        "transport_doc": "✓ consistent",
+        "match": true
+      },
+      {
+        "field": "Invoice no. / date",
+        "lc": "✓ consistent",
+        "invoice": "✓ consistent",
+        "packing_list": "✓ consistent",
+        "transport_doc": "✓ consistent",
+        "match": true
+      },
+      {
+        "field": "Currency",
+        "lc": "✓ consistent",
+        "invoice": "✓ consistent",
+        "packing_list": "✓ consistent",
+        "transport_doc": "✓ consistent",
+        "match": true
+      },
+      {
+        "field": "Total FOB / CIF value",
+        "lc": "✓ consistent",
+        "invoice": "✓ consistent",
+        "packing_list": "✓ consistent",
+        "transport_doc": "✓ consistent",
+        "match": true
+      },
+      {
+        "field": "Package quantity",
+        "lc": "1362",
+        "invoice": "1362",
+        "packing_list": "1362",
+        "transport_doc": "1362",
+        "match": true
+      },
+      {
+        "field": "Gross weight (kg)",
+        "lc": "36353",
+        "invoice": "36353",
+        "packing_list": "36353",
+        "transport_doc": "36353",
+        "match": true
+      },
+      {
+        "field": "HS code (8-digit)",
+        "lc": "04021000",
+        "invoice": "04021000",
+        "packing_list": "04021000",
+        "transport_doc": "04021000",
+        "match": true
+      }
+    ],
+    "result": "PASSED",
+    "discrepancy_count": 0,
+    "verified_by": "4a9afa04-8915-4547-9536-342d0b6c877e",
+    "verified_at": "2026-11-11T04:00:00.000Z",
+    "waiver_reason": null,
+    "waived_by": null
+  },
+  {
+    "id": "c6290763-a6ad-488b-ba96-77135197b194",
+    "job_id": "10ec8935-b6d1-49ae-920e-ab79ac9d3d99",
+    "fields": [
+      {
+        "field": "Shipper / exporter name",
+        "lc": "✓ consistent",
+        "invoice": "✓ consistent",
+        "packing_list": "✓ consistent",
+        "transport_doc": "✓ consistent",
+        "match": true
+      },
+      {
+        "field": "Consignee name",
+        "lc": "✓ consistent",
+        "invoice": "✓ consistent",
+        "packing_list": "✓ consistent",
+        "transport_doc": "✓ consistent",
+        "match": true
+      },
+      {
+        "field": "Consignee BIN",
+        "lc": "✓ consistent",
+        "invoice": "✓ consistent",
+        "packing_list": "✓ consistent",
+        "transport_doc": "✓ consistent",
+        "match": true
+      },
+      {
+        "field": "Invoice no. / date",
+        "lc": "✓ consistent",
+        "invoice": "✓ consistent",
+        "packing_list": "✓ consistent",
+        "transport_doc": "✓ consistent",
+        "match": true
+      },
+      {
+        "field": "Currency",
+        "lc": "✓ consistent",
+        "invoice": "✓ consistent",
+        "packing_list": "✓ consistent",
+        "transport_doc": "✓ consistent",
+        "match": true
+      },
+      {
+        "field": "Total FOB / CIF value",
+        "lc": "✓ consistent",
+        "invoice": "✓ consistent",
+        "packing_list": "✓ consistent",
+        "transport_doc": "✓ consistent",
+        "match": true
+      },
+      {
+        "field": "Package quantity",
+        "lc": "623",
+        "invoice": "623",
+        "packing_list": "623",
+        "transport_doc": "623",
+        "match": true
+      },
+      {
+        "field": "Gross weight (kg)",
+        "lc": "24624",
+        "invoice": "24624",
+        "packing_list": "24624",
+        "transport_doc": "24624",
+        "match": true
+      },
+      {
+        "field": "HS code (8-digit)",
+        "lc": "61091000",
+        "invoice": "61091000",
+        "packing_list": "61091000",
+        "transport_doc": "61091000",
+        "match": true
+      }
+    ],
+    "result": "PASSED",
+    "discrepancy_count": 0,
+    "verified_by": "4a9afa04-8915-4547-9536-342d0b6c877e",
+    "verified_at": "2026-11-15T04:00:00.000Z",
+    "waiver_reason": null,
+    "waived_by": null
+  },
+  {
+    "id": "a025a183-a53d-45cf-974d-d1513ae8aeec",
+    "job_id": "ce92379b-3815-4614-a973-619a9f255f2c",
+    "fields": [
+      {
+        "field": "Shipper / exporter name",
+        "lc": "✓ consistent",
+        "invoice": "✓ consistent",
+        "packing_list": "✓ consistent",
+        "transport_doc": "✓ consistent",
+        "match": true
+      },
+      {
+        "field": "Consignee name",
+        "lc": "✓ consistent",
+        "invoice": "✓ consistent",
+        "packing_list": "✓ consistent",
+        "transport_doc": "✓ consistent",
+        "match": true
+      },
+      {
+        "field": "Consignee BIN",
+        "lc": "✓ consistent",
+        "invoice": "✓ consistent",
+        "packing_list": "✓ consistent",
+        "transport_doc": "✓ consistent",
+        "match": true
+      },
+      {
+        "field": "Invoice no. / date",
+        "lc": "✓ consistent",
+        "invoice": "✓ consistent",
+        "packing_list": "✓ consistent",
+        "transport_doc": "✓ consistent",
+        "match": true
+      },
+      {
+        "field": "Currency",
+        "lc": "✓ consistent",
+        "invoice": "✓ consistent",
+        "packing_list": "✓ consistent",
+        "transport_doc": "✓ consistent",
+        "match": true
+      },
+      {
+        "field": "Total FOB / CIF value",
+        "lc": "✓ consistent",
+        "invoice": "✓ consistent",
+        "packing_list": "✓ consistent",
+        "transport_doc": "✓ consistent",
+        "match": true
+      },
+      {
+        "field": "Package quantity",
+        "lc": "684",
+        "invoice": "684",
+        "packing_list": "684",
+        "transport_doc": "684",
+        "match": true
+      },
+      {
+        "field": "Gross weight (kg)",
+        "lc": "18110",
+        "invoice": "18110",
+        "packing_list": "18110",
+        "transport_doc": "18110",
+        "match": true
+      },
+      {
+        "field": "HS code (8-digit)",
+        "lc": "84483900",
+        "invoice": "84483900",
+        "packing_list": "84483900",
+        "transport_doc": "84483900",
+        "match": true
+      }
+    ],
+    "result": "PASSED",
+    "discrepancy_count": 0,
+    "verified_by": "4a9afa04-8915-4547-9536-342d0b6c877e",
+    "verified_at": "2026-11-05T04:00:00.000Z",
+    "waiver_reason": null,
+    "waived_by": null
+  },
+  {
+    "id": "c2a6aa7f-b187-4f77-9a3b-7dae967287bd",
+    "job_id": "959b3eed-777e-40dc-912d-5979ac19eda5",
+    "fields": [
+      {
+        "field": "Shipper / exporter name",
+        "lc": "✓ consistent",
+        "invoice": "✓ consistent",
+        "packing_list": "✓ consistent",
+        "transport_doc": "✓ consistent",
+        "match": true
+      },
+      {
+        "field": "Consignee name",
+        "lc": "✓ consistent",
+        "invoice": "✓ consistent",
+        "packing_list": "✓ consistent",
+        "transport_doc": "✓ consistent",
+        "match": true
+      },
+      {
+        "field": "Consignee BIN",
+        "lc": "✓ consistent",
+        "invoice": "✓ consistent",
+        "packing_list": "✓ consistent",
+        "transport_doc": "✓ consistent",
+        "match": true
+      },
+      {
+        "field": "Invoice no. / date",
+        "lc": "✓ consistent",
+        "invoice": "✓ consistent",
+        "packing_list": "✓ consistent",
+        "transport_doc": "✓ consistent",
+        "match": true
+      },
+      {
+        "field": "Currency",
+        "lc": "✓ consistent",
+        "invoice": "✓ consistent",
+        "packing_list": "✓ consistent",
+        "transport_doc": "✓ consistent",
+        "match": true
+      },
+      {
+        "field": "Total FOB / CIF value",
+        "lc": "✓ consistent",
+        "invoice": "✓ consistent",
+        "packing_list": "✓ consistent",
+        "transport_doc": "✓ consistent",
+        "match": true
+      },
+      {
+        "field": "Package quantity",
+        "lc": "99",
+        "invoice": "99",
+        "packing_list": "99",
+        "transport_doc": "99",
+        "match": true
+      },
+      {
+        "field": "Gross weight (kg)",
+        "lc": "260",
+        "invoice": "260",
+        "packing_list": "260",
+        "transport_doc": "260",
+        "match": true
+      },
+      {
+        "field": "HS code (8-digit)",
+        "lc": "85177900",
+        "invoice": "85177900",
+        "packing_list": "85177900",
+        "transport_doc": "85177900",
+        "match": true
+      }
+    ],
+    "result": "PASSED",
+    "discrepancy_count": 0,
+    "verified_by": "4a9afa04-8915-4547-9536-342d0b6c877e",
+    "verified_at": "2026-08-06T04:00:00.000Z",
+    "waiver_reason": null,
+    "waived_by": null
+  },
+  {
+    "id": "8aa89f09-dfa1-429e-94b9-4a2e37f6fb18",
+    "job_id": "84a64cb9-f1b1-414d-b944-6c8eecbce0e7",
+    "fields": [
+      {
+        "field": "Shipper / exporter name",
+        "lc": "✓ consistent",
+        "invoice": "✓ consistent",
+        "packing_list": "✓ consistent",
+        "transport_doc": "✓ consistent",
+        "match": true
+      },
+      {
+        "field": "Consignee name",
+        "lc": "✓ consistent",
+        "invoice": "✓ consistent",
+        "packing_list": "✓ consistent",
+        "transport_doc": "✓ consistent",
+        "match": true
+      },
+      {
+        "field": "Consignee BIN",
+        "lc": "✓ consistent",
+        "invoice": "✓ consistent",
+        "packing_list": "✓ consistent",
+        "transport_doc": "✓ consistent",
+        "match": true
+      },
+      {
+        "field": "Invoice no. / date",
+        "lc": "✓ consistent",
+        "invoice": "✓ consistent",
+        "packing_list": "✓ consistent",
+        "transport_doc": "✓ consistent",
+        "match": true
+      },
+      {
+        "field": "Currency",
+        "lc": "✓ consistent",
+        "invoice": "✓ consistent",
+        "packing_list": "✓ consistent",
+        "transport_doc": "✓ consistent",
+        "match": true
+      },
+      {
+        "field": "Total FOB / CIF value",
+        "lc": "✓ consistent",
+        "invoice": "✓ consistent",
+        "packing_list": "✓ consistent",
+        "transport_doc": "✓ consistent",
+        "match": true
+      },
+      {
+        "field": "Package quantity",
+        "lc": "333",
+        "invoice": "333",
+        "packing_list": "333",
+        "transport_doc": "333",
+        "match": true
+      },
+      {
+        "field": "Gross weight (kg)",
+        "lc": "24972",
+        "invoice": "24972",
+        "packing_list": "24972",
+        "transport_doc": "24972",
+        "match": true
+      },
+      {
+        "field": "HS code (8-digit)",
+        "lc": "40111000",
+        "invoice": "40111000",
+        "packing_list": "40111000",
+        "transport_doc": "40111000",
+        "match": true
+      }
+    ],
+    "result": "PASSED",
+    "discrepancy_count": 0,
+    "verified_by": "4a9afa04-8915-4547-9536-342d0b6c877e",
+    "verified_at": "2026-11-13T04:00:00.000Z",
+    "waiver_reason": null,
+    "waived_by": null
+  }
+]

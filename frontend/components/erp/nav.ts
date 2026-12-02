@@ -1,0 +1,128 @@
+import type { LucideIcon } from "lucide-react"
+import {
+  BookOpenCheckIcon,
+  LayoutDashboardIcon, CheckCheckIcon, WorkflowIcon, MessageSquareQuoteIcon, CalculatorIcon, FileTextIcon, UsersIcon, TagsIcon,
+  FolderOpenIcon, FileCheck2Icon, BadgeCheckIcon, ShipIcon, RadarIcon, AnchorIcon, LandmarkIcon, ScrollTextIcon, BanknoteIcon,
+  TimerIcon, DoorOpenIcon, TruckIcon, ReceiptIcon, PackageCheckIcon, ContainerIcon, WarehouseIcon, PackagePlusIcon, BoxesIcon,
+  BookLockIcon, ListChecksIcon, CoinsIcon, FileSpreadsheetIcon, HandCoinsIcon, WalletIcon, ShieldAlertIcon, LockKeyholeIcon,
+  BarChart3Icon, CarFrontIcon, IdCardIcon, ShieldCheckIcon, SmileIcon, KeyRoundIcon, UserCogIcon, SlidersHorizontalIcon, HistoryIcon,
+} from "lucide-react"
+import type { ModuleKey } from "@/lib/types"
+
+export interface NavItem {
+  title: string
+  href: string
+  icon: LucideIcon
+  cap?: string | string[]
+  steps?: string
+}
+export interface NavGroup {
+  label: string
+  module?: ModuleKey
+  items: NavItem[]
+}
+
+export const NAV: NavGroup[] = [
+  {
+    label: "Overview",
+    items: [
+      { title: "Dashboard", href: "/", icon: LayoutDashboardIcon },
+      { title: "Approvals inbox", href: "/approvals", icon: CheckCheckIcon },
+      { title: "Process map (35 steps)", href: "/process", icon: WorkflowIcon },
+    ],
+  },
+  {
+    label: "M1 · CRM & Quotation",
+    module: "M1",
+    items: [
+      { title: "Inquiries", href: "/crm/inquiries", icon: MessageSquareQuoteIcon, cap: "crm.inquiry.view", steps: "Step 1" },
+      { title: "Cost sheets", href: "/crm/cost-sheets", icon: CalculatorIcon, cap: "crm.cost_sheet.view", steps: "Step 2" },
+      { title: "Quotations", href: "/crm/quotations", icon: FileTextIcon, cap: "crm.quotation.view", steps: "Step 3" },
+      { title: "Customers & KYC", href: "/crm/customers", icon: UsersIcon, cap: "crm.customer.view" },
+      { title: "Rate cards", href: "/crm/rate-cards", icon: TagsIcon, cap: "crm.rate_card.view" },
+    ],
+  },
+  {
+    label: "M2 · Jobs & Documents",
+    module: "M2",
+    items: [
+      { title: "Job files", href: "/jobs", icon: FolderOpenIcon, cap: "jobs.job.view", steps: "Step 4" },
+      { title: "Document verification", href: "/jobs/documents", icon: FileCheck2Icon, cap: "jobs.job.view", steps: "Steps 5–6" },
+      { title: "BSW permits", href: "/jobs/permits", icon: BadgeCheckIcon, cap: "jobs.job.view", steps: "Step 6" },
+    ],
+  },
+  {
+    label: "M3 · Freight",
+    module: "M3",
+    items: [
+      { title: "Bookings & B/L", href: "/freight/bookings", icon: ShipIcon, cap: "freight.view", steps: "Steps 7–8" },
+      { title: "Shipment tracking", href: "/freight/tracking", icon: RadarIcon, cap: "freight.view", steps: "Step 9" },
+      { title: "Arrivals & pre-arrival funds", href: "/freight/arrivals", icon: AnchorIcon, cap: "freight.view", steps: "Step 10" },
+    ],
+  },
+  {
+    label: "M4 · Customs & Port",
+    module: "M4",
+    items: [
+      { title: "Duty calculator", href: "/customs/duty-calculator", icon: LandmarkIcon, cap: "customs.duty_calc.use", steps: "Step 11" },
+      { title: "Goods declarations", href: "/customs/declarations", icon: ScrollTextIcon, cap: "customs.view", steps: "Steps 12–13" },
+      { title: "Duty payments (RTGS)", href: "/customs/duty-payments", icon: BanknoteIcon, cap: "customs.view", steps: "Step 14" },
+      { title: "Demurrage & detention", href: "/customs/demurrage", icon: TimerIcon, cap: "customs.demurrage.view", steps: "Step 16" },
+      { title: "Release, DO & gate pass", href: "/customs/gate-passes", icon: DoorOpenIcon, cap: "customs.view", steps: "Steps 15–16" },
+    ],
+  },
+  {
+    label: "M5 · Transport",
+    module: "M5",
+    items: [
+      { title: "Dispatch board", href: "/transport/trips", icon: TruckIcon, cap: "transport.view", steps: "Steps 17–18" },
+      { title: "Trip expenses", href: "/transport/expenses", icon: ReceiptIcon, cap: "transport.view", steps: "Step 19" },
+      { title: "Proof of delivery", href: "/transport/pods", icon: PackageCheckIcon, cap: ["transport.view", "transport.pod.view"], steps: "Steps 20–21" },
+      { title: "Empty returns & deposits", href: "/transport/empty-returns", icon: ContainerIcon, cap: "transport.view", steps: "Step 22" },
+    ],
+  },
+  {
+    label: "M6 · Warehouse & CBMS",
+    module: "M6",
+    items: [
+      { title: "Warehouses", href: "/warehouse", icon: WarehouseIcon, cap: "wms.view", steps: "Steps 23–25" },
+      { title: "Goods receipts (GRN)", href: "/warehouse/grn", icon: PackagePlusIcon, cap: "wms.view", steps: "Step 23" },
+      { title: "Inventory", href: "/warehouse/inventory", icon: BoxesIcon, cap: "wms.view", steps: "Step 24" },
+      { title: "Bond register & UD/UP", href: "/warehouse/bond", icon: BookLockIcon, cap: ["wms.bond.view", "wms.view"], steps: "Step 24" },
+      { title: "Cycle counts", href: "/warehouse/cycle-counts", icon: ListChecksIcon, cap: "wms.view", steps: "Step 24" },
+    ],
+  },
+  {
+    label: "M7 · Finance",
+    module: "M7",
+    items: [
+      { title: "Job costing", href: "/finance/job-costing", icon: CoinsIcon, cap: "finance.job_cost.view", steps: "Step 26" },
+      { title: "Invoices (Mushak 6.3)", href: "/finance/invoices", icon: FileSpreadsheetIcon, cap: "finance.invoice.view", steps: "Step 27" },
+      { title: "Receivables & receipts", href: "/finance/receivables", icon: HandCoinsIcon, cap: "finance.ar.view", steps: "Step 28" },
+      { title: "Payables & vouchers", href: "/finance/payables", icon: WalletIcon, cap: "finance.ap.view", steps: "Step 29" },
+      { title: "General ledger", href: "/finance/ledger", icon: BookOpenCheckIcon, cap: ["finance.ar.view", "finance.ap.view"], steps: "Step 29" },
+      { title: "Claims & disputes", href: "/finance/claims", icon: ShieldAlertIcon, cap: ["finance.claim.manage", "finance.invoice.view"], steps: "Step 30" },
+      { title: "Job closing gate", href: "/finance/closing", icon: LockKeyholeIcon, cap: ["finance.job.close", "finance.job.close_request", "finance.job_cost.view"], steps: "Step 30" },
+    ],
+  },
+  {
+    label: "M8 · Management",
+    module: "M8",
+    items: [
+      { title: "MIS & KPIs", href: "/mis", icon: BarChart3Icon, cap: "mis.dashboard.view", steps: "Step 31" },
+      { title: "Fleet register", href: "/fleet", icon: CarFrontIcon, cap: "fleet.view", steps: "Step 32" },
+      { title: "HR & payroll", href: "/hr", icon: IdCardIcon, cap: "hr.view", steps: "Step 33" },
+      { title: "Compliance vault", href: "/compliance", icon: ShieldCheckIcon, cap: "compliance.view", steps: "Step 34" },
+      { title: "Customer feedback", href: "/feedback", icon: SmileIcon, cap: "feedback.view", steps: "Step 35" },
+    ],
+  },
+  {
+    label: "Administration",
+    items: [
+      { title: "Roles & SoD matrix", href: "/admin/roles", icon: KeyRoundIcon, cap: "rbac.role.view" },
+      { title: "Users & scopes", href: "/admin/users", icon: UserCogIcon, cap: "rbac.role.view" },
+      { title: "Tariffs & config", href: "/admin/config", icon: SlidersHorizontalIcon, cap: ["config.tariff.manage", "customs.duty_calc.use", "audit.view"] },
+      { title: "Audit & security log", href: "/admin/audit", icon: HistoryIcon, cap: "audit.view" },
+    ],
+  },
+]

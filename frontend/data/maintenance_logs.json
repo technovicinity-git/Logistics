@@ -1,0 +1,62 @@
+[
+  {
+    "id": "e5f136f7-7f14-42da-afa6-c0f3f33d7d50",
+    "vehicle_id": "d9e561e5-c652-449e-9313-4b42025dada5",
+    "date": "2026-10-29",
+    "type": "PREVENTIVE",
+    "odometer_km": 241636,
+    "cost_bdt": 36000,
+    "workshop": "Fleet in-house bay",
+    "notes": null
+  },
+  {
+    "id": "92da0fdf-a7cb-431b-9ee7-123187fea633",
+    "vehicle_id": "c0073b59-eb91-4539-a936-b8b1cfd34d4d",
+    "date": "2026-11-15",
+    "type": "ENGINE",
+    "odometer_km": 299163,
+    "cost_bdt": 28000,
+    "workshop": "Fleet in-house bay",
+    "notes": "Fuel efficiency dropped 18% vs 90-day mean — injector check"
+  },
+  {
+    "id": "26fb28dd-7147-47a5-a2aa-cf507d0f7aa0",
+    "vehicle_id": "0dfd6601-5bd6-4a09-b745-cd7ac6110992",
+    "date": "2026-10-22",
+    "type": "BRAKE",
+    "odometer_km": 206707,
+    "cost_bdt": 7000,
+    "workshop": "Kadamtoli Auto Works",
+    "notes": null
+  },
+  {
+    "id": "c15d1587-9121-4a1f-93e9-78e5917cc2eb",
+    "vehicle_id": "29569474-328e-430b-94ec-71bc35b1ceb9",
+    "date": "2026-10-22",
+    "type": "BRAKE",
+    "odometer_km": 127444,
+    "cost_bdt": 38000,
+    "workshop": "Tejgaon Diesel Service",
+    "notes": null
+  },
+  {
+    "id": "40594407-6e87-47f9-8c1e-d50d35ee3577",
+    "vehicle_id": "41d5601f-70d8-4e72-b584-0d06bab11900",
+    "date": "2026-09-23",
+    "type": "ENGINE",
+    "odometer_km": 169645,
+    "cost_bdt": 14000,
+    "workshop": "Fleet in-house bay",
+    "notes": null
+  },
+  {
+    "id": "eb9ed4e2-9280-41f2-9135-880f3739c113",
+    "vehicle_id": "e381b510-14e2-4b3f-82b9-994cf4bec4a9",
+    "date": "2026-10-30",
+    "type": "BRAKE",
+    "odometer_km": 126915,
+    "cost_bdt": 36000,
+    "workshop": "Fleet in-house bay",
+    "notes": null
+  }
+]

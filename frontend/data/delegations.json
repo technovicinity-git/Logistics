@@ -1,0 +1,12 @@
+[
+  {
+    "id": "83e64e76-ee2f-495c-b752-7a1e6166958e",
+    "delegator_id": "95e76c66-e1ef-4a73-a20c-45c255c30e07",
+    "delegate_id": "015c207f-bb0d-4f97-83c0-b3fb4a53dd1f",
+    "scope": "Approve overruns ≤ BDT 2,000,000 (CTG)",
+    "valid_from": "2026-11-29T04:00:00.000Z",
+    "valid_until": "2026-12-13T04:00:00.000Z",
+    "status": "ACTIVE",
+    "reason": "MD travelling (trade fair)"
+  }
+]

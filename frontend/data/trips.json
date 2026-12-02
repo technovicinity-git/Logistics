@@ -1,0 +1,873 @@
+[
+  {
+    "id": "c11965c5-1750-4312-bee9-982fe337c0c7",
+    "trip_no": "TRP-2026-0101",
+    "job_ids": [
+      "71933f1c-9320-4cb6-8ff9-1eac8a6f0e78"
+    ],
+    "container_nos": [
+      "ICXU9758038"
+    ],
+    "vehicle_id": "d9e561e5-c652-449e-9313-4b42025dada5",
+    "driver_id": "6471e5d1-0f72-4f04-88be-04e47ded1909",
+    "from": "Chattogram",
+    "to": "Sitakunda, Chattogram",
+    "route": "Chattogram → Chattogram",
+    "load_type": "FTL",
+    "scheduled_start": "2026-11-05T16:00:00.000Z",
+    "scheduled_end": "2026-11-06T02:00:00.000Z",
+    "agreed_eta": "2026-11-06T04:00:00.000Z",
+    "status": "DELIVERED",
+    "challan_no": "CH-2026-2101",
+    "gate_pass_no": "GP-CGP-2026-0001",
+    "seal_no": "BD1890801",
+    "packages": 736,
+    "gross_kg": 15456,
+    "driver_advance_bdt": 6000,
+    "advance_settled": true,
+    "alerts": [],
+    "checkins": [
+      {
+        "at": "2026-11-05T16:30:00.000Z",
+        "location": "Departed origin",
+        "lat": 22.31,
+        "lng": 91.8
+      },
+      {
+        "at": "2026-11-05T21:00:00.000Z",
+        "location": "Mid-route check-in (Feni)",
+        "lat": 23.01,
+        "lng": 91.39
+      }
+    ],
+    "delivered_at": "2026-11-06T03:00:00.000Z"
+  },
+  {
+    "id": "546b4761-4669-49a8-853c-2f2396ad0985",
+    "trip_no": "TRP-2026-0102",
+    "job_ids": [
+      "42e8110c-e7fa-4740-b774-daec4fc8b904"
+    ],
+    "container_nos": [
+      "OSSU3683240"
+    ],
+    "vehicle_id": "d9e561e5-c652-449e-9313-4b42025dada5",
+    "driver_id": "3246fc15-ea9c-4ef0-b56e-f070b286b411",
+    "from": "CEPZ Road, Chattogram",
+    "to": "Chattogram",
+    "route": "Chattogram → Chattogram",
+    "load_type": "FTL",
+    "scheduled_start": "2026-11-12T16:00:00.000Z",
+    "scheduled_end": "2026-11-13T02:00:00.000Z",
+    "agreed_eta": "2026-11-13T04:00:00.000Z",
+    "status": "DELIVERED",
+    "challan_no": "CH-2026-2102",
+    "gate_pass_no": null,
+    "seal_no": "BD5495440",
+    "packages": 970,
+    "gross_kg": 20736,
+    "driver_advance_bdt": 6000,
+    "advance_settled": true,
+    "alerts": [],
+    "checkins": [
+      {
+        "at": "2026-11-12T16:30:00.000Z",
+        "location": "Departed origin",
+        "lat": 22.31,
+        "lng": 91.8
+      },
+      {
+        "at": "2026-11-12T21:00:00.000Z",
+        "location": "Mid-route check-in (Feni)",
+        "lat": 23.01,
+        "lng": 91.39
+      }
+    ],
+    "delivered_at": "2026-11-13T03:00:00.000Z"
+  },
+  {
+    "id": "eb686448-6797-4031-99d8-b3792e404b34",
+    "trip_no": "TRP-2026-0103",
+    "job_ids": [
+      "42e8110c-e7fa-4740-b774-daec4fc8b904"
+    ],
+    "container_nos": [
+      "OSSU6824194"
+    ],
+    "vehicle_id": "c0073b59-eb91-4539-a936-b8b1cfd34d4d",
+    "driver_id": "9b65b499-c3d4-4004-b7b6-a35c50d33974",
+    "from": "CEPZ Road, Chattogram",
+    "to": "Chattogram",
+    "route": "Chattogram → Chattogram",
+    "load_type": "FTL",
+    "scheduled_start": "2026-11-12T16:00:00.000Z",
+    "scheduled_end": "2026-11-13T02:00:00.000Z",
+    "agreed_eta": "2026-11-13T04:00:00.000Z",
+    "status": "DELIVERED",
+    "challan_no": "CH-2026-2103",
+    "gate_pass_no": null,
+    "seal_no": "BD1766069",
+    "packages": 970,
+    "gross_kg": 20736,
+    "driver_advance_bdt": 6000,
+    "advance_settled": true,
+    "alerts": [],
+    "checkins": [
+      {
+        "at": "2026-11-12T16:30:00.000Z",
+        "location": "Departed origin",
+        "lat": 22.31,
+        "lng": 91.8
+      },
+      {
+        "at": "2026-11-12T21:00:00.000Z",
+        "location": "Mid-route check-in (Feni)",
+        "lat": 23.01,
+        "lng": 91.39
+      }
+    ],
+    "delivered_at": "2026-11-13T03:00:00.000Z"
+  },
+  {
+    "id": "1a41f92c-6386-40d5-a231-6c5c395926bf",
+    "trip_no": "TRP-2026-0104",
+    "job_ids": [
+      "d66750eb-daa1-4f22-b6e7-1cce0db50256"
+    ],
+    "container_nos": [
+      "BOLU7092235"
+    ],
+    "vehicle_id": "d9e561e5-c652-449e-9313-4b42025dada5",
+    "driver_id": "9eb591af-5dff-41e3-8511-1cb85f7b9c29",
+    "from": "Gazipur",
+    "to": "Kamalapur ICD",
+    "route": "Gazipur → Chattogram",
+    "load_type": "FTL",
+    "scheduled_start": "2026-11-27T16:00:00.000Z",
+    "scheduled_end": "2026-11-28T02:00:00.000Z",
+    "agreed_eta": "2026-11-28T04:00:00.000Z",
+    "status": "DELIVERED",
+    "challan_no": "CH-2026-2104",
+    "gate_pass_no": null,
+    "seal_no": "BD7292332",
+    "packages": 1109,
+    "gross_kg": 23684,
+    "driver_advance_bdt": 6000,
+    "advance_settled": true,
+    "alerts": [],
+    "checkins": [
+      {
+        "at": "2026-11-27T16:30:00.000Z",
+        "location": "Departed origin",
+        "lat": 22.31,
+        "lng": 91.8
+      },
+      {
+        "at": "2026-11-27T21:00:00.000Z",
+        "location": "Mid-route check-in (Feni)",
+        "lat": 23.01,
+        "lng": 91.39
+      }
+    ],
+    "delivered_at": "2026-11-28T03:00:00.000Z"
+  },
+  {
+    "id": "aeadf678-0f23-40a5-b36c-3dceda7a764c",
+    "trip_no": "TRP-2026-0105",
+    "job_ids": [
+      "080c3ea2-8470-4ba4-bb41-a13a3c79d6db"
+    ],
+    "container_nos": [],
+    "vehicle_id": "d9e561e5-c652-449e-9313-4b42025dada5",
+    "driver_id": "21f3d2b7-051c-4c85-9e9c-37fb89f81da9",
+    "from": "Benapole",
+    "to": "Jashore",
+    "route": "Benapole → Jashore",
+    "load_type": "FTL",
+    "scheduled_start": "2026-12-01T20:48:00.000Z",
+    "scheduled_end": "2026-12-02T04:48:00.000Z",
+    "agreed_eta": "2026-12-02T06:48:00.000Z",
+    "status": "IN_TRANSIT",
+    "challan_no": "CH-2026-2105",
+    "gate_pass_no": null,
+    "seal_no": null,
+    "packages": 10,
+    "gross_kg": 14327,
+    "driver_advance_bdt": 6000,
+    "advance_settled": false,
+    "alerts": [
+      {
+        "at": "2026-12-01T23:12:00.000Z",
+        "type": "UNPLANNED_STOP",
+        "text": "Stopped 42 min at Sitakunda bypass (threshold 30 min)"
+      }
+    ],
+    "checkins": [
+      {
+        "at": "2026-12-01T21:18:00.000Z",
+        "location": "Departed origin",
+        "lat": 22.31,
+        "lng": 91.8
+      },
+      {
+        "at": "2026-12-02T00:48:00.000Z",
+        "location": "Mid-route check-in (Feni)",
+        "lat": 23.01,
+        "lng": 91.39
+      }
+    ],
+    "delivered_at": null
+  },
+  {
+    "id": "fd3d8d40-13c0-49bf-8998-b3e31c2e44fb",
+    "trip_no": "TRP-2026-0106",
+    "job_ids": [
+      "080c3ea2-8470-4ba4-bb41-a13a3c79d6db"
+    ],
+    "container_nos": [],
+    "vehicle_id": "c0073b59-eb91-4539-a936-b8b1cfd34d4d",
+    "driver_id": "3246fc15-ea9c-4ef0-b56e-f070b286b411",
+    "from": "Benapole",
+    "to": "Jashore",
+    "route": "Benapole → Jashore",
+    "load_type": "FTL",
+    "scheduled_start": "2026-12-01T22:00:00.000Z",
+    "scheduled_end": "2026-12-02T06:00:00.000Z",
+    "agreed_eta": "2026-12-02T08:00:00.000Z",
+    "status": "DISPATCHED",
+    "challan_no": "CH-2026-2106",
+    "gate_pass_no": null,
+    "seal_no": null,
+    "packages": 10,
+    "gross_kg": 14327,
+    "driver_advance_bdt": 6000,
+    "advance_settled": false,
+    "alerts": [],
+    "checkins": [
+      {
+        "at": "2026-12-01T22:30:00.000Z",
+        "location": "Departed origin",
+        "lat": 22.31,
+        "lng": 91.8
+      }
+    ],
+    "delivered_at": null
+  },
+  {
+    "id": "fb965727-c842-4061-8c09-73ba48bf7726",
+    "trip_no": "TRP-2026-0107",
+    "job_ids": [
+      "080c3ea2-8470-4ba4-bb41-a13a3c79d6db"
+    ],
+    "container_nos": [],
+    "vehicle_id": "29569474-328e-430b-94ec-71bc35b1ceb9",
+    "driver_id": "9b65b499-c3d4-4004-b7b6-a35c50d33974",
+    "from": "Benapole",
+    "to": "Jashore",
+    "route": "Benapole → Jashore",
+    "load_type": "FTL",
+    "scheduled_start": "2026-12-01T23:12:00.000Z",
+    "scheduled_end": "2026-12-02T07:12:00.000Z",
+    "agreed_eta": "2026-12-02T09:12:00.000Z",
+    "status": "DISPATCHED",
+    "challan_no": "CH-2026-2107",
+    "gate_pass_no": null,
+    "seal_no": null,
+    "packages": 10,
+    "gross_kg": 14327,
+    "driver_advance_bdt": 6000,
+    "advance_settled": false,
+    "alerts": [],
+    "checkins": [
+      {
+        "at": "2026-12-01T23:42:00.000Z",
+        "location": "Departed origin",
+        "lat": 22.31,
+        "lng": 91.8
+      }
+    ],
+    "delivered_at": null
+  },
+  {
+    "id": "746fc8ae-d8ea-4406-ab59-3f8d9f408208",
+    "trip_no": "TRP-2026-0108",
+    "job_ids": [
+      "ba654668-6b37-4226-8138-40d78d5b682e"
+    ],
+    "container_nos": [
+      "BOLU2737481"
+    ],
+    "vehicle_id": "41d5601f-70d8-4e72-b584-0d06bab11900",
+    "driver_id": "9eb591af-5dff-41e3-8511-1cb85f7b9c29",
+    "from": "Chattogram",
+    "to": "Bonded Warehouse — Mirsharai",
+    "route": "Chattogram → Chattogram",
+    "load_type": "FTL",
+    "scheduled_start": "2026-12-01T20:48:00.000Z",
+    "scheduled_end": "2026-12-02T06:48:00.000Z",
+    "agreed_eta": "2026-12-02T08:48:00.000Z",
+    "status": "IN_TRANSIT",
+    "challan_no": "CH-2026-2108",
+    "gate_pass_no": "GP-CGP-2026-0002",
+    "seal_no": "BD2633154",
+    "packages": 863,
+    "gross_kg": 19404,
+    "driver_advance_bdt": 6000,
+    "advance_settled": false,
+    "alerts": [
+      {
+        "at": "2026-12-01T23:12:00.000Z",
+        "type": "UNPLANNED_STOP",
+        "text": "Stopped 42 min at Sitakunda bypass (threshold 30 min)"
+      }
+    ],
+    "checkins": [
+      {
+        "at": "2026-12-01T21:18:00.000Z",
+        "location": "Departed origin",
+        "lat": 22.31,
+        "lng": 91.8
+      },
+      {
+        "at": "2026-12-02T01:48:00.000Z",
+        "location": "Mid-route check-in (Feni)",
+        "lat": 23.01,
+        "lng": 91.39
+      }
+    ],
+    "delivered_at": null
+  },
+  {
+    "id": "ff3a28dc-7f5e-413c-ad1c-d62a99231310",
+    "trip_no": "TRP-2026-0109",
+    "job_ids": [
+      "ba654668-6b37-4226-8138-40d78d5b682e"
+    ],
+    "container_nos": [
+      "BOLU8153422"
+    ],
+    "vehicle_id": "e381b510-14e2-4b3f-82b9-994cf4bec4a9",
+    "driver_id": "6471e5d1-0f72-4f04-88be-04e47ded1909",
+    "from": "Chattogram",
+    "to": "Bonded Warehouse — Mirsharai",
+    "route": "Chattogram → Chattogram",
+    "load_type": "FTL",
+    "scheduled_start": "2026-12-01T22:00:00.000Z",
+    "scheduled_end": "2026-12-02T08:00:00.000Z",
+    "agreed_eta": "2026-12-02T10:00:00.000Z",
+    "status": "DISPATCHED",
+    "challan_no": "CH-2026-2109",
+    "gate_pass_no": "GP-CGP-2026-0002",
+    "seal_no": "BD8545487",
+    "packages": 863,
+    "gross_kg": 19404,
+    "driver_advance_bdt": 6000,
+    "advance_settled": false,
+    "alerts": [],
+    "checkins": [
+      {
+        "at": "2026-12-01T22:30:00.000Z",
+        "location": "Departed origin",
+        "lat": 22.31,
+        "lng": 91.8
+      }
+    ],
+    "delivered_at": null
+  },
+  {
+    "id": "d374a4fe-f3e1-47d4-a61e-53457a0be060",
+    "trip_no": "TRP-2026-0110",
+    "job_ids": [
+      "94d21751-c81d-4a52-9b68-a6f23eb1b059"
+    ],
+    "container_nos": [],
+    "vehicle_id": "d9e561e5-c652-449e-9313-4b42025dada5",
+    "driver_id": "3246fc15-ea9c-4ef0-b56e-f070b286b411",
+    "from": "CEPZ Road, Chattogram",
+    "to": "Dhaka Airport",
+    "route": "Chattogram → Chattogram",
+    "load_type": "FTL",
+    "scheduled_start": "2026-10-14T16:00:00.000Z",
+    "scheduled_end": "2026-10-14T19:00:00.000Z",
+    "agreed_eta": "2026-10-14T21:00:00.000Z",
+    "status": "DELIVERED",
+    "challan_no": "CH-2026-2110",
+    "gate_pass_no": null,
+    "seal_no": null,
+    "packages": 168,
+    "gross_kg": 1100,
+    "driver_advance_bdt": 6000,
+    "advance_settled": true,
+    "alerts": [],
+    "checkins": [
+      {
+        "at": "2026-10-14T16:30:00.000Z",
+        "location": "Departed origin",
+        "lat": 22.31,
+        "lng": 91.8
+      },
+      {
+        "at": "2026-10-14T17:30:00.000Z",
+        "location": "Mid-route check-in (Feni)",
+        "lat": 23.01,
+        "lng": 91.39
+      }
+    ],
+    "delivered_at": "2026-10-14T20:00:00.000Z"
+  },
+  {
+    "id": "a9fa034c-18d7-4de2-9e42-c78a4ece3e3b",
+    "trip_no": "TRP-2026-0111",
+    "job_ids": [
+      "e0915124-d26c-4525-a532-fddb59fa2394"
+    ],
+    "container_nos": [
+      "OSSU4512453"
+    ],
+    "vehicle_id": "d9e561e5-c652-449e-9313-4b42025dada5",
+    "driver_id": "9b65b499-c3d4-4004-b7b6-a35c50d33974",
+    "from": "Chattogram",
+    "to": "Chattogram",
+    "route": "Chattogram → Chattogram",
+    "load_type": "FTL",
+    "scheduled_start": "2026-11-24T16:00:00.000Z",
+    "scheduled_end": "2026-11-25T02:00:00.000Z",
+    "agreed_eta": "2026-11-25T04:00:00.000Z",
+    "status": "DELIVERED",
+    "challan_no": "CH-2026-2111",
+    "gate_pass_no": "GP-CGP-2026-0003",
+    "seal_no": "BD1992205",
+    "packages": 924,
+    "gross_kg": 17607,
+    "driver_advance_bdt": 6000,
+    "advance_settled": false,
+    "alerts": [],
+    "checkins": [
+      {
+        "at": "2026-11-24T16:30:00.000Z",
+        "location": "Departed origin",
+        "lat": 22.31,
+        "lng": 91.8
+      },
+      {
+        "at": "2026-11-24T21:00:00.000Z",
+        "location": "Mid-route check-in (Feni)",
+        "lat": 23.01,
+        "lng": 91.39
+      }
+    ],
+    "delivered_at": "2026-11-25T03:00:00.000Z"
+  },
+  {
+    "id": "79a8d290-2eab-4ad4-b2db-a81656925c7a",
+    "trip_no": "TRP-2026-0112",
+    "job_ids": [
+      "e0915124-d26c-4525-a532-fddb59fa2394"
+    ],
+    "container_nos": [
+      "OSSU4034040"
+    ],
+    "vehicle_id": "c0073b59-eb91-4539-a936-b8b1cfd34d4d",
+    "driver_id": "9eb591af-5dff-41e3-8511-1cb85f7b9c29",
+    "from": "Chattogram",
+    "to": "Chattogram",
+    "route": "Chattogram → Chattogram",
+    "load_type": "FTL",
+    "scheduled_start": "2026-11-24T16:00:00.000Z",
+    "scheduled_end": "2026-11-25T02:00:00.000Z",
+    "agreed_eta": "2026-11-25T04:00:00.000Z",
+    "status": "DELIVERED",
+    "challan_no": "CH-2026-2112",
+    "gate_pass_no": "GP-CGP-2026-0003",
+    "seal_no": "BD9014225",
+    "packages": 924,
+    "gross_kg": 17607,
+    "driver_advance_bdt": 6000,
+    "advance_settled": false,
+    "alerts": [],
+    "checkins": [
+      {
+        "at": "2026-11-24T16:30:00.000Z",
+        "location": "Departed origin",
+        "lat": 22.31,
+        "lng": 91.8
+      },
+      {
+        "at": "2026-11-24T21:00:00.000Z",
+        "location": "Mid-route check-in (Feni)",
+        "lat": 23.01,
+        "lng": 91.39
+      }
+    ],
+    "delivered_at": "2026-11-25T03:00:00.000Z"
+  },
+  {
+    "id": "a19840e1-3e36-45c6-aaf1-fa8bb701be50",
+    "trip_no": "TRP-2026-0113",
+    "job_ids": [
+      "1d5202e8-378b-46f6-a333-1f853f726865"
+    ],
+    "container_nos": [
+      "ICXU4076570"
+    ],
+    "vehicle_id": "d9e561e5-c652-449e-9313-4b42025dada5",
+    "driver_id": "6471e5d1-0f72-4f04-88be-04e47ded1909",
+    "from": "Chattogram",
+    "to": "Jashore",
+    "route": "Chattogram → Jashore",
+    "load_type": "FTL",
+    "scheduled_start": "2026-10-04T16:00:00.000Z",
+    "scheduled_end": "2026-10-05T02:00:00.000Z",
+    "agreed_eta": "2026-10-05T04:00:00.000Z",
+    "status": "DELIVERED",
+    "challan_no": "CH-2026-2113",
+    "gate_pass_no": "GP-CGP-2026-0004",
+    "seal_no": "BD5228560",
+    "packages": 571,
+    "gross_kg": 18022,
+    "driver_advance_bdt": 6000,
+    "advance_settled": true,
+    "alerts": [],
+    "checkins": [
+      {
+        "at": "2026-10-04T16:30:00.000Z",
+        "location": "Departed origin",
+        "lat": 22.31,
+        "lng": 91.8
+      },
+      {
+        "at": "2026-10-04T21:00:00.000Z",
+        "location": "Mid-route check-in (Feni)",
+        "lat": 23.01,
+        "lng": 91.39
+      }
+    ],
+    "delivered_at": "2026-10-05T03:00:00.000Z"
+  },
+  {
+    "id": "785f4031-963b-435a-a16b-b76bb9c4dafe",
+    "trip_no": "TRP-2026-0114",
+    "job_ids": [
+      "1d5202e8-378b-46f6-a333-1f853f726865"
+    ],
+    "container_nos": [
+      "ICXU9995528"
+    ],
+    "vehicle_id": "c0073b59-eb91-4539-a936-b8b1cfd34d4d",
+    "driver_id": "3246fc15-ea9c-4ef0-b56e-f070b286b411",
+    "from": "Chattogram",
+    "to": "Jashore",
+    "route": "Chattogram → Jashore",
+    "load_type": "FTL",
+    "scheduled_start": "2026-10-04T16:00:00.000Z",
+    "scheduled_end": "2026-10-05T02:00:00.000Z",
+    "agreed_eta": "2026-10-05T04:00:00.000Z",
+    "status": "DELIVERED",
+    "challan_no": "CH-2026-2114",
+    "gate_pass_no": "GP-CGP-2026-0004",
+    "seal_no": "BD7745923",
+    "packages": 571,
+    "gross_kg": 18022,
+    "driver_advance_bdt": 6000,
+    "advance_settled": true,
+    "alerts": [],
+    "checkins": [
+      {
+        "at": "2026-10-04T16:30:00.000Z",
+        "location": "Departed origin",
+        "lat": 22.31,
+        "lng": 91.8
+      },
+      {
+        "at": "2026-10-04T21:00:00.000Z",
+        "location": "Mid-route check-in (Feni)",
+        "lat": 23.01,
+        "lng": 91.39
+      }
+    ],
+    "delivered_at": "2026-10-05T03:00:00.000Z"
+  },
+  {
+    "id": "158513a3-467c-4f09-b6e4-b7df3c366c06",
+    "trip_no": "TRP-2026-0115",
+    "job_ids": [
+      "1d5202e8-378b-46f6-a333-1f853f726865"
+    ],
+    "container_nos": [
+      "ICXU5006351"
+    ],
+    "vehicle_id": "29569474-328e-430b-94ec-71bc35b1ceb9",
+    "driver_id": "9b65b499-c3d4-4004-b7b6-a35c50d33974",
+    "from": "Chattogram",
+    "to": "Jashore",
+    "route": "Chattogram → Jashore",
+    "load_type": "FTL",
+    "scheduled_start": "2026-10-04T16:00:00.000Z",
+    "scheduled_end": "2026-10-05T02:00:00.000Z",
+    "agreed_eta": "2026-10-05T04:00:00.000Z",
+    "status": "DELIVERED",
+    "challan_no": "CH-2026-2115",
+    "gate_pass_no": "GP-CGP-2026-0004",
+    "seal_no": "BD3852291",
+    "packages": 571,
+    "gross_kg": 18022,
+    "driver_advance_bdt": 6000,
+    "advance_settled": true,
+    "alerts": [],
+    "checkins": [
+      {
+        "at": "2026-10-04T16:30:00.000Z",
+        "location": "Departed origin",
+        "lat": 22.31,
+        "lng": 91.8
+      },
+      {
+        "at": "2026-10-04T21:00:00.000Z",
+        "location": "Mid-route check-in (Feni)",
+        "lat": 23.01,
+        "lng": 91.39
+      }
+    ],
+    "delivered_at": "2026-10-05T03:00:00.000Z"
+  },
+  {
+    "id": "82f7cf48-a099-450a-a1d8-fed47f2f3596",
+    "trip_no": "TRP-2026-0116",
+    "job_ids": [
+      "d7220431-3f45-4499-89ec-c6922badc5df"
+    ],
+    "container_nos": [],
+    "vehicle_id": "d9e561e5-c652-449e-9313-4b42025dada5",
+    "driver_id": "9eb591af-5dff-41e3-8511-1cb85f7b9c29",
+    "from": "Gazipur",
+    "to": "Benapole",
+    "route": "Benapole → Jashore",
+    "load_type": "FTL",
+    "scheduled_start": "2026-09-10T16:00:00.000Z",
+    "scheduled_end": "2026-09-11T00:00:00.000Z",
+    "agreed_eta": "2026-09-11T02:00:00.000Z",
+    "status": "DELIVERED",
+    "challan_no": "CH-2026-2116",
+    "gate_pass_no": null,
+    "seal_no": null,
+    "packages": 34,
+    "gross_kg": 14318,
+    "driver_advance_bdt": 6000,
+    "advance_settled": true,
+    "alerts": [],
+    "checkins": [
+      {
+        "at": "2026-09-10T16:30:00.000Z",
+        "location": "Departed origin",
+        "lat": 22.31,
+        "lng": 91.8
+      },
+      {
+        "at": "2026-09-10T20:00:00.000Z",
+        "location": "Mid-route check-in (Feni)",
+        "lat": 23.01,
+        "lng": 91.39
+      }
+    ],
+    "delivered_at": "2026-09-11T01:00:00.000Z"
+  },
+  {
+    "id": "de283a28-a578-4aca-a082-0d70df0b7dfa",
+    "trip_no": "TRP-2026-0117",
+    "job_ids": [
+      "d7220431-3f45-4499-89ec-c6922badc5df"
+    ],
+    "container_nos": [],
+    "vehicle_id": "c0073b59-eb91-4539-a936-b8b1cfd34d4d",
+    "driver_id": "6471e5d1-0f72-4f04-88be-04e47ded1909",
+    "from": "Gazipur",
+    "to": "Benapole",
+    "route": "Benapole → Jashore",
+    "load_type": "FTL",
+    "scheduled_start": "2026-09-10T16:00:00.000Z",
+    "scheduled_end": "2026-09-11T00:00:00.000Z",
+    "agreed_eta": "2026-09-11T02:00:00.000Z",
+    "status": "DELIVERED",
+    "challan_no": "CH-2026-2117",
+    "gate_pass_no": null,
+    "seal_no": null,
+    "packages": 34,
+    "gross_kg": 14318,
+    "driver_advance_bdt": 6000,
+    "advance_settled": true,
+    "alerts": [],
+    "checkins": [
+      {
+        "at": "2026-09-10T16:30:00.000Z",
+        "location": "Departed origin",
+        "lat": 22.31,
+        "lng": 91.8
+      },
+      {
+        "at": "2026-09-10T20:00:00.000Z",
+        "location": "Mid-route check-in (Feni)",
+        "lat": 23.01,
+        "lng": 91.39
+      }
+    ],
+    "delivered_at": "2026-09-11T01:00:00.000Z"
+  },
+  {
+    "id": "e12ae3f2-8020-4f47-93a1-6405286d560e",
+    "trip_no": "TRP-2026-0118",
+    "job_ids": [
+      "10ec8935-b6d1-49ae-920e-ab79ac9d3d99"
+    ],
+    "container_nos": [
+      "BOLU1863464"
+    ],
+    "vehicle_id": "d9e561e5-c652-449e-9313-4b42025dada5",
+    "driver_id": "3246fc15-ea9c-4ef0-b56e-f070b286b411",
+    "from": "CEPZ Road, Chattogram",
+    "to": "Chattogram",
+    "route": "Chattogram → Chattogram",
+    "load_type": "FTL",
+    "scheduled_start": "2026-11-16T16:00:00.000Z",
+    "scheduled_end": "2026-11-17T02:00:00.000Z",
+    "agreed_eta": "2026-11-17T04:00:00.000Z",
+    "status": "DELIVERED",
+    "challan_no": "CH-2026-2118",
+    "gate_pass_no": null,
+    "seal_no": "BD8506810",
+    "packages": 623,
+    "gross_kg": 24624,
+    "driver_advance_bdt": 6000,
+    "advance_settled": true,
+    "alerts": [],
+    "checkins": [
+      {
+        "at": "2026-11-16T16:30:00.000Z",
+        "location": "Departed origin",
+        "lat": 22.31,
+        "lng": 91.8
+      },
+      {
+        "at": "2026-11-16T21:00:00.000Z",
+        "location": "Mid-route check-in (Feni)",
+        "lat": 23.01,
+        "lng": 91.39
+      }
+    ],
+    "delivered_at": "2026-11-17T03:00:00.000Z"
+  },
+  {
+    "id": "1d9d29f7-0538-4f3e-bde8-5e36a79fd4a1",
+    "trip_no": "TRP-2026-0119",
+    "job_ids": [
+      "ce92379b-3815-4614-a973-619a9f255f2c"
+    ],
+    "container_nos": [
+      "OSSU9549408"
+    ],
+    "vehicle_id": "d9e561e5-c652-449e-9313-4b42025dada5",
+    "driver_id": "9b65b499-c3d4-4004-b7b6-a35c50d33974",
+    "from": "Chattogram",
+    "to": "Mirsharai, Chattogram",
+    "route": "Chattogram → Chattogram",
+    "load_type": "FTL",
+    "scheduled_start": "2026-11-21T16:00:00.000Z",
+    "scheduled_end": "2026-11-22T02:00:00.000Z",
+    "agreed_eta": "2026-11-22T04:00:00.000Z",
+    "status": "DELIVERED",
+    "challan_no": "CH-2026-2119",
+    "gate_pass_no": "GP-CGP-2026-0006",
+    "seal_no": "BD7705923",
+    "packages": 684,
+    "gross_kg": 18110,
+    "driver_advance_bdt": 6000,
+    "advance_settled": false,
+    "alerts": [],
+    "checkins": [
+      {
+        "at": "2026-11-21T16:30:00.000Z",
+        "location": "Departed origin",
+        "lat": 22.31,
+        "lng": 91.8
+      },
+      {
+        "at": "2026-11-21T21:00:00.000Z",
+        "location": "Mid-route check-in (Feni)",
+        "lat": 23.01,
+        "lng": 91.39
+      }
+    ],
+    "delivered_at": "2026-11-22T05:00:00.000Z"
+  },
+  {
+    "id": "83242896-3be5-45a4-b07f-27728bf46c03",
+    "trip_no": "TRP-2026-0120",
+    "job_ids": [
+      "959b3eed-777e-40dc-912d-5979ac19eda5"
+    ],
+    "container_nos": [],
+    "vehicle_id": "d9e561e5-c652-449e-9313-4b42025dada5",
+    "driver_id": "9eb591af-5dff-41e3-8511-1cb85f7b9c29",
+    "from": "Dhaka Airport",
+    "to": "Tejgaon, Dhaka",
+    "route": "Chattogram → Dhaka",
+    "load_type": "FTL",
+    "scheduled_start": "2026-10-13T16:00:00.000Z",
+    "scheduled_end": "2026-10-13T19:00:00.000Z",
+    "agreed_eta": "2026-10-13T21:00:00.000Z",
+    "status": "DELIVERED",
+    "challan_no": "CH-2026-2120",
+    "gate_pass_no": null,
+    "seal_no": null,
+    "packages": 99,
+    "gross_kg": 260,
+    "driver_advance_bdt": 6000,
+    "advance_settled": true,
+    "alerts": [],
+    "checkins": [
+      {
+        "at": "2026-10-13T16:30:00.000Z",
+        "location": "Departed origin",
+        "lat": 22.31,
+        "lng": 91.8
+      },
+      {
+        "at": "2026-10-13T17:30:00.000Z",
+        "location": "Mid-route check-in (Feni)",
+        "lat": 23.01,
+        "lng": 91.39
+      }
+    ],
+    "delivered_at": "2026-10-13T20:00:00.000Z"
+  },
+  {
+    "id": "957aec7c-e64a-4458-924c-b0e07adc0166",
+    "trip_no": "TRP-2026-0121",
+    "job_ids": [
+      "97343ff5-a170-48a7-8f56-d88015398fba"
+    ],
+    "container_nos": [
+      "BOLU2655721",
+      "BOLU7812593"
+    ],
+    "vehicle_id": "d9e561e5-c652-449e-9313-4b42025dada5",
+    "driver_id": "6471e5d1-0f72-4f04-88be-04e47ded1909",
+    "from": "Chattogram Port",
+    "to": "Khatunganj, Chattogram",
+    "route": "Port → Khatunganj",
+    "load_type": "MULTI_DROP",
+    "scheduled_start": "2026-12-03T04:00:00.000Z",
+    "scheduled_end": "2026-12-03T10:00:00.000Z",
+    "agreed_eta": "2026-12-03T11:00:00.000Z",
+    "status": "PLANNED",
+    "challan_no": null,
+    "gate_pass_no": "GP-CGP-2026-0005",
+    "seal_no": null,
+    "packages": 1362,
+    "gross_kg": 36353,
+    "driver_advance_bdt": 5000,
+    "advance_settled": false,
+    "alerts": [],
+    "checkins": [],
+    "delivered_at": null
+  }
+]

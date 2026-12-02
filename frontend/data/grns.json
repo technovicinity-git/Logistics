@@ -1,0 +1,74 @@
+[
+  {
+    "id": "6590d96a-c7d8-4608-9422-8924bad8e306",
+    "grn_no": "GRN-SBW-2026-0091",
+    "warehouse_id": "eb9cae3e-b0b0-411e-a45b-45d2d3a8eafd",
+    "job_id": "ba654668-6b37-4226-8138-40d78d5b682e",
+    "customer_id": "001addb4-6fc7-4c22-94a8-74b60ed78864",
+    "received_at": "2026-11-29T04:00:00.000Z",
+    "reference": "B/E IM7 + Challan CH-2026-2",
+    "lines": [
+      {
+        "sku": "YRN-PC-30S",
+        "description": "Polyester-cotton yarn 30s",
+        "expected": 38800,
+        "received": 38400,
+        "uom": "KG",
+        "lot_no": "LOT-32371",
+        "expiry": null,
+        "bin": "A-01-03-B",
+        "damage": "400 kg short — 8 bags not received (seal intact; shipper short-load suspected)"
+      }
+    ],
+    "status": "VARIANCE_REVIEW",
+    "received_by": "8cb71500-2bc5-440c-b891-0e17bfad2b77"
+  },
+  {
+    "id": "8941b27b-d614-4f37-b625-baeb6a8f052d",
+    "grn_no": "GRN-GEN-2026-0233",
+    "warehouse_id": "24b84324-f422-47fb-a3f5-eb1084abfc9a",
+    "job_id": "97343ff5-a170-48a7-8f56-d88015398fba",
+    "customer_id": "9dd4bfb4-af91-4488-a4b3-86b4b713203c",
+    "received_at": "2026-11-27T04:00:00.000Z",
+    "reference": "Challan CH-2026-21",
+    "lines": [
+      {
+        "sku": "MLK-SMP-25",
+        "description": "Skimmed milk powder 25 kg",
+        "expected": 1984,
+        "received": 1984,
+        "uom": "BAG",
+        "lot_no": "LOT-35790",
+        "expiry": "2027-01-12",
+        "bin": "G-04-01-A",
+        "damage": "24 bags wet — moved to quarantine Q-01-01-A"
+      }
+    ],
+    "status": "COMPLETED",
+    "received_by": "8cb71500-2bc5-440c-b891-0e17bfad2b77"
+  },
+  {
+    "id": "3f47b855-419e-4f9c-aeac-c61430ce6bcc",
+    "grn_no": "GRN-GEN-2026-0229",
+    "warehouse_id": "24b84324-f422-47fb-a3f5-eb1084abfc9a",
+    "job_id": "e0915124-d26c-4525-a532-fddb59fa2394",
+    "customer_id": "411065bc-ab13-46eb-bc99-b0dc92b3e973",
+    "received_at": "2026-11-23T04:00:00.000Z",
+    "reference": "Challan CH-2026-17",
+    "lines": [
+      {
+        "sku": "NDL-SEAS-01",
+        "description": "Noodle seasoning premix",
+        "expected": 1840,
+        "received": 1840,
+        "uom": "DRUM",
+        "lot_no": "LOT-48493",
+        "expiry": "2027-02-14",
+        "bin": "G-03-02-B",
+        "damage": null
+      }
+    ],
+    "status": "COMPLETED",
+    "received_by": "8cb71500-2bc5-440c-b891-0e17bfad2b77"
+  }
+]

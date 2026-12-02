@@ -1,0 +1,97 @@
+[
+  {
+    "id": "68e036fe-3b7a-460e-9980-b8c80fe79619",
+    "gp_no": "GP-CGP-2026-0001",
+    "job_id": "71933f1c-9320-4cb6-8ff9-1eac8a6f0e78",
+    "port_code": "BDCGP",
+    "container_nos": [
+      "ICXU9758038"
+    ],
+    "issued_at": "2026-11-03T23:12:00.000Z",
+    "gate_out_at": "2026-11-05T16:00:00.000Z",
+    "port_bill_bdt": 16500,
+    "equipment": "Reach stacker + 2 prime movers",
+    "status": "USED",
+    "captured_offline": false
+  },
+  {
+    "id": "e7050ff0-11ed-4d8a-8393-06c2bde76e8e",
+    "gp_no": "GP-CGP-2026-0002",
+    "job_id": "ba654668-6b37-4226-8138-40d78d5b682e",
+    "port_code": "BDCGP",
+    "container_nos": [
+      "BOLU2737481",
+      "BOLU8153422"
+    ],
+    "issued_at": "2026-11-26T23:12:00.000Z",
+    "gate_out_at": "2026-12-01T18:24:00.000Z",
+    "port_bill_bdt": 33000,
+    "equipment": "Reach stacker + 2 prime movers",
+    "status": "USED",
+    "captured_offline": true
+  },
+  {
+    "id": "c91479c8-b93e-4624-bde5-b083a4ecc698",
+    "gp_no": "GP-CGP-2026-0003",
+    "job_id": "e0915124-d26c-4525-a532-fddb59fa2394",
+    "port_code": "BDCGP",
+    "container_nos": [
+      "OSSU4512453",
+      "OSSU4034040"
+    ],
+    "issued_at": "2026-11-22T23:12:00.000Z",
+    "gate_out_at": "2026-11-24T16:00:00.000Z",
+    "port_bill_bdt": 33000,
+    "equipment": "Reach stacker + 2 prime movers",
+    "status": "USED",
+    "captured_offline": false
+  },
+  {
+    "id": "23621fc0-3896-42dd-a4b6-016fa1c5f25e",
+    "gp_no": "GP-CGP-2026-0004",
+    "job_id": "1d5202e8-378b-46f6-a333-1f853f726865",
+    "port_code": "BDCGP",
+    "container_nos": [
+      "ICXU4076570",
+      "ICXU9995528",
+      "ICXU5006351"
+    ],
+    "issued_at": "2026-10-02T23:12:00.000Z",
+    "gate_out_at": "2026-10-04T16:00:00.000Z",
+    "port_bill_bdt": 49500,
+    "equipment": "Reach stacker + 2 prime movers",
+    "status": "USED",
+    "captured_offline": false
+  },
+  {
+    "id": "0cec02ed-de84-4c93-9f96-75ee50adb8c2",
+    "gp_no": "GP-CGP-2026-0005",
+    "job_id": "97343ff5-a170-48a7-8f56-d88015398fba",
+    "port_code": "BDCGP",
+    "container_nos": [
+      "BOLU2655721",
+      "BOLU7812593"
+    ],
+    "issued_at": "2026-11-29T23:12:00.000Z",
+    "gate_out_at": null,
+    "port_bill_bdt": 33000,
+    "equipment": "Reach stacker + 2 prime movers",
+    "status": "ISSUED",
+    "captured_offline": false
+  },
+  {
+    "id": "19c294f8-23db-48c9-85c1-3a20f20d7c3b",
+    "gp_no": "GP-CGP-2026-0006",
+    "job_id": "ce92379b-3815-4614-a973-619a9f255f2c",
+    "port_code": "BDCGP",
+    "container_nos": [
+      "OSSU9549408"
+    ],
+    "issued_at": "2026-11-19T23:12:00.000Z",
+    "gate_out_at": "2026-11-21T16:00:00.000Z",
+    "port_bill_bdt": 16500,
+    "equipment": "Reach stacker + 2 prime movers",
+    "status": "USED",
+    "captured_offline": false
+  }
+]

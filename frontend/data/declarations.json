@@ -1,0 +1,916 @@
+[
+  {
+    "id": "b533f7e0-0e01-42d9-b157-5c739867d093",
+    "job_id": "cd82c3cd-1b69-4149-b853-895383e6dda6",
+    "gd_type": "IM4",
+    "customs_office_code": "301",
+    "customs_office": "Custom House, Chattogram",
+    "declarant_code": "AIN-301-0457",
+    "reg_year": 2026,
+    "c_number": "C-054690",
+    "cpc": "4000",
+    "lane": "YELLOW",
+    "status": "ASSESSED",
+    "unloaded_at": "2026-11-27T23:12:00.000Z",
+    "filing_deadline": "2026-12-04T23:12:00.000Z",
+    "lodged_at": "2026-11-29T04:00:00.000Z",
+    "assessed_at": "2026-11-30T01:36:00.000Z",
+    "ooc_at": null,
+    "items": [
+      {
+        "line": 1,
+        "hs_code": "85166000",
+        "description": "Electric ovens and cookers (household)",
+        "packages": 1175,
+        "gross_kg": 19475,
+        "value_usd": 10000
+      }
+    ],
+    "cif": {
+      "fob_usd": 10000,
+      "freight_usd": 600,
+      "insurance_usd": 100,
+      "insurance_notional": false,
+      "fx": 122
+    },
+    "duty": {
+      "cif_bdt": 1305400,
+      "av_bdt": 1318454,
+      "cd": 329613.5,
+      "rd": 65922.7,
+      "sd": 342798.04,
+      "vat": 308518.24,
+      "at": 154259.12,
+      "ait": 65922.7,
+      "total": 1267034.3,
+      "tti_pct": 96.1
+    },
+    "importer_class": "COMMERCIAL",
+    "queries": [
+      {
+        "at": "2026-11-29T18:24:00.000Z",
+        "by": "Assessing Officer",
+        "text": "Provide price-verification references for declared unit value.",
+        "response": "Supplier price list and 3 prior B/Es submitted."
+      }
+    ],
+    "provisional": false,
+    "provisional_due": null,
+    "advance_ruling_ref": null,
+    "bsw_clp_codes": [
+      "BSW-BSTI-2026-18142"
+    ],
+    "delivery_order": null,
+    "asycuda_ack": "PROCESSED"
+  },
+  {
+    "id": "a9237999-e272-4974-9415-2a3634358ce3",
+    "job_id": "71933f1c-9320-4cb6-8ff9-1eac8a6f0e78",
+    "gd_type": "IM4",
+    "customs_office_code": "301",
+    "customs_office": "Custom House, Chattogram",
+    "declarant_code": "AIN-301-0457",
+    "reg_year": 2026,
+    "c_number": "C-073515",
+    "cpc": "4000",
+    "lane": "GREEN",
+    "status": "RELEASED",
+    "unloaded_at": "2026-10-31T04:00:00.000Z",
+    "filing_deadline": "2026-11-07T04:00:00.000Z",
+    "lodged_at": "2026-11-01T08:48:00.000Z",
+    "assessed_at": "2026-11-02T06:24:00.000Z",
+    "ooc_at": "2026-11-03T08:48:00.000Z",
+    "items": [
+      {
+        "line": 1,
+        "hs_code": "72085100",
+        "description": "Hot-rolled steel plates, 12 mm",
+        "packages": 736,
+        "gross_kg": 15456,
+        "value_usd": 10000
+      }
+    ],
+    "cif": {
+      "fob_usd": 10000,
+      "freight_usd": 600,
+      "insurance_usd": 100,
+      "insurance_notional": false,
+      "fx": 122
+    },
+    "duty": {
+      "cif_bdt": 1305400,
+      "av_bdt": 1318454,
+      "cd": 65922.7,
+      "rd": 0,
+      "sd": 0,
+      "vat": 207656.51,
+      "at": 27687.53,
+      "ait": 65922.7,
+      "total": 367189.44,
+      "tti_pct": 27.85
+    },
+    "importer_class": "MANUFACTURER",
+    "queries": [],
+    "provisional": false,
+    "provisional_due": null,
+    "advance_ruling_ref": null,
+    "bsw_clp_codes": [],
+    "delivery_order": {
+      "do_no": "DO-ICX-27574",
+      "issued_at": "2026-11-03T13:36:00.000Z",
+      "valid_until": "2026-11-10T13:36:00.000Z",
+      "charges_bdt": 13800
+    },
+    "asycuda_ack": "PROCESSED"
+  },
+  {
+    "id": "4c0cd82a-b835-4fc9-8df9-4c4b79be076f",
+    "job_id": "42e8110c-e7fa-4740-b774-daec4fc8b904",
+    "gd_type": "EX1",
+    "customs_office_code": "301",
+    "customs_office": "Custom House, Chattogram",
+    "declarant_code": "AIN-301-0457",
+    "reg_year": 2026,
+    "c_number": "C-067325",
+    "cpc": "1000",
+    "lane": "GREEN",
+    "status": "RELEASED",
+    "unloaded_at": null,
+    "filing_deadline": null,
+    "lodged_at": "2026-11-23T04:00:00.000Z",
+    "assessed_at": "2026-11-23T16:00:00.000Z",
+    "ooc_at": "2026-11-24T04:00:00.000Z",
+    "items": [
+      {
+        "line": 1,
+        "hs_code": "61091000",
+        "description": "Men's cotton knit T-shirts (RMG)",
+        "packages": 1940,
+        "gross_kg": 41472,
+        "value_usd": 186000
+      }
+    ],
+    "cif": {
+      "fob_usd": 186000,
+      "freight_usd": 0,
+      "insurance_usd": 1860,
+      "insurance_notional": true,
+      "fx": 122
+    },
+    "duty": null,
+    "importer_class": "BONDED_EOU",
+    "queries": [],
+    "provisional": false,
+    "provisional_due": null,
+    "advance_ruling_ref": null,
+    "bsw_clp_codes": [
+      "BSW-EPB-2026-44277"
+    ],
+    "delivery_order": null,
+    "asycuda_ack": "PROCESSED"
+  },
+  {
+    "id": "36254885-5ebc-4416-88bf-db1243c2892a",
+    "job_id": "1d5b52f4-19c9-48be-967b-19d3f5a09818",
+    "gd_type": "IM4",
+    "customs_office_code": "101",
+    "customs_office": "Custom House, Dhaka (Air)",
+    "declarant_code": "AIN-301-0457",
+    "reg_year": 2026,
+    "c_number": "C-021595",
+    "cpc": "4000",
+    "lane": "GREEN",
+    "status": "RELEASED",
+    "unloaded_at": "2026-11-30T04:00:00.000Z",
+    "filing_deadline": "2026-12-07T04:00:00.000Z",
+    "lodged_at": "2026-12-01T08:48:00.000Z",
+    "assessed_at": "2026-12-02T02:30:43.200Z",
+    "ooc_at": "2026-12-02T02:38:38.400Z",
+    "items": [
+      {
+        "line": 1,
+        "hs_code": "30049099",
+        "description": "Oncology tablets, temperature-controlled",
+        "packages": 163,
+        "gross_kg": 720,
+        "value_usd": 42000
+      }
+    ],
+    "cif": {
+      "fob_usd": 42000,
+      "freight_usd": 2100,
+      "insurance_usd": 420,
+      "insurance_notional": true,
+      "fx": 122
+    },
+    "duty": {
+      "cif_bdt": 5431440,
+      "av_bdt": 5485754.4,
+      "cd": 548575.44,
+      "rd": 0,
+      "sd": 0,
+      "vat": 905149.48,
+      "at": 120686.6,
+      "ait": 274287.72,
+      "total": 1848699.24,
+      "tti_pct": 33.7
+    },
+    "importer_class": "MANUFACTURER",
+    "queries": [],
+    "provisional": false,
+    "provisional_due": null,
+    "advance_ruling_ref": null,
+    "bsw_clp_codes": [
+      "BSW-DGDA-2026-28454"
+    ],
+    "delivery_order": null,
+    "asycuda_ack": "PROCESSED"
+  },
+  {
+    "id": "3d7ab493-685b-4613-8baf-cb2d72b10c76",
+    "job_id": "080c3ea2-8470-4ba4-bb41-a13a3c79d6db",
+    "gd_type": "IM4",
+    "customs_office_code": "601",
+    "customs_office": "Custom House, Benapole",
+    "declarant_code": "AIN-301-0457",
+    "reg_year": 2026,
+    "c_number": "C-082939",
+    "cpc": "4000",
+    "lane": "GREEN",
+    "status": "RELEASED",
+    "unloaded_at": "2026-11-29T16:00:00.000Z",
+    "filing_deadline": "2026-12-06T16:00:00.000Z",
+    "lodged_at": "2026-11-30T20:48:00.000Z",
+    "assessed_at": "2026-12-01T18:24:00.000Z",
+    "ooc_at": "2026-12-02T02:35:02.400Z",
+    "items": [
+      {
+        "line": 1,
+        "hs_code": "07031019",
+        "description": "Fresh onions, bulk bags",
+        "packages": 31,
+        "gross_kg": 42981,
+        "value_usd": 18500
+      }
+    ],
+    "cif": {
+      "fob_usd": 18500,
+      "freight_usd": 0,
+      "insurance_usd": 185,
+      "insurance_notional": true,
+      "fx": 122
+    },
+    "duty": {
+      "cif_bdt": 2279570,
+      "av_bdt": 2302365.7,
+      "cd": 115118.29,
+      "rd": 0,
+      "sd": 0,
+      "vat": 0,
+      "at": 181311.3,
+      "ait": 115118.29,
+      "total": 411547.88,
+      "tti_pct": 17.88
+    },
+    "importer_class": "COMMERCIAL",
+    "queries": [],
+    "provisional": false,
+    "provisional_due": null,
+    "advance_ruling_ref": null,
+    "bsw_clp_codes": [
+      "BSW-DAE-2026-39178"
+    ],
+    "delivery_order": null,
+    "asycuda_ack": "PROCESSED"
+  },
+  {
+    "id": "22c3094a-06f9-467f-b5f5-1cff0f65ab00",
+    "job_id": "ce9e1555-0029-4c32-b592-d810338ea4d5",
+    "gd_type": "IM4",
+    "customs_office_code": "301",
+    "customs_office": "Custom House, Chattogram",
+    "declarant_code": "AIN-301-0457",
+    "reg_year": 2026,
+    "c_number": "C-021966",
+    "cpc": "4000",
+    "lane": "GREEN",
+    "status": "LODGED",
+    "unloaded_at": "2026-11-29T04:00:00.000Z",
+    "filing_deadline": "2026-12-06T04:00:00.000Z",
+    "lodged_at": "2026-11-30T08:48:00.000Z",
+    "assessed_at": null,
+    "ooc_at": null,
+    "items": [
+      {
+        "line": 1,
+        "hs_code": "85176200",
+        "description": "Network switches and routers",
+        "packages": 73,
+        "gross_kg": 1850,
+        "value_usd": 27500
+      }
+    ],
+    "cif": {
+      "fob_usd": 27500,
+      "freight_usd": 420,
+      "insurance_usd": 60,
+      "insurance_notional": false,
+      "fx": 122
+    },
+    "duty": {
+      "cif_bdt": 3413560,
+      "av_bdt": 3447695.6,
+      "cd": 344769.56,
+      "rd": 0,
+      "sd": 0,
+      "vat": 568869.77,
+      "at": 284434.89,
+      "ait": 172384.78,
+      "total": 1370459,
+      "tti_pct": 39.75
+    },
+    "importer_class": "COMMERCIAL",
+    "queries": [],
+    "provisional": false,
+    "provisional_due": null,
+    "advance_ruling_ref": null,
+    "bsw_clp_codes": [],
+    "delivery_order": null,
+    "asycuda_ack": "PROCESSED"
+  },
+  {
+    "id": "01c4ed8f-c197-4526-a121-41c9d0d61b98",
+    "job_id": "ba654668-6b37-4226-8138-40d78d5b682e",
+    "gd_type": "IM7",
+    "customs_office_code": "301",
+    "customs_office": "Custom House, Chattogram",
+    "declarant_code": "AIN-301-0457",
+    "reg_year": 2026,
+    "c_number": "C-059938",
+    "cpc": "7100",
+    "lane": "BLUE",
+    "status": "RELEASED",
+    "unloaded_at": "2026-11-23T04:00:00.000Z",
+    "filing_deadline": "2026-11-30T04:00:00.000Z",
+    "lodged_at": "2026-11-24T08:48:00.000Z",
+    "assessed_at": "2026-11-25T06:24:00.000Z",
+    "ooc_at": "2026-11-26T08:48:00.000Z",
+    "items": [
+      {
+        "line": 1,
+        "hs_code": "55095300",
+        "description": "Polyester-cotton yarn (bonded raw material)",
+        "packages": 1726,
+        "gross_kg": 38807,
+        "value_usd": 61000
+      }
+    ],
+    "cif": {
+      "fob_usd": 61000,
+      "freight_usd": 2800,
+      "insurance_usd": 250,
+      "insurance_notional": false,
+      "fx": 122
+    },
+    "duty": {
+      "cif_bdt": 7814100,
+      "av_bdt": 7892241,
+      "cd": 789224.1,
+      "rd": 236767.23,
+      "sd": 0,
+      "vat": 1337734.85,
+      "at": 0,
+      "ait": 394612.05,
+      "total": 2758338.23,
+      "tti_pct": 34.95
+    },
+    "importer_class": "BONDED_EOU",
+    "queries": [],
+    "provisional": false,
+    "provisional_due": null,
+    "advance_ruling_ref": null,
+    "bsw_clp_codes": [],
+    "delivery_order": {
+      "do_no": "DO-BOL-27529",
+      "issued_at": "2026-11-26T13:36:00.000Z",
+      "valid_until": "2026-12-03T13:36:00.000Z",
+      "charges_bdt": 27600
+    },
+    "asycuda_ack": "PROCESSED"
+  },
+  {
+    "id": "6b5ab4ab-5f8d-4e3a-ae09-b6f95dfee5fe",
+    "job_id": "94d21751-c81d-4a52-9b68-a6f23eb1b059",
+    "gd_type": "EX1",
+    "customs_office_code": "101",
+    "customs_office": "Custom House, Dhaka (Air)",
+    "declarant_code": "AIN-301-0457",
+    "reg_year": 2026,
+    "c_number": "C-069096",
+    "cpc": "1000",
+    "lane": "GREEN",
+    "status": "RELEASED",
+    "unloaded_at": null,
+    "filing_deadline": null,
+    "lodged_at": "2026-11-05T04:00:00.000Z",
+    "assessed_at": "2026-11-05T16:00:00.000Z",
+    "ooc_at": "2026-11-06T04:00:00.000Z",
+    "items": [
+      {
+        "line": 1,
+        "hs_code": "62034200",
+        "description": "Men's woven chino trousers (sample & urgent lot)",
+        "packages": 168,
+        "gross_kg": 1100,
+        "value_usd": 38000
+      }
+    ],
+    "cif": {
+      "fob_usd": 38000,
+      "freight_usd": 0,
+      "insurance_usd": 380,
+      "insurance_notional": true,
+      "fx": 122
+    },
+    "duty": null,
+    "importer_class": "BONDED_EOU",
+    "queries": [],
+    "provisional": false,
+    "provisional_due": null,
+    "advance_ruling_ref": null,
+    "bsw_clp_codes": [
+      "BSW-EPB-2026-49811"
+    ],
+    "delivery_order": null,
+    "asycuda_ack": "PROCESSED"
+  },
+  {
+    "id": "ec2e60c0-63e6-4593-b06a-ceb13871ee22",
+    "job_id": "e0915124-d26c-4525-a532-fddb59fa2394",
+    "gd_type": "IM4",
+    "customs_office_code": "301",
+    "customs_office": "Custom House, Chattogram",
+    "declarant_code": "AIN-301-0457",
+    "reg_year": 2026,
+    "c_number": "C-014872",
+    "cpc": "4000",
+    "lane": "GREEN",
+    "status": "RELEASED",
+    "unloaded_at": "2026-11-19T04:00:00.000Z",
+    "filing_deadline": "2026-11-26T04:00:00.000Z",
+    "lodged_at": "2026-11-20T08:48:00.000Z",
+    "assessed_at": "2026-11-21T06:24:00.000Z",
+    "ooc_at": "2026-11-22T08:48:00.000Z",
+    "items": [
+      {
+        "line": 1,
+        "hs_code": "21069099",
+        "description": "Instant noodle seasoning premix",
+        "packages": 1848,
+        "gross_kg": 35213,
+        "value_usd": 33000
+      }
+    ],
+    "cif": {
+      "fob_usd": 33000,
+      "freight_usd": 900,
+      "insurance_usd": 120,
+      "insurance_notional": false,
+      "fx": 122
+    },
+    "duty": {
+      "cif_bdt": 4150440,
+      "av_bdt": 4191944.4,
+      "cd": 1047986.1,
+      "rd": 125758.33,
+      "sd": 1073137.77,
+      "vat": 965823.99,
+      "at": 482912,
+      "ait": 209597.22,
+      "total": 3905215.41,
+      "tti_pct": 93.16
+    },
+    "importer_class": "COMMERCIAL",
+    "queries": [],
+    "provisional": false,
+    "provisional_due": null,
+    "advance_ruling_ref": null,
+    "bsw_clp_codes": [
+      "BSW-BSTI-2026-77792"
+    ],
+    "delivery_order": {
+      "do_no": "DO-OSS-82466",
+      "issued_at": "2026-11-22T13:36:00.000Z",
+      "valid_until": "2026-11-29T13:36:00.000Z",
+      "charges_bdt": 27600
+    },
+    "asycuda_ack": "PROCESSED"
+  },
+  {
+    "id": "570ae3ba-fb76-49fd-8769-695b09191559",
+    "job_id": "c8f59ff7-a0e8-439c-833d-e89ac0aef6cc",
+    "gd_type": "IM4",
+    "customs_office_code": "101",
+    "customs_office": "Custom House, Dhaka (ICD)",
+    "declarant_code": "AIN-301-0457",
+    "reg_year": 2026,
+    "c_number": "C-025756",
+    "cpc": "4000",
+    "lane": "GREEN",
+    "status": "PAID",
+    "unloaded_at": "2026-11-27T04:00:00.000Z",
+    "filing_deadline": "2026-12-04T04:00:00.000Z",
+    "lodged_at": "2026-11-28T08:48:00.000Z",
+    "assessed_at": "2026-11-29T06:24:00.000Z",
+    "ooc_at": null,
+    "items": [
+      {
+        "line": 1,
+        "hs_code": "85414300",
+        "description": "Mono-crystalline solar PV modules",
+        "packages": 446,
+        "gross_kg": 25638,
+        "value_usd": 46000
+      }
+    ],
+    "cif": {
+      "fob_usd": 46000,
+      "freight_usd": 2300,
+      "insurance_usd": 150,
+      "insurance_notional": false,
+      "fx": 122
+    },
+    "duty": {
+      "cif_bdt": 5910900,
+      "av_bdt": 5970009,
+      "cd": 0,
+      "rd": 0,
+      "sd": 0,
+      "vat": 0,
+      "at": 0,
+      "ait": 0,
+      "total": 0,
+      "tti_pct": 0
+    },
+    "importer_class": "SRO_EXEMPT",
+    "queries": [],
+    "provisional": false,
+    "provisional_due": null,
+    "advance_ruling_ref": null,
+    "bsw_clp_codes": [],
+    "delivery_order": null,
+    "asycuda_ack": "PROCESSED"
+  },
+  {
+    "id": "8c87d1ca-0599-4d14-b17e-a858dfb4fa9b",
+    "job_id": "1d5202e8-378b-46f6-a333-1f853f726865",
+    "gd_type": "IM4",
+    "customs_office_code": "301",
+    "customs_office": "Custom House, Chattogram",
+    "declarant_code": "AIN-301-0457",
+    "reg_year": 2026,
+    "c_number": "C-099249",
+    "cpc": "4000",
+    "lane": "YELLOW",
+    "status": "RELEASED",
+    "unloaded_at": "2026-09-29T04:00:00.000Z",
+    "filing_deadline": "2026-10-06T04:00:00.000Z",
+    "lodged_at": "2026-09-30T08:48:00.000Z",
+    "assessed_at": "2026-10-01T06:24:00.000Z",
+    "ooc_at": "2026-10-02T08:48:00.000Z",
+    "items": [
+      {
+        "line": 1,
+        "hs_code": "17019900",
+        "description": "Refined white sugar, 50 kg bags",
+        "packages": 1713,
+        "gross_kg": 54065,
+        "value_usd": 39500
+      }
+    ],
+    "cif": {
+      "fob_usd": 39500,
+      "freight_usd": 5100,
+      "insurance_usd": 140,
+      "insurance_notional": false,
+      "fx": 122
+    },
+    "duty": {
+      "cif_bdt": 5458280,
+      "av_bdt": 5512862.8,
+      "cd": 826929.42,
+      "rd": 1653858.84,
+      "sd": 0,
+      "vat": 1199047.66,
+      "at": 599523.83,
+      "ait": 275643.14,
+      "total": 4555002.89,
+      "tti_pct": 82.63
+    },
+    "importer_class": "COMMERCIAL",
+    "queries": [
+      {
+        "at": "2026-09-30T23:12:00.000Z",
+        "by": "Assessing Officer",
+        "text": "Provide price-verification references for declared unit value.",
+        "response": "Supplier price list and 3 prior B/Es submitted."
+      }
+    ],
+    "provisional": false,
+    "provisional_due": null,
+    "advance_ruling_ref": null,
+    "bsw_clp_codes": [
+      "BSW-BSTI-2026-33475"
+    ],
+    "delivery_order": {
+      "do_no": "DO-ICX-92256",
+      "issued_at": "2026-10-02T13:36:00.000Z",
+      "valid_until": "2026-10-09T13:36:00.000Z",
+      "charges_bdt": 41400
+    },
+    "asycuda_ack": "PROCESSED"
+  },
+  {
+    "id": "4fd0dae6-ef9e-4825-b367-502fe69341f3",
+    "job_id": "d7220431-3f45-4499-89ec-c6922badc5df",
+    "gd_type": "EX1",
+    "customs_office_code": "601",
+    "customs_office": "Custom House, Benapole",
+    "declarant_code": "AIN-301-0457",
+    "reg_year": 2026,
+    "c_number": "C-099465",
+    "cpc": "1000",
+    "lane": "GREEN",
+    "status": "RELEASED",
+    "unloaded_at": null,
+    "filing_deadline": null,
+    "lodged_at": "2026-10-12T04:00:00.000Z",
+    "assessed_at": "2026-10-12T16:00:00.000Z",
+    "ooc_at": "2026-10-13T04:00:00.000Z",
+    "items": [
+      {
+        "line": 1,
+        "hs_code": "63079000",
+        "description": "Cotton tote bags",
+        "packages": 67,
+        "gross_kg": 28636,
+        "value_usd": 21000
+      }
+    ],
+    "cif": {
+      "fob_usd": 21000,
+      "freight_usd": 0,
+      "insurance_usd": 210,
+      "insurance_notional": true,
+      "fx": 122
+    },
+    "duty": null,
+    "importer_class": "BONDED_EOU",
+    "queries": [],
+    "provisional": false,
+    "provisional_due": null,
+    "advance_ruling_ref": null,
+    "bsw_clp_codes": [
+      "BSW-EPB-2026-55022"
+    ],
+    "delivery_order": null,
+    "asycuda_ack": "PROCESSED"
+  },
+  {
+    "id": "313fb652-2966-4596-932e-879557655d92",
+    "job_id": "97343ff5-a170-48a7-8f56-d88015398fba",
+    "gd_type": "IM4",
+    "customs_office_code": "301",
+    "customs_office": "Custom House, Chattogram",
+    "declarant_code": "AIN-301-0457",
+    "reg_year": 2026,
+    "c_number": "C-020633",
+    "cpc": "4000",
+    "lane": "YELLOW",
+    "status": "RELEASED",
+    "unloaded_at": "2026-11-26T04:00:00.000Z",
+    "filing_deadline": "2026-12-03T04:00:00.000Z",
+    "lodged_at": "2026-11-27T08:48:00.000Z",
+    "assessed_at": "2026-11-28T06:24:00.000Z",
+    "ooc_at": "2026-11-29T08:48:00.000Z",
+    "items": [
+      {
+        "line": 1,
+        "hs_code": "04021000",
+        "description": "Skimmed milk powder, 25 kg bags",
+        "packages": 1362,
+        "gross_kg": 36353,
+        "value_usd": 58000
+      }
+    ],
+    "cif": {
+      "fob_usd": 58000,
+      "freight_usd": 2600,
+      "insurance_usd": 200,
+      "insurance_notional": false,
+      "fx": 122
+    },
+    "duty": {
+      "cif_bdt": 7417600,
+      "av_bdt": 7491776,
+      "cd": 1872944,
+      "rd": 749177.6,
+      "sd": 0,
+      "vat": 1517084.64,
+      "at": 758542.32,
+      "ait": 374588.8,
+      "total": 5272337.36,
+      "tti_pct": 70.38
+    },
+    "importer_class": "COMMERCIAL",
+    "queries": [
+      {
+        "at": "2026-11-27T23:12:00.000Z",
+        "by": "Assessing Officer",
+        "text": "Provide price-verification references for declared unit value.",
+        "response": "Supplier price list and 3 prior B/Es submitted."
+      }
+    ],
+    "provisional": false,
+    "provisional_due": null,
+    "advance_ruling_ref": null,
+    "bsw_clp_codes": [
+      "BSW-BSTI-2026-23932"
+    ],
+    "delivery_order": {
+      "do_no": "DO-BOL-44991",
+      "issued_at": "2026-11-29T13:36:00.000Z",
+      "valid_until": "2026-12-06T13:36:00.000Z",
+      "charges_bdt": 27600
+    },
+    "asycuda_ack": "PROCESSED"
+  },
+  {
+    "id": "4d3dd078-f032-45ce-8ecd-7448f85db45e",
+    "job_id": "10ec8935-b6d1-49ae-920e-ab79ac9d3d99",
+    "gd_type": "EX1",
+    "customs_office_code": "301",
+    "customs_office": "Custom House, Chattogram",
+    "declarant_code": "AIN-301-0457",
+    "reg_year": 2026,
+    "c_number": "C-083066",
+    "cpc": "1000",
+    "lane": "GREEN",
+    "status": "LODGED",
+    "unloaded_at": null,
+    "filing_deadline": null,
+    "lodged_at": "2026-12-02T02:37:12.000Z",
+    "assessed_at": null,
+    "ooc_at": null,
+    "items": [
+      {
+        "line": 1,
+        "hs_code": "61091000",
+        "description": "Ladies' knit tops",
+        "packages": 623,
+        "gross_kg": 24624,
+        "value_usd": 88000
+      }
+    ],
+    "cif": {
+      "fob_usd": 88000,
+      "freight_usd": 0,
+      "insurance_usd": 880,
+      "insurance_notional": true,
+      "fx": 122
+    },
+    "duty": null,
+    "importer_class": "BONDED_EOU",
+    "queries": [],
+    "provisional": false,
+    "provisional_due": null,
+    "advance_ruling_ref": null,
+    "bsw_clp_codes": [
+      "BSW-EPB-2026-60765"
+    ],
+    "delivery_order": null,
+    "asycuda_ack": "PROCESSED"
+  },
+  {
+    "id": "17bb7f75-f528-48e5-a99c-cf6ee409bbf7",
+    "job_id": "ce92379b-3815-4614-a973-619a9f255f2c",
+    "gd_type": "IM4",
+    "customs_office_code": "301",
+    "customs_office": "Custom House, Chattogram",
+    "declarant_code": "AIN-301-0457",
+    "reg_year": 2026,
+    "c_number": "C-085231",
+    "cpc": "4000",
+    "lane": "RED",
+    "status": "RELEASED",
+    "unloaded_at": "2026-11-16T04:00:00.000Z",
+    "filing_deadline": "2026-11-23T04:00:00.000Z",
+    "lodged_at": "2026-11-17T08:48:00.000Z",
+    "assessed_at": "2026-11-18T06:24:00.000Z",
+    "ooc_at": "2026-11-19T08:48:00.000Z",
+    "items": [
+      {
+        "line": 1,
+        "hs_code": "84483900",
+        "description": "Spinning frame spare parts",
+        "packages": 684,
+        "gross_kg": 18110,
+        "value_usd": 64000
+      }
+    ],
+    "cif": {
+      "fob_usd": 64000,
+      "freight_usd": 2900,
+      "insurance_usd": 210,
+      "insurance_notional": false,
+      "fx": 122
+    },
+    "duty": {
+      "cif_bdt": 8187420,
+      "av_bdt": 8269294.2,
+      "cd": 82692.94,
+      "rd": 0,
+      "sd": 0,
+      "vat": 1252798.07,
+      "at": 0,
+      "ait": 413464.71,
+      "total": 1748955.72,
+      "tti_pct": 21.15
+    },
+    "importer_class": "BONDED_EOU",
+    "queries": [
+      {
+        "at": "2026-11-17T18:24:00.000Z",
+        "by": "Examination Officer",
+        "text": "Physical examination ordered — 100% scanning of 1x20GP.",
+        "response": "Examination completed; quantity tallied."
+      }
+    ],
+    "provisional": false,
+    "provisional_due": null,
+    "advance_ruling_ref": null,
+    "bsw_clp_codes": [],
+    "delivery_order": {
+      "do_no": "DO-OSS-36933",
+      "issued_at": "2026-11-19T13:36:00.000Z",
+      "valid_until": "2026-11-26T13:36:00.000Z",
+      "charges_bdt": 13800
+    },
+    "asycuda_ack": "PROCESSED"
+  },
+  {
+    "id": "29ae8360-b952-4bb1-b5ee-7abfe0228d18",
+    "job_id": "959b3eed-777e-40dc-912d-5979ac19eda5",
+    "gd_type": "IM4",
+    "customs_office_code": "101",
+    "customs_office": "Custom House, Dhaka (Air)",
+    "declarant_code": "AIN-301-0457",
+    "reg_year": 2026,
+    "c_number": "C-041695",
+    "cpc": "4000",
+    "lane": "GREEN",
+    "status": "RELEASED",
+    "unloaded_at": "2026-10-08T04:00:00.000Z",
+    "filing_deadline": "2026-10-15T04:00:00.000Z",
+    "lodged_at": "2026-10-09T08:48:00.000Z",
+    "assessed_at": "2026-10-10T06:24:00.000Z",
+    "ooc_at": "2026-10-11T08:48:00.000Z",
+    "items": [
+      {
+        "line": 1,
+        "hs_code": "85177900",
+        "description": "Mobile handset PCB assemblies",
+        "packages": 99,
+        "gross_kg": 260,
+        "value_usd": 19800
+      }
+    ],
+    "cif": {
+      "fob_usd": 19800,
+      "freight_usd": 1450,
+      "insurance_usd": 198,
+      "insurance_notional": true,
+      "fx": 122
+    },
+    "duty": {
+      "cif_bdt": 2616656,
+      "av_bdt": 2642822.56,
+      "cd": 264282.26,
+      "rd": 0,
+      "sd": 0,
+      "vat": 436065.72,
+      "at": 218032.86,
+      "ait": 132141.13,
+      "total": 1050521.97,
+      "tti_pct": 39.75
+    },
+    "importer_class": "COMMERCIAL",
+    "queries": [],
+    "provisional": false,
+    "provisional_due": null,
+    "advance_ruling_ref": null,
+    "bsw_clp_codes": [],
+    "delivery_order": null,
+    "asycuda_ack": "PROCESSED"
+  }
+]

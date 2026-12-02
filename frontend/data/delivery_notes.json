@@ -1,0 +1,41 @@
+[
+  {
+    "id": "a6b622ec-f8fc-4131-b32b-54ea2986f118",
+    "dn_no": "DN-2026-0118",
+    "warehouse_id": "eb9cae3e-b0b0-411e-a45b-45d2d3a8eafd",
+    "customer_id": "18044048-0c69-4b63-88b4-e440f62272aa",
+    "lines": [
+      {
+        "sku": "CTN-EXP-5PLY",
+        "qty": 1800,
+        "uom": "PCS"
+      }
+    ],
+    "dispatched_at": "2026-11-25T04:00:00.000Z",
+    "trip_id": null,
+    "docs": [
+      "Bonded transfer note",
+      "EX1 reference"
+    ],
+    "status": "DISPATCHED"
+  },
+  {
+    "id": "32dcb0de-7f9a-4724-b29d-6944c13f1023",
+    "dn_no": "DN-2026-0119",
+    "warehouse_id": "9502ea42-f32a-42bd-8f48-59df727cd10d",
+    "customer_id": "ba497c16-d762-46be-9f34-b9e5bdeaea90",
+    "lines": [
+      {
+        "sku": "NET-SW-24P",
+        "qty": 60,
+        "uom": "CTN"
+      }
+    ],
+    "dispatched_at": null,
+    "trip_id": null,
+    "docs": [
+      "Delivery challan"
+    ],
+    "status": "PICKING"
+  }
+]

@@ -1,0 +1,373 @@
+[
+  {
+    "id": "f6f0f8e3-c6b3-4805-9bf0-e08f8b488432",
+    "hs_code": "85166000",
+    "description": "Electric ovens, cookers and cooking plates",
+    "cd": 25,
+    "rd": 5,
+    "sd": 20,
+    "vat": 15,
+    "ait": 5,
+    "permits": [
+      "BSTI"
+    ],
+    "sro": null,
+    "valid_from": "2026-07-01",
+    "valid_to": "2027-06-30",
+    "min_value_usd_per_kg": null
+  },
+  {
+    "id": "5d09af0d-dab2-4a11-a181-141ef310b572",
+    "hs_code": "72085100",
+    "description": "Flat-rolled iron/steel plates, hot-rolled, >10 mm",
+    "cd": 5,
+    "rd": 0,
+    "sd": 0,
+    "vat": 15,
+    "ait": 5,
+    "permits": [],
+    "sro": null,
+    "valid_from": "2026-07-01",
+    "valid_to": "2027-06-30",
+    "min_value_usd_per_kg": null
+  },
+  {
+    "id": "7796fe2b-d6eb-4fc5-b3ea-88b5fd144a8b",
+    "hs_code": "61091000",
+    "description": "T-shirts, singlets, knitted, of cotton",
+    "cd": 25,
+    "rd": 3,
+    "sd": 45,
+    "vat": 15,
+    "ait": 5,
+    "permits": [
+      "EPB"
+    ],
+    "sro": null,
+    "valid_from": "2026-07-01",
+    "valid_to": "2027-06-30",
+    "min_value_usd_per_kg": null
+  },
+  {
+    "id": "83c97c6a-03da-4365-9247-0814d69f226d",
+    "hs_code": "61102000",
+    "description": "Jerseys, pullovers, knitted, of cotton",
+    "cd": 25,
+    "rd": 3,
+    "sd": 45,
+    "vat": 15,
+    "ait": 5,
+    "permits": [
+      "EPB"
+    ],
+    "sro": null,
+    "valid_from": "2026-07-01",
+    "valid_to": "2027-06-30",
+    "min_value_usd_per_kg": null
+  },
+  {
+    "id": "7ce33a0e-fa59-427c-8a8b-8bc3255ba025",
+    "hs_code": "62034200",
+    "description": "Men's trousers of cotton, woven",
+    "cd": 25,
+    "rd": 3,
+    "sd": 45,
+    "vat": 15,
+    "ait": 5,
+    "permits": [
+      "EPB"
+    ],
+    "sro": null,
+    "valid_from": "2026-07-01",
+    "valid_to": "2027-06-30",
+    "min_value_usd_per_kg": null
+  },
+  {
+    "id": "f4ff0e88-8d1b-483e-98db-d28d0ec6ee00",
+    "hs_code": "61046200",
+    "description": "Women's trousers, knitted, of cotton",
+    "cd": 25,
+    "rd": 3,
+    "sd": 45,
+    "vat": 15,
+    "ait": 5,
+    "permits": [
+      "EPB"
+    ],
+    "sro": null,
+    "valid_from": "2026-07-01",
+    "valid_to": "2027-06-30",
+    "min_value_usd_per_kg": null
+  },
+  {
+    "id": "29927965-ecbc-4f4b-89bc-c11e2ffbe781",
+    "hs_code": "63079000",
+    "description": "Made-up textile articles, other",
+    "cd": 25,
+    "rd": 3,
+    "sd": 45,
+    "vat": 15,
+    "ait": 5,
+    "permits": [
+      "EPB"
+    ],
+    "sro": null,
+    "valid_from": "2026-07-01",
+    "valid_to": "2027-06-30",
+    "min_value_usd_per_kg": null
+  },
+  {
+    "id": "4aaf71e6-c08f-4e7f-b8ca-03b207a85470",
+    "hs_code": "30049099",
+    "description": "Medicaments in measured doses, other",
+    "cd": 10,
+    "rd": 0,
+    "sd": 0,
+    "vat": 15,
+    "ait": 5,
+    "permits": [
+      "DGDA"
+    ],
+    "sro": null,
+    "valid_from": "2026-07-01",
+    "valid_to": "2027-06-30",
+    "min_value_usd_per_kg": null
+  },
+  {
+    "id": "8d444eb4-e15d-41e2-9859-b02be6bfeac6",
+    "hs_code": "29420000",
+    "description": "Other organic compounds (pharma API)",
+    "cd": 5,
+    "rd": 0,
+    "sd": 0,
+    "vat": 15,
+    "ait": 5,
+    "permits": [
+      "DGDA"
+    ],
+    "sro": null,
+    "valid_from": "2026-07-01",
+    "valid_to": "2027-06-30",
+    "min_value_usd_per_kg": null
+  },
+  {
+    "id": "2c49b0c4-a673-45e0-8c24-3aea79d4180a",
+    "hs_code": "08081000",
+    "description": "Apples, fresh",
+    "cd": 25,
+    "rd": 20,
+    "sd": 0,
+    "vat": 15,
+    "ait": 5,
+    "permits": [
+      "DAE"
+    ],
+    "sro": null,
+    "valid_from": "2026-07-01",
+    "valid_to": "2027-06-30",
+    "min_value_usd_per_kg": null
+  },
+  {
+    "id": "7cef3b8b-f3a4-405f-8577-4f91f9b9350e",
+    "hs_code": "07031019",
+    "description": "Onions, fresh or chilled, other",
+    "cd": 5,
+    "rd": 0,
+    "sd": 0,
+    "vat": 0,
+    "ait": 5,
+    "permits": [
+      "DAE"
+    ],
+    "sro": null,
+    "valid_from": "2026-07-01",
+    "valid_to": "2027-06-30",
+    "min_value_usd_per_kg": null
+  },
+  {
+    "id": "27f7f6cc-ef5f-474d-8d0a-0fb374ba6766",
+    "hs_code": "85176200",
+    "description": "Machines for reception/transmission of data (network equipment)",
+    "cd": 10,
+    "rd": 0,
+    "sd": 0,
+    "vat": 15,
+    "ait": 5,
+    "permits": [],
+    "sro": null,
+    "valid_from": "2026-07-01",
+    "valid_to": "2027-06-30",
+    "min_value_usd_per_kg": null
+  },
+  {
+    "id": "92fc92ab-73b5-4d8d-8757-e2bf95a56e31",
+    "hs_code": "55095300",
+    "description": "Polyester yarn mixed with cotton",
+    "cd": 10,
+    "rd": 3,
+    "sd": 0,
+    "vat": 15,
+    "ait": 5,
+    "permits": [],
+    "sro": null,
+    "valid_from": "2026-07-01",
+    "valid_to": "2027-06-30",
+    "min_value_usd_per_kg": null
+  },
+  {
+    "id": "a7aeff26-347f-48fa-9502-0e96e6cb9b5e",
+    "hs_code": "87089900",
+    "description": "Parts and accessories of motor vehicles, other",
+    "cd": 25,
+    "rd": 3,
+    "sd": 20,
+    "vat": 15,
+    "ait": 5,
+    "permits": [],
+    "sro": null,
+    "valid_from": "2026-07-01",
+    "valid_to": "2027-06-30",
+    "min_value_usd_per_kg": null
+  },
+  {
+    "id": "f436ce34-e92f-4af7-9c84-6121bce567b8",
+    "hs_code": "21069099",
+    "description": "Food preparations n.e.s.",
+    "cd": 25,
+    "rd": 3,
+    "sd": 20,
+    "vat": 15,
+    "ait": 5,
+    "permits": [
+      "BSTI"
+    ],
+    "sro": null,
+    "valid_from": "2026-07-01",
+    "valid_to": "2027-06-30",
+    "min_value_usd_per_kg": null
+  },
+  {
+    "id": "22424dee-a7d0-4da5-8b5a-08d3676ef3f2",
+    "hs_code": "39011000",
+    "description": "Polyethylene, specific gravity < 0.94, primary form",
+    "cd": 5,
+    "rd": 0,
+    "sd": 0,
+    "vat": 15,
+    "ait": 5,
+    "permits": [],
+    "sro": null,
+    "valid_from": "2026-07-01",
+    "valid_to": "2027-06-30",
+    "min_value_usd_per_kg": null
+  },
+  {
+    "id": "8323c817-eb5a-46ed-a5bc-08f73a6f97d2",
+    "hs_code": "85414300",
+    "description": "Photovoltaic cells assembled in modules (solar panels)",
+    "cd": 0,
+    "rd": 0,
+    "sd": 0,
+    "vat": 0,
+    "ait": 0,
+    "permits": [],
+    "sro": "SRO 141-Law/2026 (renewable energy exemption — demo ref)",
+    "valid_from": "2026-07-01",
+    "valid_to": "2027-06-30",
+    "min_value_usd_per_kg": null
+  },
+  {
+    "id": "0890f2d6-2cd8-4b53-bd7f-b01bf697b19f",
+    "hs_code": "84713010",
+    "description": "Portable digital data processing machines (laptops)",
+    "cd": 5,
+    "rd": 0,
+    "sd": 0,
+    "vat": 15,
+    "ait": 5,
+    "permits": [],
+    "sro": null,
+    "valid_from": "2026-07-01",
+    "valid_to": "2027-06-30",
+    "min_value_usd_per_kg": null
+  },
+  {
+    "id": "8120960f-b3fb-423c-ace3-31e3a490a065",
+    "hs_code": "17019900",
+    "description": "Cane or beet sugar, refined, other",
+    "cd": 15,
+    "rd": 30,
+    "sd": 0,
+    "vat": 15,
+    "ait": 5,
+    "permits": [
+      "BSTI"
+    ],
+    "sro": null,
+    "valid_from": "2026-07-01",
+    "valid_to": "2027-06-30",
+    "min_value_usd_per_kg": null
+  },
+  {
+    "id": "7b9c0817-f2ec-4b33-adae-4c1f0801f60f",
+    "hs_code": "04021000",
+    "description": "Milk powder, fat ≤ 1.5 %",
+    "cd": 25,
+    "rd": 10,
+    "sd": 0,
+    "vat": 15,
+    "ait": 5,
+    "permits": [
+      "BSTI"
+    ],
+    "sro": null,
+    "valid_from": "2026-07-01",
+    "valid_to": "2027-06-30",
+    "min_value_usd_per_kg": null
+  },
+  {
+    "id": "76c4f7a2-4426-4822-9089-8a629ffe93be",
+    "hs_code": "84483900",
+    "description": "Parts and accessories of textile machinery",
+    "cd": 1,
+    "rd": 0,
+    "sd": 0,
+    "vat": 15,
+    "ait": 5,
+    "permits": [],
+    "sro": null,
+    "valid_from": "2026-07-01",
+    "valid_to": "2027-06-30",
+    "min_value_usd_per_kg": null
+  },
+  {
+    "id": "ca219a4b-23c3-4225-b5e2-354ff0b7ff22",
+    "hs_code": "85177900",
+    "description": "Parts of telephone/communication apparatus",
+    "cd": 10,
+    "rd": 0,
+    "sd": 0,
+    "vat": 15,
+    "ait": 5,
+    "permits": [],
+    "sro": null,
+    "valid_from": "2026-07-01",
+    "valid_to": "2027-06-30",
+    "min_value_usd_per_kg": null
+  },
+  {
+    "id": "758dde6d-ea42-4eae-bb83-67e9b95cc48c",
+    "hs_code": "40111000",
+    "description": "New pneumatic rubber tyres, for motor cars",
+    "cd": 25,
+    "rd": 3,
+    "sd": 20,
+    "vat": 15,
+    "ait": 5,
+    "permits": [],
+    "sro": null,
+    "valid_from": "2026-07-01",
+    "valid_to": "2027-06-30",
+    "min_value_usd_per_kg": null
+  }
+]

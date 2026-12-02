@@ -1,0 +1,72 @@
+[
+  {
+    "id": "009beb58-e674-413e-889e-df4850795a1b",
+    "cc_no": "CC-2026-0041",
+    "warehouse_id": "eb9cae3e-b0b0-411e-a45b-45d2d3a8eafd",
+    "scheduled_on": "2026-12-01",
+    "blind": true,
+    "status": "WRITE_OFF_PENDING",
+    "lines": [
+      {
+        "lot_id": "0ef8be9f-d4ca-425d-a508-66906f5d3447",
+        "system_qty": 640000,
+        "counted_qty": 638800
+      },
+      {
+        "lot_id": "b026e8da-40f9-48f5-aa00-a411fddfa199",
+        "system_qty": 8200,
+        "counted_qty": 8200
+      }
+    ],
+    "counted_by": "8cb71500-2bc5-440c-b891-0e17bfad2b77",
+    "approvals": {
+      "warehouse_mgr": "8cb71500-2bc5-440c-b891-0e17bfad2b77",
+      "compliance": null,
+      "management": null
+    },
+    "reason": "1,200 buttons below tolerance — suspected spillage at C-05"
+  },
+  {
+    "id": "b0fc2314-5a59-4061-8ae4-2a6669aa5d3f",
+    "cc_no": "CC-2026-0040",
+    "warehouse_id": "24b84324-f422-47fb-a3f5-eb1084abfc9a",
+    "scheduled_on": "2026-11-24",
+    "blind": true,
+    "status": "RECONCILED",
+    "lines": [
+      {
+        "lot_id": "bcc276ac-f465-4cb1-b8e9-a659e31d6ccf",
+        "system_qty": 1840,
+        "counted_qty": 1840
+      },
+      {
+        "lot_id": "62a3a894-42da-47ae-ab7d-07e0561f35bc",
+        "system_qty": 620,
+        "counted_qty": 620
+      }
+    ],
+    "counted_by": "8cb71500-2bc5-440c-b891-0e17bfad2b77",
+    "approvals": {
+      "warehouse_mgr": "8cb71500-2bc5-440c-b891-0e17bfad2b77",
+      "compliance": "4a9afa04-8915-4547-9536-342d0b6c877e",
+      "management": "95e76c66-e1ef-4a73-a20c-45c255c30e07"
+    },
+    "reason": null
+  },
+  {
+    "id": "9b29047c-357a-478c-aa04-6e83ab97a3e3",
+    "cc_no": "CC-2026-0042",
+    "warehouse_id": "9502ea42-f32a-42bd-8f48-59df727cd10d",
+    "scheduled_on": "2026-12-05",
+    "blind": true,
+    "status": "SCHEDULED",
+    "lines": [],
+    "counted_by": null,
+    "approvals": {
+      "warehouse_mgr": null,
+      "compliance": null,
+      "management": null
+    },
+    "reason": null
+  }
+]

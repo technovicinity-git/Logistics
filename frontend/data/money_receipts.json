@@ -1,0 +1,107 @@
+[
+  {
+    "id": "b28876bd-98bb-4345-ac24-1b196ac305ea",
+    "mr_no": "MR-2026-0051",
+    "customer_id": "57cc4144-765c-462d-a084-4a52533b6e2b",
+    "invoice_ids": [
+      "858c301e-7671-477d-acaa-f574e487b54b"
+    ],
+    "amount_bdt": 465088.57,
+    "method": "PAY_ORDER",
+    "reference": "REF743738",
+    "received_at": "2026-12-02T03:13:12.000Z",
+    "vds_certificate": "VDS-1950",
+    "tds_certificate": null,
+    "created_by": "fa71d367-3b13-46fe-97bc-ea1017d2559d"
+  },
+  {
+    "id": "3e7ad62e-0fb0-49a0-a698-093608c3f0c9",
+    "mr_no": "MR-2026-0052",
+    "customer_id": "d79d4fe9-65dd-4e4e-b477-b8c938784326",
+    "invoice_ids": [
+      "a8c44e53-9f0b-4753-bf55-b4428f1b0630"
+    ],
+    "amount_bdt": 4798484.89,
+    "method": "PAY_ORDER",
+    "reference": "REF321653",
+    "received_at": "2026-09-01T04:00:00.000Z",
+    "vds_certificate": null,
+    "tds_certificate": null,
+    "created_by": "fa71d367-3b13-46fe-97bc-ea1017d2559d"
+  },
+  {
+    "id": "dfb5798e-cd83-4c51-aae0-694fc3307470",
+    "mr_no": "MR-2026-0053",
+    "customer_id": "e1c5f279-a054-460c-8246-df7a4cbc4860",
+    "invoice_ids": [
+      "cbe1d3b3-5b29-4767-a5cf-e88cf875ef8e"
+    ],
+    "amount_bdt": 83011,
+    "method": "BANK_TRANSFER",
+    "reference": "REF469593",
+    "received_at": "2026-10-17T04:00:00.000Z",
+    "vds_certificate": null,
+    "tds_certificate": null,
+    "created_by": "fa71d367-3b13-46fe-97bc-ea1017d2559d"
+  },
+  {
+    "id": "19344186-1cc8-41ef-b2f5-861af0edca2d",
+    "mr_no": "MR-2026-0054",
+    "customer_id": "ba497c16-d762-46be-9f34-b9e5bdeaea90",
+    "invoice_ids": [
+      "036f15f8-0a37-40b6-baa2-1746342ae323"
+    ],
+    "amount_bdt": 1109019.97,
+    "method": "BANK_TRANSFER",
+    "reference": "REF955610",
+    "received_at": "2026-09-11T04:00:00.000Z",
+    "vds_certificate": null,
+    "tds_certificate": null,
+    "created_by": "fa71d367-3b13-46fe-97bc-ea1017d2559d"
+  },
+  {
+    "id": "7ba2ee14-5e19-4797-acad-c0be617d0897",
+    "mr_no": "MR-2026-0055",
+    "customer_id": "d79d4fe9-65dd-4e4e-b477-b8c938784326",
+    "invoice_ids": [
+      "df6e1378-1a09-4544-950e-eaf14ff2f49b"
+    ],
+    "amount_bdt": 250000,
+    "method": "CHEQUE",
+    "reference": "CHQ 448812",
+    "received_at": "2026-10-23T04:00:00.000Z",
+    "vds_certificate": null,
+    "tds_certificate": null,
+    "created_by": "fa71d367-3b13-46fe-97bc-ea1017d2559d"
+  },
+  {
+    "id": "a00c39dd-4bc8-4f42-b426-9bf524f2e399",
+    "mr_no": "MR-2026-0056",
+    "customer_id": "411065bc-ab13-46eb-bc99-b0dc92b3e973",
+    "invoice_ids": [],
+    "amount_bdt": 1500000,
+    "method": "PAY_ORDER",
+    "reference": "PO-408959",
+    "received_at": "2026-11-28T04:00:00.000Z",
+    "vds_certificate": null,
+    "tds_certificate": null,
+    "created_by": "fa71d367-3b13-46fe-97bc-ea1017d2559d",
+    "type": "JOB_ADVANCE",
+    "job_id": "cd82c3cd-1b69-4149-b853-895383e6dda6"
+  },
+  {
+    "id": "eff196dd-99fd-4519-abde-c53e9301adeb",
+    "mr_no": "MR-2026-0057",
+    "customer_id": "9dd4bfb4-af91-4488-a4b3-86b4b713203c",
+    "invoice_ids": [],
+    "amount_bdt": 900000,
+    "method": "PAY_ORDER",
+    "reference": "PO-487590",
+    "received_at": "2026-11-30T04:00:00.000Z",
+    "vds_certificate": null,
+    "tds_certificate": null,
+    "created_by": "fa71d367-3b13-46fe-97bc-ea1017d2559d",
+    "type": "JOB_ADVANCE",
+    "job_id": "3f8dc019-8bc6-4cdf-bd22-8a4a2b925a0d"
+  }
+]

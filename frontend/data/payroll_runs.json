@@ -1,0 +1,695 @@
+[
+  {
+    "id": "87d10bba-6b6c-42f1-ae86-9458c0a7faef",
+    "period": "2026-09",
+    "status": "DISBURSED",
+    "lines": [
+      {
+        "employee_id": "eba3fcc5-27b9-41ab-8256-ea32f34044e9",
+        "basic_gross": 113000,
+        "trip_allowance": 0,
+        "incentive": 0,
+        "gross": 113000,
+        "tds": 5650,
+        "net": 107350
+      },
+      {
+        "employee_id": "d7bea47e-b3ea-4519-9ca5-bbbbac868ef8",
+        "basic_gross": 420000,
+        "trip_allowance": 0,
+        "incentive": 0,
+        "gross": 420000,
+        "tds": 21000,
+        "net": 399000
+      },
+      {
+        "employee_id": "57bebb5f-f88c-469a-9427-aff480c3da84",
+        "basic_gross": 107000,
+        "trip_allowance": 0,
+        "incentive": 0,
+        "gross": 107000,
+        "tds": 5350,
+        "net": 101650
+      },
+      {
+        "employee_id": "a2526b83-562c-41fe-8966-60548bd1d6ec",
+        "basic_gross": 137000,
+        "trip_allowance": 0,
+        "incentive": 0,
+        "gross": 137000,
+        "tds": 6850,
+        "net": 130150
+      },
+      {
+        "employee_id": "936cb426-8c33-475e-9a8b-20ab008f2e01",
+        "basic_gross": 69000,
+        "trip_allowance": 0,
+        "incentive": 0,
+        "gross": 69000,
+        "tds": 3450,
+        "net": 65550
+      },
+      {
+        "employee_id": "c1ec356e-058a-436c-9bee-88639ea8f2b5",
+        "basic_gross": 115000,
+        "trip_allowance": 0,
+        "incentive": 0,
+        "gross": 115000,
+        "tds": 5750,
+        "net": 109250
+      },
+      {
+        "employee_id": "98a6393b-646b-40c3-abcd-bf5cd8ee04b2",
+        "basic_gross": 92000,
+        "trip_allowance": 0,
+        "incentive": 0,
+        "gross": 92000,
+        "tds": 4600,
+        "net": 87400
+      },
+      {
+        "employee_id": "9b5081f5-fb1b-4539-8226-7a699e065ed8",
+        "basic_gross": 110000,
+        "trip_allowance": 0,
+        "incentive": 0,
+        "gross": 110000,
+        "tds": 5500,
+        "net": 104500
+      },
+      {
+        "employee_id": "5656e2ee-c54f-4a8e-9c4f-c6d47541cf94",
+        "basic_gross": 112000,
+        "trip_allowance": 0,
+        "incentive": 0,
+        "gross": 112000,
+        "tds": 5600,
+        "net": 106400
+      },
+      {
+        "employee_id": "393e1701-5511-423e-b993-0afffac3da8c",
+        "basic_gross": 105000,
+        "trip_allowance": 0,
+        "incentive": 0,
+        "gross": 105000,
+        "tds": 5250,
+        "net": 99750
+      },
+      {
+        "employee_id": "e3dfe3a0-c090-4b3c-bad3-d4ab846b6929",
+        "basic_gross": 90000,
+        "trip_allowance": 0,
+        "incentive": 0,
+        "gross": 90000,
+        "tds": 4500,
+        "net": 85500
+      },
+      {
+        "employee_id": "d55f591b-1ff6-4daf-bea9-75223ceb4cef",
+        "basic_gross": 108000,
+        "trip_allowance": 0,
+        "incentive": 0,
+        "gross": 108000,
+        "tds": 5400,
+        "net": 102600
+      },
+      {
+        "employee_id": "40f68496-6aed-404a-9804-5a8c913bedce",
+        "basic_gross": 68000,
+        "trip_allowance": 0,
+        "incentive": 0,
+        "gross": 68000,
+        "tds": 3400,
+        "net": 64600
+      },
+      {
+        "employee_id": "cf2211fe-25b1-406e-86f2-f818e54883e8",
+        "basic_gross": 260000,
+        "trip_allowance": 0,
+        "incentive": 0,
+        "gross": 260000,
+        "tds": 13000,
+        "net": 247000
+      },
+      {
+        "employee_id": "d5540484-aa89-4353-a711-05d8801b7b43",
+        "basic_gross": 108000,
+        "trip_allowance": 0,
+        "incentive": 0,
+        "gross": 108000,
+        "tds": 5400,
+        "net": 102600
+      },
+      {
+        "employee_id": "ceaaa40e-5526-4d5d-8785-edc13efff7d0",
+        "basic_gross": 99000,
+        "trip_allowance": 0,
+        "incentive": 0,
+        "gross": 99000,
+        "tds": 4950,
+        "net": 94050
+      },
+      {
+        "employee_id": "21f3d2b7-051c-4c85-9e9c-37fb89f81da9",
+        "basic_gross": 28000,
+        "trip_allowance": 4000,
+        "incentive": 0,
+        "gross": 32000,
+        "tds": 0,
+        "net": 32000
+      },
+      {
+        "employee_id": "6471e5d1-0f72-4f04-88be-04e47ded1909",
+        "basic_gross": 30000,
+        "trip_allowance": 3500,
+        "incentive": 0,
+        "gross": 33500,
+        "tds": 0,
+        "net": 33500
+      },
+      {
+        "employee_id": "3246fc15-ea9c-4ef0-b56e-f070b286b411",
+        "basic_gross": 29000,
+        "trip_allowance": 1500,
+        "incentive": 0,
+        "gross": 30500,
+        "tds": 0,
+        "net": 30500
+      },
+      {
+        "employee_id": "9b65b499-c3d4-4004-b7b6-a35c50d33974",
+        "basic_gross": 28000,
+        "trip_allowance": 3000,
+        "incentive": 0,
+        "gross": 31000,
+        "tds": 0,
+        "net": 31000
+      },
+      {
+        "employee_id": "9eb591af-5dff-41e3-8511-1cb85f7b9c29",
+        "basic_gross": 33000,
+        "trip_allowance": 2000,
+        "incentive": 0,
+        "gross": 35000,
+        "tds": 0,
+        "net": 35000
+      },
+      {
+        "employee_id": "5d0a1615-9755-4081-bf56-f6943bd909b1",
+        "basic_gross": 19000,
+        "trip_allowance": 0,
+        "incentive": 0,
+        "gross": 19000,
+        "tds": 0,
+        "net": 19000
+      },
+      {
+        "employee_id": "087671b6-470e-4cb8-8997-2e96db7564e7",
+        "basic_gross": 19000,
+        "trip_allowance": 0,
+        "incentive": 0,
+        "gross": 19000,
+        "tds": 0,
+        "net": 19000
+      },
+      {
+        "employee_id": "95c8f45e-8421-44ce-b844-346cc5099b69",
+        "basic_gross": 18000,
+        "trip_allowance": 0,
+        "incentive": 0,
+        "gross": 18000,
+        "tds": 0,
+        "net": 18000
+      }
+    ],
+    "totals": {
+      "gross": 2331000,
+      "tds": 105650,
+      "net": 2225350
+    },
+    "prepared_by": "9072f5c6-4fb1-4af1-b10e-64cdae994a13",
+    "approved_by": "da38f02c-f07a-45d3-9914-3eee7c0cc8b8",
+    "disbursed_at": "2026-09-28T06:00:00.000Z"
+  },
+  {
+    "id": "786a3674-8f7b-4459-b801-46e66e1b5637",
+    "period": "2026-10",
+    "status": "DISBURSED",
+    "lines": [
+      {
+        "employee_id": "eba3fcc5-27b9-41ab-8256-ea32f34044e9",
+        "basic_gross": 113000,
+        "trip_allowance": 0,
+        "incentive": 0,
+        "gross": 113000,
+        "tds": 5650,
+        "net": 107350
+      },
+      {
+        "employee_id": "d7bea47e-b3ea-4519-9ca5-bbbbac868ef8",
+        "basic_gross": 420000,
+        "trip_allowance": 0,
+        "incentive": 0,
+        "gross": 420000,
+        "tds": 21000,
+        "net": 399000
+      },
+      {
+        "employee_id": "57bebb5f-f88c-469a-9427-aff480c3da84",
+        "basic_gross": 107000,
+        "trip_allowance": 0,
+        "incentive": 0,
+        "gross": 107000,
+        "tds": 5350,
+        "net": 101650
+      },
+      {
+        "employee_id": "a2526b83-562c-41fe-8966-60548bd1d6ec",
+        "basic_gross": 137000,
+        "trip_allowance": 0,
+        "incentive": 0,
+        "gross": 137000,
+        "tds": 6850,
+        "net": 130150
+      },
+      {
+        "employee_id": "936cb426-8c33-475e-9a8b-20ab008f2e01",
+        "basic_gross": 69000,
+        "trip_allowance": 0,
+        "incentive": 0,
+        "gross": 69000,
+        "tds": 3450,
+        "net": 65550
+      },
+      {
+        "employee_id": "c1ec356e-058a-436c-9bee-88639ea8f2b5",
+        "basic_gross": 115000,
+        "trip_allowance": 0,
+        "incentive": 0,
+        "gross": 115000,
+        "tds": 5750,
+        "net": 109250
+      },
+      {
+        "employee_id": "98a6393b-646b-40c3-abcd-bf5cd8ee04b2",
+        "basic_gross": 92000,
+        "trip_allowance": 0,
+        "incentive": 0,
+        "gross": 92000,
+        "tds": 4600,
+        "net": 87400
+      },
+      {
+        "employee_id": "9b5081f5-fb1b-4539-8226-7a699e065ed8",
+        "basic_gross": 110000,
+        "trip_allowance": 0,
+        "incentive": 0,
+        "gross": 110000,
+        "tds": 5500,
+        "net": 104500
+      },
+      {
+        "employee_id": "5656e2ee-c54f-4a8e-9c4f-c6d47541cf94",
+        "basic_gross": 112000,
+        "trip_allowance": 0,
+        "incentive": 0,
+        "gross": 112000,
+        "tds": 5600,
+        "net": 106400
+      },
+      {
+        "employee_id": "393e1701-5511-423e-b993-0afffac3da8c",
+        "basic_gross": 105000,
+        "trip_allowance": 0,
+        "incentive": 0,
+        "gross": 105000,
+        "tds": 5250,
+        "net": 99750
+      },
+      {
+        "employee_id": "e3dfe3a0-c090-4b3c-bad3-d4ab846b6929",
+        "basic_gross": 90000,
+        "trip_allowance": 0,
+        "incentive": 0,
+        "gross": 90000,
+        "tds": 4500,
+        "net": 85500
+      },
+      {
+        "employee_id": "d55f591b-1ff6-4daf-bea9-75223ceb4cef",
+        "basic_gross": 108000,
+        "trip_allowance": 0,
+        "incentive": 0,
+        "gross": 108000,
+        "tds": 5400,
+        "net": 102600
+      },
+      {
+        "employee_id": "40f68496-6aed-404a-9804-5a8c913bedce",
+        "basic_gross": 68000,
+        "trip_allowance": 0,
+        "incentive": 0,
+        "gross": 68000,
+        "tds": 3400,
+        "net": 64600
+      },
+      {
+        "employee_id": "cf2211fe-25b1-406e-86f2-f818e54883e8",
+        "basic_gross": 260000,
+        "trip_allowance": 0,
+        "incentive": 0,
+        "gross": 260000,
+        "tds": 13000,
+        "net": 247000
+      },
+      {
+        "employee_id": "d5540484-aa89-4353-a711-05d8801b7b43",
+        "basic_gross": 108000,
+        "trip_allowance": 0,
+        "incentive": 0,
+        "gross": 108000,
+        "tds": 5400,
+        "net": 102600
+      },
+      {
+        "employee_id": "ceaaa40e-5526-4d5d-8785-edc13efff7d0",
+        "basic_gross": 99000,
+        "trip_allowance": 0,
+        "incentive": 0,
+        "gross": 99000,
+        "tds": 4950,
+        "net": 94050
+      },
+      {
+        "employee_id": "21f3d2b7-051c-4c85-9e9c-37fb89f81da9",
+        "basic_gross": 28000,
+        "trip_allowance": 2500,
+        "incentive": 0,
+        "gross": 30500,
+        "tds": 0,
+        "net": 30500
+      },
+      {
+        "employee_id": "6471e5d1-0f72-4f04-88be-04e47ded1909",
+        "basic_gross": 30000,
+        "trip_allowance": 1500,
+        "incentive": 0,
+        "gross": 31500,
+        "tds": 0,
+        "net": 31500
+      },
+      {
+        "employee_id": "3246fc15-ea9c-4ef0-b56e-f070b286b411",
+        "basic_gross": 29000,
+        "trip_allowance": 2000,
+        "incentive": 0,
+        "gross": 31000,
+        "tds": 0,
+        "net": 31000
+      },
+      {
+        "employee_id": "9b65b499-c3d4-4004-b7b6-a35c50d33974",
+        "basic_gross": 28000,
+        "trip_allowance": 3500,
+        "incentive": 0,
+        "gross": 31500,
+        "tds": 0,
+        "net": 31500
+      },
+      {
+        "employee_id": "9eb591af-5dff-41e3-8511-1cb85f7b9c29",
+        "basic_gross": 33000,
+        "trip_allowance": 2000,
+        "incentive": 0,
+        "gross": 35000,
+        "tds": 0,
+        "net": 35000
+      },
+      {
+        "employee_id": "5d0a1615-9755-4081-bf56-f6943bd909b1",
+        "basic_gross": 19000,
+        "trip_allowance": 0,
+        "incentive": 0,
+        "gross": 19000,
+        "tds": 0,
+        "net": 19000
+      },
+      {
+        "employee_id": "087671b6-470e-4cb8-8997-2e96db7564e7",
+        "basic_gross": 19000,
+        "trip_allowance": 0,
+        "incentive": 0,
+        "gross": 19000,
+        "tds": 0,
+        "net": 19000
+      },
+      {
+        "employee_id": "95c8f45e-8421-44ce-b844-346cc5099b69",
+        "basic_gross": 18000,
+        "trip_allowance": 0,
+        "incentive": 0,
+        "gross": 18000,
+        "tds": 0,
+        "net": 18000
+      }
+    ],
+    "totals": {
+      "gross": 2328500,
+      "tds": 105650,
+      "net": 2222850
+    },
+    "prepared_by": "9072f5c6-4fb1-4af1-b10e-64cdae994a13",
+    "approved_by": "da38f02c-f07a-45d3-9914-3eee7c0cc8b8",
+    "disbursed_at": "2026-10-28T06:00:00.000Z"
+  },
+  {
+    "id": "2280d20d-4907-462e-93b4-1fb5d79ff4d3",
+    "period": "2026-11",
+    "status": "PENDING_APPROVAL",
+    "lines": [
+      {
+        "employee_id": "eba3fcc5-27b9-41ab-8256-ea32f34044e9",
+        "basic_gross": 113000,
+        "trip_allowance": 0,
+        "incentive": 5000,
+        "gross": 118000,
+        "tds": 5900,
+        "net": 112100
+      },
+      {
+        "employee_id": "d7bea47e-b3ea-4519-9ca5-bbbbac868ef8",
+        "basic_gross": 420000,
+        "trip_allowance": 0,
+        "incentive": 5000,
+        "gross": 425000,
+        "tds": 21250,
+        "net": 403750
+      },
+      {
+        "employee_id": "57bebb5f-f88c-469a-9427-aff480c3da84",
+        "basic_gross": 107000,
+        "trip_allowance": 0,
+        "incentive": 5000,
+        "gross": 112000,
+        "tds": 5600,
+        "net": 106400
+      },
+      {
+        "employee_id": "a2526b83-562c-41fe-8966-60548bd1d6ec",
+        "basic_gross": 137000,
+        "trip_allowance": 0,
+        "incentive": 0,
+        "gross": 137000,
+        "tds": 6850,
+        "net": 130150
+      },
+      {
+        "employee_id": "936cb426-8c33-475e-9a8b-20ab008f2e01",
+        "basic_gross": 69000,
+        "trip_allowance": 0,
+        "incentive": 0,
+        "gross": 69000,
+        "tds": 3450,
+        "net": 65550
+      },
+      {
+        "employee_id": "c1ec356e-058a-436c-9bee-88639ea8f2b5",
+        "basic_gross": 115000,
+        "trip_allowance": 0,
+        "incentive": 0,
+        "gross": 115000,
+        "tds": 5750,
+        "net": 109250
+      },
+      {
+        "employee_id": "98a6393b-646b-40c3-abcd-bf5cd8ee04b2",
+        "basic_gross": 92000,
+        "trip_allowance": 0,
+        "incentive": 0,
+        "gross": 92000,
+        "tds": 4600,
+        "net": 87400
+      },
+      {
+        "employee_id": "9b5081f5-fb1b-4539-8226-7a699e065ed8",
+        "basic_gross": 110000,
+        "trip_allowance": 0,
+        "incentive": 5000,
+        "gross": 115000,
+        "tds": 5750,
+        "net": 109250
+      },
+      {
+        "employee_id": "5656e2ee-c54f-4a8e-9c4f-c6d47541cf94",
+        "basic_gross": 112000,
+        "trip_allowance": 0,
+        "incentive": 5000,
+        "gross": 117000,
+        "tds": 5850,
+        "net": 111150
+      },
+      {
+        "employee_id": "393e1701-5511-423e-b993-0afffac3da8c",
+        "basic_gross": 105000,
+        "trip_allowance": 0,
+        "incentive": 0,
+        "gross": 105000,
+        "tds": 5250,
+        "net": 99750
+      },
+      {
+        "employee_id": "e3dfe3a0-c090-4b3c-bad3-d4ab846b6929",
+        "basic_gross": 90000,
+        "trip_allowance": 0,
+        "incentive": 0,
+        "gross": 90000,
+        "tds": 4500,
+        "net": 85500
+      },
+      {
+        "employee_id": "d55f591b-1ff6-4daf-bea9-75223ceb4cef",
+        "basic_gross": 108000,
+        "trip_allowance": 0,
+        "incentive": 5000,
+        "gross": 113000,
+        "tds": 5650,
+        "net": 107350
+      },
+      {
+        "employee_id": "40f68496-6aed-404a-9804-5a8c913bedce",
+        "basic_gross": 68000,
+        "trip_allowance": 0,
+        "incentive": 0,
+        "gross": 68000,
+        "tds": 3400,
+        "net": 64600
+      },
+      {
+        "employee_id": "cf2211fe-25b1-406e-86f2-f818e54883e8",
+        "basic_gross": 260000,
+        "trip_allowance": 0,
+        "incentive": 5000,
+        "gross": 265000,
+        "tds": 13250,
+        "net": 251750
+      },
+      {
+        "employee_id": "d5540484-aa89-4353-a711-05d8801b7b43",
+        "basic_gross": 108000,
+        "trip_allowance": 0,
+        "incentive": 0,
+        "gross": 108000,
+        "tds": 5400,
+        "net": 102600
+      },
+      {
+        "employee_id": "ceaaa40e-5526-4d5d-8785-edc13efff7d0",
+        "basic_gross": 99000,
+        "trip_allowance": 0,
+        "incentive": 0,
+        "gross": 99000,
+        "tds": 4950,
+        "net": 94050
+      },
+      {
+        "employee_id": "21f3d2b7-051c-4c85-9e9c-37fb89f81da9",
+        "basic_gross": 28000,
+        "trip_allowance": 2000,
+        "incentive": 0,
+        "gross": 30000,
+        "tds": 0,
+        "net": 30000
+      },
+      {
+        "employee_id": "6471e5d1-0f72-4f04-88be-04e47ded1909",
+        "basic_gross": 30000,
+        "trip_allowance": 4000,
+        "incentive": 0,
+        "gross": 34000,
+        "tds": 0,
+        "net": 34000
+      },
+      {
+        "employee_id": "3246fc15-ea9c-4ef0-b56e-f070b286b411",
+        "basic_gross": 29000,
+        "trip_allowance": 4000,
+        "incentive": 0,
+        "gross": 33000,
+        "tds": 0,
+        "net": 33000
+      },
+      {
+        "employee_id": "9b65b499-c3d4-4004-b7b6-a35c50d33974",
+        "basic_gross": 28000,
+        "trip_allowance": 4500,
+        "incentive": 0,
+        "gross": 32500,
+        "tds": 0,
+        "net": 32500
+      },
+      {
+        "employee_id": "9eb591af-5dff-41e3-8511-1cb85f7b9c29",
+        "basic_gross": 33000,
+        "trip_allowance": 4000,
+        "incentive": 0,
+        "gross": 37000,
+        "tds": 0,
+        "net": 37000
+      },
+      {
+        "employee_id": "5d0a1615-9755-4081-bf56-f6943bd909b1",
+        "basic_gross": 19000,
+        "trip_allowance": 0,
+        "incentive": 0,
+        "gross": 19000,
+        "tds": 0,
+        "net": 19000
+      },
+      {
+        "employee_id": "087671b6-470e-4cb8-8997-2e96db7564e7",
+        "basic_gross": 19000,
+        "trip_allowance": 0,
+        "incentive": 0,
+        "gross": 19000,
+        "tds": 0,
+        "net": 19000
+      },
+      {
+        "employee_id": "95c8f45e-8421-44ce-b844-346cc5099b69",
+        "basic_gross": 18000,
+        "trip_allowance": 0,
+        "incentive": 0,
+        "gross": 18000,
+        "tds": 0,
+        "net": 18000
+      }
+    ],
+    "totals": {
+      "gross": 2370500,
+      "tds": 107400,
+      "net": 2263100
+    },
+    "prepared_by": "9072f5c6-4fb1-4af1-b10e-64cdae994a13",
+    "approved_by": null,
+    "disbursed_at": null
+  }
+]

@@ -1,0 +1,522 @@
+[
+  {
+    "id": "858c301e-7671-477d-acaa-f574e487b54b",
+    "inv_no": "INV-2026-0081",
+    "job_id": "71933f1c-9320-4cb6-8ff9-1eac8a6f0e78",
+    "customer_id": "57cc4144-765c-462d-a084-4a52533b6e2b",
+    "branch_id": "b02fdefb-6bd6-4c82-b77c-1a712ae41247",
+    "status": "FINALIZED",
+    "mushak_serial": "CTG/2026-27/000213",
+    "issued_at": "2026-11-20T04:00:00.000Z",
+    "due_date": "2027-01-04",
+    "vat_mode": "EXCLUSIVE",
+    "section_a": [
+      {
+        "description": "Customs duty & taxes — B/E C-assessed (TC2)",
+        "amount": 367189.44,
+        "receipt_ref": "RTGS / A-Challan"
+      },
+      {
+        "description": "Chattogram Port charges (CPA bill)",
+        "amount": 186450,
+        "receipt_ref": "CPA bill"
+      },
+      {
+        "description": "Shipping line DO & local charges",
+        "amount": 152337.7,
+        "receipt_ref": "Carrier MR"
+      },
+      {
+        "description": "Off-dock / CFS handling",
+        "amount": 96500,
+        "receipt_ref": "CFS bill"
+      },
+      {
+        "description": "Port labour & handling",
+        "amount": 35000,
+        "receipt_ref": "Labour co-op MR"
+      },
+      {
+        "description": "BSW / agency fees",
+        "amount": 3000,
+        "receipt_ref": "BSW receipt"
+      }
+    ],
+    "section_b": [
+      {
+        "description": "C&F agency commission",
+        "service_code": "S015.20",
+        "amount": 30000,
+        "vat_rate": 15,
+        "vat": 4500
+      },
+      {
+        "description": "Freight forwarding service",
+        "service_code": "S015.10",
+        "amount": 18000,
+        "vat_rate": 15,
+        "vat": 2700
+      },
+      {
+        "description": "Inland transport (Chattogram → Sitakunda)",
+        "service_code": "S048.00",
+        "amount": 30000,
+        "vat_rate": 15,
+        "vat": 4500
+      }
+    ],
+    "totals": {
+      "reimbursable": 840477.14,
+      "service": 78000,
+      "vat": 11700,
+      "grand": 930177.14
+    },
+    "vds_applicable": true,
+    "buyer_bin": "003216959-0901",
+    "paid_bdt": 465088.57,
+    "created_by": "fa71d367-3b13-46fe-97bc-ea1017d2559d",
+    "created_at": "2026-11-19T04:00:00.000Z",
+    "finalized_by": "da38f02c-f07a-45d3-9914-3eee7c0cc8b8",
+    "pdf_archived": true
+  },
+  {
+    "id": "08cba787-396b-47be-bfd8-981fb4e88210",
+    "inv_no": "INV-2026-0082",
+    "job_id": "94d21751-c81d-4a52-9b68-a6f23eb1b059",
+    "customer_id": "18044048-0c69-4b63-88b4-e440f62272aa",
+    "branch_id": "dd4e02f8-eaa3-42cf-afac-aaa572feb8e3",
+    "status": "FINALIZED",
+    "mushak_serial": "DHK/2026-27/000141",
+    "issued_at": "2026-11-09T04:00:00.000Z",
+    "due_date": "2026-12-09",
+    "vat_mode": "EXCLUSIVE",
+    "section_a": [
+      {
+        "description": "Port gate-in, THC & EGM charges",
+        "amount": 9800,
+        "receipt_ref": "Third-party bill"
+      }
+    ],
+    "section_b": [
+      {
+        "description": "Air freight BDDAC→GBLHR (1240 kg chargeable)",
+        "service_code": "S015.10",
+        "amount": 352634,
+        "vat_rate": 0,
+        "vat": 0
+      },
+      {
+        "description": "C&F agency service",
+        "service_code": "S015.20",
+        "amount": 15000,
+        "vat_rate": 15,
+        "vat": 2250
+      },
+      {
+        "description": "Factory pickup & haulage to port",
+        "service_code": "S048.00",
+        "amount": 11020,
+        "vat_rate": 15,
+        "vat": 1653
+      },
+      {
+        "description": "Documentation, BSW & courier",
+        "service_code": "S015.20",
+        "amount": 3500,
+        "vat_rate": 15,
+        "vat": 525
+      }
+    ],
+    "totals": {
+      "reimbursable": 9800,
+      "service": 382154,
+      "vat": 4428,
+      "grand": 396382
+    },
+    "vds_applicable": true,
+    "buyer_bin": "005933384-0101",
+    "paid_bdt": 0,
+    "created_by": "fa71d367-3b13-46fe-97bc-ea1017d2559d",
+    "created_at": "2026-11-08T04:00:00.000Z",
+    "finalized_by": "da38f02c-f07a-45d3-9914-3eee7c0cc8b8",
+    "pdf_archived": true
+  },
+  {
+    "id": "3aba5ed5-ebef-4792-8fd6-2dcd9b3eafc3",
+    "inv_no": "INV-2026-0083",
+    "job_id": "e0915124-d26c-4525-a532-fddb59fa2394",
+    "customer_id": "411065bc-ab13-46eb-bc99-b0dc92b3e973",
+    "branch_id": "b02fdefb-6bd6-4c82-b77c-1a712ae41247",
+    "status": "DRAFT",
+    "mushak_serial": null,
+    "issued_at": null,
+    "due_date": null,
+    "vat_mode": "EXCLUSIVE",
+    "section_a": [
+      {
+        "description": "Customs duty & taxes (HS 21069099)",
+        "amount": 3905215.41,
+        "receipt_ref": "RTGS receipt"
+      },
+      {
+        "description": "Port / terminal charges (Chattogram)",
+        "amount": 33000,
+        "receipt_ref": "Third-party bill"
+      },
+      {
+        "description": "Shipping line DO & local charges",
+        "amount": 27600,
+        "receipt_ref": "Third-party bill"
+      }
+    ],
+    "section_b": [
+      {
+        "description": "Ocean freight MYPKG→BDCGP",
+        "service_code": "S015.10",
+        "amount": 257298,
+        "vat_rate": 15,
+        "vat": 38594.7
+      },
+      {
+        "description": "C&F agency service",
+        "service_code": "S015.20",
+        "amount": 26000,
+        "vat_rate": 15,
+        "vat": 3900
+      },
+      {
+        "description": "Inland transport to consignee",
+        "service_code": "S048.00",
+        "amount": 66120,
+        "vat_rate": 15,
+        "vat": 9918
+      },
+      {
+        "description": "Documentation, BSW & courier",
+        "service_code": "S015.20",
+        "amount": 3500,
+        "vat_rate": 15,
+        "vat": 525
+      }
+    ],
+    "totals": {
+      "reimbursable": 3965815.41,
+      "service": 352918,
+      "vat": 52937.7,
+      "grand": 4371671.11
+    },
+    "vds_applicable": true,
+    "buyer_bin": "007550026-0301",
+    "paid_bdt": 0,
+    "created_by": "fa71d367-3b13-46fe-97bc-ea1017d2559d",
+    "created_at": "2026-12-01T04:00:00.000Z",
+    "finalized_by": null,
+    "pdf_archived": false
+  },
+  {
+    "id": "a8c44e53-9f0b-4753-bf55-b4428f1b0630",
+    "inv_no": "INV-2026-0084",
+    "job_id": "1d5202e8-378b-46f6-a333-1f853f726865",
+    "customer_id": "d79d4fe9-65dd-4e4e-b477-b8c938784326",
+    "branch_id": "b02fdefb-6bd6-4c82-b77c-1a712ae41247",
+    "status": "FINALIZED",
+    "mushak_serial": "CTG/2026-27/000214",
+    "issued_at": "2026-08-23T04:00:00.000Z",
+    "due_date": "2026-09-07",
+    "vat_mode": "EXCLUSIVE",
+    "section_a": [
+      {
+        "description": "Customs duty & taxes (HS 17019900)",
+        "amount": 4555002.89,
+        "receipt_ref": "RTGS receipt"
+      },
+      {
+        "description": "Port / terminal charges (Chattogram)",
+        "amount": 49500,
+        "receipt_ref": "Third-party bill"
+      },
+      {
+        "description": "Shipping line DO & local charges",
+        "amount": 41400,
+        "receipt_ref": "Third-party bill"
+      }
+    ],
+    "section_b": [
+      {
+        "description": "C&F agency service",
+        "service_code": "S015.20",
+        "amount": 30000,
+        "vat_rate": 15,
+        "vat": 4500
+      },
+      {
+        "description": "Inland transport to consignee",
+        "service_code": "S048.00",
+        "amount": 99180,
+        "vat_rate": 15,
+        "vat": 14877
+      },
+      {
+        "description": "Documentation, BSW & courier",
+        "service_code": "S015.20",
+        "amount": 3500,
+        "vat_rate": 15,
+        "vat": 525
+      }
+    ],
+    "totals": {
+      "reimbursable": 4645902.89,
+      "service": 132680,
+      "vat": 19902,
+      "grand": 4798484.89
+    },
+    "vds_applicable": false,
+    "buyer_bin": "009755729-0301",
+    "paid_bdt": 4798484.89,
+    "created_by": "fa71d367-3b13-46fe-97bc-ea1017d2559d",
+    "created_at": "2026-08-22T04:00:00.000Z",
+    "finalized_by": "da38f02c-f07a-45d3-9914-3eee7c0cc8b8",
+    "pdf_archived": true
+  },
+  {
+    "id": "cbe1d3b3-5b29-4767-a5cf-e88cf875ef8e",
+    "inv_no": "INV-2026-0085",
+    "job_id": "d7220431-3f45-4499-89ec-c6922badc5df",
+    "customer_id": "e1c5f279-a054-460c-8246-df7a4cbc4860",
+    "branch_id": "01e6ad54-0f94-4063-81a9-ed751c30a662",
+    "status": "FINALIZED",
+    "mushak_serial": "BNP/2026-27/000038",
+    "issued_at": "2026-10-04T04:00:00.000Z",
+    "due_date": "2026-11-03",
+    "vat_mode": "EXCLUSIVE",
+    "section_a": [
+      {
+        "description": "Port gate-in, THC & EGM charges",
+        "amount": 19600,
+        "receipt_ref": "Third-party bill"
+      }
+    ],
+    "section_b": [
+      {
+        "description": "C&F agency service",
+        "service_code": "S015.20",
+        "amount": 18000,
+        "vat_rate": 15,
+        "vat": 2700
+      },
+      {
+        "description": "Factory pickup & haulage to port",
+        "service_code": "S048.00",
+        "amount": 33640,
+        "vat_rate": 15,
+        "vat": 5046
+      },
+      {
+        "description": "Documentation, BSW & courier",
+        "service_code": "S015.20",
+        "amount": 3500,
+        "vat_rate": 15,
+        "vat": 525
+      }
+    ],
+    "totals": {
+      "reimbursable": 19600,
+      "service": 55140,
+      "vat": 8271,
+      "grand": 83011
+    },
+    "vds_applicable": false,
+    "buyer_bin": "007002795-0901",
+    "paid_bdt": 83011,
+    "created_by": "fa71d367-3b13-46fe-97bc-ea1017d2559d",
+    "created_at": "2026-10-03T04:00:00.000Z",
+    "finalized_by": "da38f02c-f07a-45d3-9914-3eee7c0cc8b8",
+    "pdf_archived": true
+  },
+  {
+    "id": "cd7b1882-ce22-4672-873d-275238988702",
+    "inv_no": "INV-2026-0086",
+    "job_id": "ce92379b-3815-4614-a973-619a9f255f2c",
+    "customer_id": "001addb4-6fc7-4c22-94a8-74b60ed78864",
+    "branch_id": "b02fdefb-6bd6-4c82-b77c-1a712ae41247",
+    "status": "DRAFT",
+    "mushak_serial": null,
+    "issued_at": null,
+    "due_date": null,
+    "vat_mode": "EXCLUSIVE",
+    "section_a": [
+      {
+        "description": "Customs duty & taxes (HS 84483900)",
+        "amount": 1748955.72,
+        "receipt_ref": "RTGS receipt"
+      },
+      {
+        "description": "Port / terminal charges (Chattogram)",
+        "amount": 16500,
+        "receipt_ref": "Third-party bill"
+      },
+      {
+        "description": "Shipping line DO & local charges",
+        "amount": 13800,
+        "receipt_ref": "Third-party bill"
+      }
+    ],
+    "section_b": [
+      {
+        "description": "Ocean freight DEHAM→BDCGP",
+        "service_code": "S015.10",
+        "amount": 128649,
+        "vat_rate": 15,
+        "vat": 19297.35
+      },
+      {
+        "description": "C&F agency service",
+        "service_code": "S015.20",
+        "amount": 22000,
+        "vat_rate": 15,
+        "vat": 3300
+      },
+      {
+        "description": "Inland transport to consignee",
+        "service_code": "S048.00",
+        "amount": 33060,
+        "vat_rate": 15,
+        "vat": 4959
+      },
+      {
+        "description": "Documentation, BSW & courier",
+        "service_code": "S015.20",
+        "amount": 3500,
+        "vat_rate": 15,
+        "vat": 525
+      }
+    ],
+    "totals": {
+      "reimbursable": 1779255.72,
+      "service": 187209,
+      "vat": 28081.35,
+      "grand": 1994546.07
+    },
+    "vds_applicable": true,
+    "buyer_bin": "005309957-0401",
+    "paid_bdt": 0,
+    "created_by": "fa71d367-3b13-46fe-97bc-ea1017d2559d",
+    "created_at": "2026-12-01T04:00:00.000Z",
+    "finalized_by": null,
+    "pdf_archived": false
+  },
+  {
+    "id": "036f15f8-0a37-40b6-baa2-1746342ae323",
+    "inv_no": "INV-2026-0087",
+    "job_id": "959b3eed-777e-40dc-912d-5979ac19eda5",
+    "customer_id": "ba497c16-d762-46be-9f34-b9e5bdeaea90",
+    "branch_id": "dd4e02f8-eaa3-42cf-afac-aaa572feb8e3",
+    "status": "FINALIZED",
+    "mushak_serial": "DHK/2026-27/000142",
+    "issued_at": "2026-08-31T04:00:00.000Z",
+    "due_date": "2026-09-30",
+    "vat_mode": "EXCLUSIVE",
+    "section_a": [
+      {
+        "description": "Customs duty & taxes (HS 85177900)",
+        "amount": 1050521.97,
+        "receipt_ref": "RTGS receipt"
+      },
+      {
+        "description": "Port / terminal charges (Dhaka Airport)",
+        "amount": 16500,
+        "receipt_ref": "Third-party bill"
+      }
+    ],
+    "section_b": [
+      {
+        "description": "C&F agency service",
+        "service_code": "S015.20",
+        "amount": 22000,
+        "vat_rate": 15,
+        "vat": 3300
+      },
+      {
+        "description": "Inland transport to consignee",
+        "service_code": "S048.00",
+        "amount": 11020,
+        "vat_rate": 15,
+        "vat": 1653
+      },
+      {
+        "description": "Documentation, BSW & courier",
+        "service_code": "S015.20",
+        "amount": 3500,
+        "vat_rate": 15,
+        "vat": 525
+      }
+    ],
+    "totals": {
+      "reimbursable": 1067021.97,
+      "service": 36520,
+      "vat": 5478,
+      "grand": 1109019.97
+    },
+    "vds_applicable": false,
+    "buyer_bin": "005884808-0301",
+    "paid_bdt": 1109019.97,
+    "created_by": "fa71d367-3b13-46fe-97bc-ea1017d2559d",
+    "created_at": "2026-08-30T04:00:00.000Z",
+    "finalized_by": "da38f02c-f07a-45d3-9914-3eee7c0cc8b8",
+    "pdf_archived": true
+  },
+  {
+    "id": "df6e1378-1a09-4544-950e-eaf14ff2f49b",
+    "inv_no": "INV-2026-0088",
+    "job_id": "1d5202e8-378b-46f6-a333-1f853f726865",
+    "customer_id": "d79d4fe9-65dd-4e4e-b477-b8c938784326",
+    "branch_id": "01e6ad54-0f94-4063-81a9-ed751c30a662",
+    "status": "FINALIZED",
+    "mushak_serial": "BNP/2026-27/000039",
+    "issued_at": "2026-09-22T04:00:00.000Z",
+    "due_date": "2026-10-07",
+    "vat_mode": "EXCLUSIVE",
+    "section_a": [
+      {
+        "description": "Customs duty & taxes",
+        "amount": 612400,
+        "receipt_ref": "RTGS receipt"
+      },
+      {
+        "description": "Port charges",
+        "amount": 49500,
+        "receipt_ref": "CPA bill"
+      }
+    ],
+    "section_b": [
+      {
+        "description": "C&F agency service",
+        "service_code": "S015.20",
+        "amount": 30000,
+        "vat_rate": 15,
+        "vat": 4500
+      },
+      {
+        "description": "Inland transport",
+        "service_code": "S048.00",
+        "amount": 99000,
+        "vat_rate": 15,
+        "vat": 14850
+      }
+    ],
+    "totals": {
+      "reimbursable": 661900,
+      "service": 129000,
+      "vat": 19350,
+      "grand": 810250
+    },
+    "vds_applicable": false,
+    "buyer_bin": "009755729-0301",
+    "paid_bdt": 250000,
+    "created_by": "fa71d367-3b13-46fe-97bc-ea1017d2559d",
+    "created_at": "2026-09-21T04:00:00.000Z",
+    "finalized_by": "da38f02c-f07a-45d3-9914-3eee7c0cc8b8",
+    "pdf_archived": true,
+    "note": "Supplementary bill — demurrage & re-handling"
+  }
+]

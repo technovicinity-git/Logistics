@@ -1,0 +1,60 @@
+[
+  {
+    "id": "TC1",
+    "name": "Commercial importer — consumer good",
+    "input": {
+      "fob": 10000,
+      "freight": 600,
+      "insurance": 100,
+      "fx": 122,
+      "rates": {
+        "cd": 25,
+        "rd": 5,
+        "sd": 20,
+        "vat": 15,
+        "at": 7.5,
+        "ait": 5
+      }
+    },
+    "expected": {
+      "av_bdt": 1318454,
+      "cd": 329613.5,
+      "rd": 65922.7,
+      "sd": 342798.04,
+      "vat": 308518.24,
+      "at": 154259.12,
+      "ait": 65922.7,
+      "total": 1267034.3,
+      "tti_pct": 96.1
+    }
+  },
+  {
+    "id": "TC2",
+    "name": "Industrial manufacturer — raw material",
+    "input": {
+      "fob": 10000,
+      "freight": 600,
+      "insurance": 100,
+      "fx": 122,
+      "rates": {
+        "cd": 5,
+        "rd": 0,
+        "sd": 0,
+        "vat": 15,
+        "at": 2,
+        "ait": 5
+      }
+    },
+    "expected": {
+      "av_bdt": 1318454,
+      "cd": 65922.7,
+      "rd": 0,
+      "sd": 0,
+      "vat": 207656.51,
+      "at": 27687.53,
+      "ait": 65922.7,
+      "total": 367189.44,
+      "tti_pct": 27.85
+    }
+  }
+]

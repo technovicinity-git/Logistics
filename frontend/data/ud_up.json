@@ -1,0 +1,41 @@
+[
+  {
+    "id": "8495e783-a5ec-45b9-aa18-d5ac55fb91e8",
+    "customer_id": "001addb4-6fc7-4c22-94a8-74b60ed78864",
+    "type": "UD",
+    "ref_no": "BKMEA/UD/2026/18842",
+    "issued_by": "BKMEA",
+    "material": "Polyester-cotton yarn",
+    "authorized_qty": 180000,
+    "utilized_qty": 119600,
+    "uom": "KG",
+    "valid_until": "2027-05-31",
+    "export_lc": "EXP LC 0912260004471"
+  },
+  {
+    "id": "b406f0ed-4696-472a-97e5-a93b0dd85a40",
+    "customer_id": "18044048-0c69-4b63-88b4-e440f62272aa",
+    "type": "UD",
+    "ref_no": "BGMEA/UD/2026/40217",
+    "issued_by": "BGMEA",
+    "material": "Single jersey fabric",
+    "authorized_qty": 240000,
+    "utilized_qty": 188000,
+    "uom": "M",
+    "valid_until": "2027-03-31",
+    "export_lc": "EXP LC 0277260011820"
+  },
+  {
+    "id": "4d06d774-f9ef-4100-b91c-7dea754f252b",
+    "customer_id": "18044048-0c69-4b63-88b4-e440f62272aa",
+    "type": "UP",
+    "ref_no": "CBMS/UP/2026/007731",
+    "issued_by": "Customs Bond Commissionerate",
+    "material": "Accessories (buttons, labels)",
+    "authorized_qty": 1500000,
+    "utilized_qty": 860000,
+    "uom": "PCS",
+    "valid_until": "2027-03-31",
+    "export_lc": "EXP LC 0277260011820"
+  }
+]

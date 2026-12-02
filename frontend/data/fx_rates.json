@@ -1,0 +1,51 @@
+[
+  {
+    "currency": "USD",
+    "rate_bdt": 122,
+    "type": "CUSTOMS",
+    "valid_from": "2026-11-27",
+    "valid_to": null
+  },
+  {
+    "currency": "EUR",
+    "rate_bdt": 132.45,
+    "type": "CUSTOMS",
+    "valid_from": "2026-11-27",
+    "valid_to": null
+  },
+  {
+    "currency": "CNY",
+    "rate_bdt": 16.92,
+    "type": "CUSTOMS",
+    "valid_from": "2026-11-27",
+    "valid_to": null
+  },
+  {
+    "currency": "INR",
+    "rate_bdt": 1.452,
+    "type": "CUSTOMS",
+    "valid_from": "2026-11-27",
+    "valid_to": null
+  },
+  {
+    "currency": "SGD",
+    "rate_bdt": 91.2,
+    "type": "CUSTOMS",
+    "valid_from": "2026-11-27",
+    "valid_to": null
+  },
+  {
+    "currency": "USD",
+    "rate_bdt": 122.35,
+    "type": "BANK",
+    "valid_from": "2026-12-01",
+    "valid_to": null
+  },
+  {
+    "currency": "EUR",
+    "rate_bdt": 132.9,
+    "type": "BANK",
+    "valid_from": "2026-12-01",
+    "valid_to": null
+  }
+]

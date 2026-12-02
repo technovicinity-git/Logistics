@@ -1,0 +1,1538 @@
+[
+  {
+    "job_id": "cd82c3cd-1b69-4149-b853-895383e6dda6",
+    "lines": [
+      {
+        "category": "FREIGHT",
+        "estimated_bdt": 115900,
+        "actual_bdt": 0,
+        "status": "OK",
+        "approved_by": null
+      },
+      {
+        "category": "PORT_TERMINAL",
+        "estimated_bdt": 30300,
+        "actual_bdt": 0,
+        "status": "OK",
+        "approved_by": null
+      },
+      {
+        "category": "CUSTOMS_DUTY",
+        "estimated_bdt": 1267034.3,
+        "actual_bdt": 0,
+        "status": "OK",
+        "approved_by": null
+      },
+      {
+        "category": "TRANSPORT",
+        "estimated_bdt": 28500,
+        "actual_bdt": 0,
+        "status": "OK",
+        "approved_by": null
+      },
+      {
+        "category": "WAREHOUSING",
+        "estimated_bdt": 0,
+        "actual_bdt": 0,
+        "status": "OK",
+        "approved_by": null
+      },
+      {
+        "category": "LABOR",
+        "estimated_bdt": 0,
+        "actual_bdt": 0,
+        "status": "OK",
+        "approved_by": null
+      },
+      {
+        "category": "DEMURRAGE_DETENTION",
+        "estimated_bdt": 0,
+        "actual_bdt": 0,
+        "status": "OK",
+        "approved_by": null
+      },
+      {
+        "category": "MISC",
+        "estimated_bdt": 1800,
+        "actual_bdt": 0,
+        "status": "OK",
+        "approved_by": null
+      }
+    ],
+    "revenue_estimate_bdt": 1484543.3,
+    "close_requested_by": null,
+    "close_requested_at": null
+  },
+  {
+    "job_id": "71933f1c-9320-4cb6-8ff9-1eac8a6f0e78",
+    "lines": [
+      {
+        "category": "FREIGHT",
+        "estimated_bdt": 0,
+        "actual_bdt": 0,
+        "status": "OK",
+        "approved_by": null
+      },
+      {
+        "category": "PORT_TERMINAL",
+        "estimated_bdt": 30300,
+        "actual_bdt": 30300,
+        "status": "OK",
+        "approved_by": null
+      },
+      {
+        "category": "CUSTOMS_DUTY",
+        "estimated_bdt": 367189.44,
+        "actual_bdt": 367189.44,
+        "status": "OK",
+        "approved_by": null
+      },
+      {
+        "category": "TRANSPORT",
+        "estimated_bdt": 28500,
+        "actual_bdt": 28500,
+        "status": "OK",
+        "approved_by": null
+      },
+      {
+        "category": "WAREHOUSING",
+        "estimated_bdt": 0,
+        "actual_bdt": 0,
+        "status": "OK",
+        "approved_by": null
+      },
+      {
+        "category": "LABOR",
+        "estimated_bdt": 0,
+        "actual_bdt": 4500,
+        "status": "OK",
+        "approved_by": null
+      },
+      {
+        "category": "DEMURRAGE_DETENTION",
+        "estimated_bdt": 0,
+        "actual_bdt": 0,
+        "status": "OK",
+        "approved_by": null
+      },
+      {
+        "category": "MISC",
+        "estimated_bdt": 1800,
+        "actual_bdt": 1800,
+        "status": "OK",
+        "approved_by": null
+      }
+    ],
+    "revenue_estimate_bdt": 456049.44,
+    "close_requested_by": null,
+    "close_requested_at": null
+  },
+  {
+    "job_id": "42e8110c-e7fa-4740-b774-daec4fc8b904",
+    "lines": [
+      {
+        "category": "FREIGHT",
+        "estimated_bdt": 402600,
+        "actual_bdt": 395049.79,
+        "status": "OK",
+        "approved_by": null
+      },
+      {
+        "category": "PORT_TERMINAL",
+        "estimated_bdt": 19600,
+        "actual_bdt": 19232.43,
+        "status": "OK",
+        "approved_by": null
+      },
+      {
+        "category": "CUSTOMS_DUTY",
+        "estimated_bdt": 0,
+        "actual_bdt": 0,
+        "status": "OK",
+        "approved_by": null
+      },
+      {
+        "category": "TRANSPORT",
+        "estimated_bdt": 57000,
+        "actual_bdt": 55931.04,
+        "status": "OK",
+        "approved_by": null
+      },
+      {
+        "category": "WAREHOUSING",
+        "estimated_bdt": 14000,
+        "actual_bdt": 13737.45,
+        "status": "OK",
+        "approved_by": null
+      },
+      {
+        "category": "LABOR",
+        "estimated_bdt": 0,
+        "actual_bdt": 0,
+        "status": "OK",
+        "approved_by": null
+      },
+      {
+        "category": "DEMURRAGE_DETENTION",
+        "estimated_bdt": 0,
+        "actual_bdt": 0,
+        "status": "OK",
+        "approved_by": null
+      },
+      {
+        "category": "MISC",
+        "estimated_bdt": 1800,
+        "actual_bdt": 1766.24,
+        "status": "OK",
+        "approved_by": null
+      }
+    ],
+    "revenue_estimate_bdt": 573706,
+    "close_requested_by": null,
+    "close_requested_at": null
+  },
+  {
+    "job_id": "d66750eb-daa1-4f22-b6e7-1cce0db50256",
+    "lines": [
+      {
+        "category": "FREIGHT",
+        "estimated_bdt": 201300,
+        "actual_bdt": 0,
+        "status": "OK",
+        "approved_by": null
+      },
+      {
+        "category": "PORT_TERMINAL",
+        "estimated_bdt": 9800,
+        "actual_bdt": 0,
+        "status": "OK",
+        "approved_by": null
+      },
+      {
+        "category": "CUSTOMS_DUTY",
+        "estimated_bdt": 0,
+        "actual_bdt": 0,
+        "status": "OK",
+        "approved_by": null
+      },
+      {
+        "category": "TRANSPORT",
+        "estimated_bdt": 28500,
+        "actual_bdt": 0,
+        "status": "OK",
+        "approved_by": null
+      },
+      {
+        "category": "WAREHOUSING",
+        "estimated_bdt": 0,
+        "actual_bdt": 0,
+        "status": "OK",
+        "approved_by": null
+      },
+      {
+        "category": "LABOR",
+        "estimated_bdt": 0,
+        "actual_bdt": 0,
+        "status": "OK",
+        "approved_by": null
+      },
+      {
+        "category": "DEMURRAGE_DETENTION",
+        "estimated_bdt": 0,
+        "actual_bdt": 0,
+        "status": "OK",
+        "approved_by": null
+      },
+      {
+        "category": "MISC",
+        "estimated_bdt": 1800,
+        "actual_bdt": 0,
+        "status": "OK",
+        "approved_by": null
+      }
+    ],
+    "revenue_estimate_bdt": 284803,
+    "close_requested_by": null,
+    "close_requested_at": null
+  },
+  {
+    "job_id": "1d5b52f4-19c9-48be-967b-19d3f5a09818",
+    "lines": [
+      {
+        "category": "FREIGHT",
+        "estimated_bdt": 0,
+        "actual_bdt": 0,
+        "status": "OK",
+        "approved_by": null
+      },
+      {
+        "category": "PORT_TERMINAL",
+        "estimated_bdt": 16500,
+        "actual_bdt": 17314.47,
+        "status": "OK",
+        "approved_by": null
+      },
+      {
+        "category": "CUSTOMS_DUTY",
+        "estimated_bdt": 1848699.24,
+        "actual_bdt": 1848699.24,
+        "status": "OK",
+        "approved_by": null
+      },
+      {
+        "category": "TRANSPORT",
+        "estimated_bdt": 9500,
+        "actual_bdt": 9968.93,
+        "status": "OK",
+        "approved_by": null
+      },
+      {
+        "category": "WAREHOUSING",
+        "estimated_bdt": 0,
+        "actual_bdt": 0,
+        "status": "OK",
+        "approved_by": null
+      },
+      {
+        "category": "LABOR",
+        "estimated_bdt": 0,
+        "actual_bdt": 4500,
+        "status": "OK",
+        "approved_by": null
+      },
+      {
+        "category": "DEMURRAGE_DETENTION",
+        "estimated_bdt": 0,
+        "actual_bdt": 0,
+        "status": "OK",
+        "approved_by": null
+      },
+      {
+        "category": "MISC",
+        "estimated_bdt": 1800,
+        "actual_bdt": 1888.85,
+        "status": "OK",
+        "approved_by": null
+      }
+    ],
+    "revenue_estimate_bdt": 1901719.24,
+    "close_requested_by": null,
+    "close_requested_at": null
+  },
+  {
+    "job_id": "3f8dc019-8bc6-4cdf-bd22-8a4a2b925a0d",
+    "lines": [
+      {
+        "category": "FREIGHT",
+        "estimated_bdt": 0,
+        "actual_bdt": 0,
+        "status": "OK",
+        "approved_by": null
+      },
+      {
+        "category": "PORT_TERMINAL",
+        "estimated_bdt": 60600,
+        "actual_bdt": 0,
+        "status": "OK",
+        "approved_by": null
+      },
+      {
+        "category": "CUSTOMS_DUTY",
+        "estimated_bdt": 6100486.66,
+        "actual_bdt": 0,
+        "status": "OK",
+        "approved_by": null
+      },
+      {
+        "category": "TRANSPORT",
+        "estimated_bdt": 57000,
+        "actual_bdt": 0,
+        "status": "OK",
+        "approved_by": null
+      },
+      {
+        "category": "WAREHOUSING",
+        "estimated_bdt": 0,
+        "actual_bdt": 0,
+        "status": "OK",
+        "approved_by": null
+      },
+      {
+        "category": "LABOR",
+        "estimated_bdt": 0,
+        "actual_bdt": 0,
+        "status": "OK",
+        "approved_by": null
+      },
+      {
+        "category": "DEMURRAGE_DETENTION",
+        "estimated_bdt": 0,
+        "actual_bdt": 0,
+        "status": "OK",
+        "approved_by": null
+      },
+      {
+        "category": "MISC",
+        "estimated_bdt": 1800,
+        "actual_bdt": 0,
+        "status": "OK",
+        "approved_by": null
+      }
+    ],
+    "revenue_estimate_bdt": 6256706.66,
+    "close_requested_by": null,
+    "close_requested_at": null
+  },
+  {
+    "job_id": "080c3ea2-8470-4ba4-bb41-a13a3c79d6db",
+    "lines": [
+      {
+        "category": "FREIGHT",
+        "estimated_bdt": 0,
+        "actual_bdt": 0,
+        "status": "OK",
+        "approved_by": null
+      },
+      {
+        "category": "PORT_TERMINAL",
+        "estimated_bdt": 49500,
+        "actual_bdt": 51863.69,
+        "status": "OK",
+        "approved_by": null
+      },
+      {
+        "category": "CUSTOMS_DUTY",
+        "estimated_bdt": 411547.88,
+        "actual_bdt": 411547.88,
+        "status": "OK",
+        "approved_by": null
+      },
+      {
+        "category": "TRANSPORT",
+        "estimated_bdt": 43500,
+        "actual_bdt": 45577.18,
+        "status": "OK",
+        "approved_by": null
+      },
+      {
+        "category": "WAREHOUSING",
+        "estimated_bdt": 0,
+        "actual_bdt": 0,
+        "status": "OK",
+        "approved_by": null
+      },
+      {
+        "category": "LABOR",
+        "estimated_bdt": 0,
+        "actual_bdt": 4500,
+        "status": "OK",
+        "approved_by": null
+      },
+      {
+        "category": "DEMURRAGE_DETENTION",
+        "estimated_bdt": 0,
+        "actual_bdt": 0,
+        "status": "OK",
+        "approved_by": null
+      },
+      {
+        "category": "MISC",
+        "estimated_bdt": 1800,
+        "actual_bdt": 1885.95,
+        "status": "OK",
+        "approved_by": null
+      }
+    ],
+    "revenue_estimate_bdt": 545007.88,
+    "close_requested_by": null,
+    "close_requested_at": null
+  },
+  {
+    "job_id": "ce9e1555-0029-4c32-b592-d810338ea4d5",
+    "lines": [
+      {
+        "category": "FREIGHT",
+        "estimated_bdt": 115900,
+        "actual_bdt": 0,
+        "status": "OK",
+        "approved_by": null
+      },
+      {
+        "category": "PORT_TERMINAL",
+        "estimated_bdt": 30300,
+        "actual_bdt": 0,
+        "status": "OK",
+        "approved_by": null
+      },
+      {
+        "category": "CUSTOMS_DUTY",
+        "estimated_bdt": 1370459,
+        "actual_bdt": 0,
+        "status": "OK",
+        "approved_by": null
+      },
+      {
+        "category": "TRANSPORT",
+        "estimated_bdt": 28500,
+        "actual_bdt": 0,
+        "status": "OK",
+        "approved_by": null
+      },
+      {
+        "category": "WAREHOUSING",
+        "estimated_bdt": 0,
+        "actual_bdt": 0,
+        "status": "OK",
+        "approved_by": null
+      },
+      {
+        "category": "LABOR",
+        "estimated_bdt": 0,
+        "actual_bdt": 0,
+        "status": "OK",
+        "approved_by": null
+      },
+      {
+        "category": "DEMURRAGE_DETENTION",
+        "estimated_bdt": 0,
+        "actual_bdt": 0,
+        "status": "OK",
+        "approved_by": null
+      },
+      {
+        "category": "MISC",
+        "estimated_bdt": 1800,
+        "actual_bdt": 0,
+        "status": "OK",
+        "approved_by": null
+      }
+    ],
+    "revenue_estimate_bdt": 1587968,
+    "close_requested_by": null,
+    "close_requested_at": null
+  },
+  {
+    "job_id": "ba654668-6b37-4226-8138-40d78d5b682e",
+    "lines": [
+      {
+        "category": "FREIGHT",
+        "estimated_bdt": 402600,
+        "actual_bdt": 408245.11,
+        "status": "OK",
+        "approved_by": null
+      },
+      {
+        "category": "PORT_TERMINAL",
+        "estimated_bdt": 60600,
+        "actual_bdt": 61449.71,
+        "status": "OK",
+        "approved_by": null
+      },
+      {
+        "category": "CUSTOMS_DUTY",
+        "estimated_bdt": 2758338.23,
+        "actual_bdt": 2758338.23,
+        "status": "OK",
+        "approved_by": null
+      },
+      {
+        "category": "TRANSPORT",
+        "estimated_bdt": 57000,
+        "actual_bdt": 57799.23,
+        "status": "OK",
+        "approved_by": null
+      },
+      {
+        "category": "WAREHOUSING",
+        "estimated_bdt": 14000,
+        "actual_bdt": 14196.3,
+        "status": "OK",
+        "approved_by": null
+      },
+      {
+        "category": "LABOR",
+        "estimated_bdt": 0,
+        "actual_bdt": 4500,
+        "status": "OK",
+        "approved_by": null
+      },
+      {
+        "category": "DEMURRAGE_DETENTION",
+        "estimated_bdt": 0,
+        "actual_bdt": 0,
+        "status": "OK",
+        "approved_by": null
+      },
+      {
+        "category": "MISC",
+        "estimated_bdt": 1800,
+        "actual_bdt": 1825.24,
+        "status": "OK",
+        "approved_by": null
+      }
+    ],
+    "revenue_estimate_bdt": 3381044.23,
+    "close_requested_by": null,
+    "close_requested_at": null
+  },
+  {
+    "job_id": "1001f76b-25a2-4cdd-9e92-ba5c9cb03b59",
+    "lines": [
+      {
+        "category": "FREIGHT",
+        "estimated_bdt": 201300,
+        "actual_bdt": 0,
+        "status": "OK",
+        "approved_by": null
+      },
+      {
+        "category": "PORT_TERMINAL",
+        "estimated_bdt": 30300,
+        "actual_bdt": 0,
+        "status": "OK",
+        "approved_by": null
+      },
+      {
+        "category": "CUSTOMS_DUTY",
+        "estimated_bdt": 2913414.67,
+        "actual_bdt": 0,
+        "status": "OK",
+        "approved_by": null
+      },
+      {
+        "category": "TRANSPORT",
+        "estimated_bdt": 28500,
+        "actual_bdt": 0,
+        "status": "OK",
+        "approved_by": null
+      },
+      {
+        "category": "WAREHOUSING",
+        "estimated_bdt": 0,
+        "actual_bdt": 0,
+        "status": "OK",
+        "approved_by": null
+      },
+      {
+        "category": "LABOR",
+        "estimated_bdt": 0,
+        "actual_bdt": 0,
+        "status": "OK",
+        "approved_by": null
+      },
+      {
+        "category": "DEMURRAGE_DETENTION",
+        "estimated_bdt": 0,
+        "actual_bdt": 0,
+        "status": "OK",
+        "approved_by": null
+      },
+      {
+        "category": "MISC",
+        "estimated_bdt": 1800,
+        "actual_bdt": 0,
+        "status": "OK",
+        "approved_by": null
+      }
+    ],
+    "revenue_estimate_bdt": 3225717.67,
+    "close_requested_by": null,
+    "close_requested_at": null
+  },
+  {
+    "job_id": "94d21751-c81d-4a52-9b68-a6f23eb1b059",
+    "lines": [
+      {
+        "category": "FREIGHT",
+        "estimated_bdt": 317688,
+        "actual_bdt": 330476.59,
+        "status": "OVERRUN_PENDING_APPROVAL",
+        "approved_by": null
+      },
+      {
+        "category": "PORT_TERMINAL",
+        "estimated_bdt": 9800,
+        "actual_bdt": 10194.5,
+        "status": "OK",
+        "approved_by": null
+      },
+      {
+        "category": "CUSTOMS_DUTY",
+        "estimated_bdt": 0,
+        "actual_bdt": 0,
+        "status": "OK",
+        "approved_by": null
+      },
+      {
+        "category": "TRANSPORT",
+        "estimated_bdt": 9500,
+        "actual_bdt": 9882.42,
+        "status": "OK",
+        "approved_by": null
+      },
+      {
+        "category": "WAREHOUSING",
+        "estimated_bdt": 0,
+        "actual_bdt": 0,
+        "status": "OK",
+        "approved_by": null
+      },
+      {
+        "category": "LABOR",
+        "estimated_bdt": 0,
+        "actual_bdt": 0,
+        "status": "OK",
+        "approved_by": null
+      },
+      {
+        "category": "DEMURRAGE_DETENTION",
+        "estimated_bdt": 0,
+        "actual_bdt": 0,
+        "status": "OK",
+        "approved_by": null
+      },
+      {
+        "category": "MISC",
+        "estimated_bdt": 1800,
+        "actual_bdt": 1872.46,
+        "status": "OK",
+        "approved_by": null
+      }
+    ],
+    "revenue_estimate_bdt": 391953.68,
+    "close_requested_by": "5e36750d-7ff3-44fa-a33a-50b91433bbea",
+    "close_requested_at": "2026-12-01T04:00:00.000Z"
+  },
+  {
+    "job_id": "e0915124-d26c-4525-a532-fddb59fa2394",
+    "lines": [
+      {
+        "category": "FREIGHT",
+        "estimated_bdt": 231800,
+        "actual_bdt": 242716.24,
+        "status": "OVERRUN_PENDING_APPROVAL",
+        "approved_by": null
+      },
+      {
+        "category": "PORT_TERMINAL",
+        "estimated_bdt": 60600,
+        "actual_bdt": 63453.86,
+        "status": "OK",
+        "approved_by": null
+      },
+      {
+        "category": "CUSTOMS_DUTY",
+        "estimated_bdt": 3905215.41,
+        "actual_bdt": 3905215.41,
+        "status": "OK",
+        "approved_by": null
+      },
+      {
+        "category": "TRANSPORT",
+        "estimated_bdt": 57000,
+        "actual_bdt": 59684.32,
+        "status": "OK",
+        "approved_by": null
+      },
+      {
+        "category": "WAREHOUSING",
+        "estimated_bdt": 0,
+        "actual_bdt": 0,
+        "status": "OK",
+        "approved_by": null
+      },
+      {
+        "category": "LABOR",
+        "estimated_bdt": 0,
+        "actual_bdt": 4500,
+        "status": "OK",
+        "approved_by": null
+      },
+      {
+        "category": "DEMURRAGE_DETENTION",
+        "estimated_bdt": 0,
+        "actual_bdt": 23180,
+        "status": "OVERRUN_PENDING_APPROVAL",
+        "approved_by": null
+      },
+      {
+        "category": "MISC",
+        "estimated_bdt": 1800,
+        "actual_bdt": 1884.77,
+        "status": "OK",
+        "approved_by": null
+      }
+    ],
+    "revenue_estimate_bdt": 4318733.41,
+    "close_requested_by": null,
+    "close_requested_at": null
+  },
+  {
+    "job_id": "9c015afa-db31-4b3a-9b73-3eec22481259",
+    "lines": [
+      {
+        "category": "FREIGHT",
+        "estimated_bdt": 603900,
+        "actual_bdt": 0,
+        "status": "OK",
+        "approved_by": null
+      },
+      {
+        "category": "PORT_TERMINAL",
+        "estimated_bdt": 90900,
+        "actual_bdt": 0,
+        "status": "OK",
+        "approved_by": null
+      },
+      {
+        "category": "CUSTOMS_DUTY",
+        "estimated_bdt": 4207236,
+        "actual_bdt": 0,
+        "status": "OK",
+        "approved_by": null
+      },
+      {
+        "category": "TRANSPORT",
+        "estimated_bdt": 85500,
+        "actual_bdt": 0,
+        "status": "OK",
+        "approved_by": null
+      },
+      {
+        "category": "WAREHOUSING",
+        "estimated_bdt": 0,
+        "actual_bdt": 0,
+        "status": "OK",
+        "approved_by": null
+      },
+      {
+        "category": "LABOR",
+        "estimated_bdt": 0,
+        "actual_bdt": 0,
+        "status": "OK",
+        "approved_by": null
+      },
+      {
+        "category": "DEMURRAGE_DETENTION",
+        "estimated_bdt": 0,
+        "actual_bdt": 0,
+        "status": "OK",
+        "approved_by": null
+      },
+      {
+        "category": "MISC",
+        "estimated_bdt": 1800,
+        "actual_bdt": 0,
+        "status": "OK",
+        "approved_by": null
+      }
+    ],
+    "revenue_estimate_bdt": 5101145,
+    "close_requested_by": null,
+    "close_requested_at": null
+  },
+  {
+    "job_id": "c8f59ff7-a0e8-439c-833d-e89ac0aef6cc",
+    "lines": [
+      {
+        "category": "FREIGHT",
+        "estimated_bdt": 201300,
+        "actual_bdt": 208527.54,
+        "status": "OK",
+        "approved_by": null
+      },
+      {
+        "category": "PORT_TERMINAL",
+        "estimated_bdt": 30300,
+        "actual_bdt": 31387.9,
+        "status": "OK",
+        "approved_by": null
+      },
+      {
+        "category": "CUSTOMS_DUTY",
+        "estimated_bdt": 0,
+        "actual_bdt": 0,
+        "status": "OK",
+        "approved_by": null
+      },
+      {
+        "category": "TRANSPORT",
+        "estimated_bdt": 28500,
+        "actual_bdt": 29523.27,
+        "status": "OK",
+        "approved_by": null
+      },
+      {
+        "category": "WAREHOUSING",
+        "estimated_bdt": 0,
+        "actual_bdt": 0,
+        "status": "OK",
+        "approved_by": null
+      },
+      {
+        "category": "LABOR",
+        "estimated_bdt": 0,
+        "actual_bdt": 0,
+        "status": "OK",
+        "approved_by": null
+      },
+      {
+        "category": "DEMURRAGE_DETENTION",
+        "estimated_bdt": 0,
+        "actual_bdt": 0,
+        "status": "OK",
+        "approved_by": null
+      },
+      {
+        "category": "MISC",
+        "estimated_bdt": 1800,
+        "actual_bdt": 1864.63,
+        "status": "OK",
+        "approved_by": null
+      }
+    ],
+    "revenue_estimate_bdt": 312303,
+    "close_requested_by": null,
+    "close_requested_at": null
+  },
+  {
+    "job_id": "ea540b6b-b4aa-4105-a556-2647ffbcb745",
+    "lines": [
+      {
+        "category": "FREIGHT",
+        "estimated_bdt": 402600,
+        "actual_bdt": 0,
+        "status": "OK",
+        "approved_by": null
+      },
+      {
+        "category": "PORT_TERMINAL",
+        "estimated_bdt": 19600,
+        "actual_bdt": 0,
+        "status": "OK",
+        "approved_by": null
+      },
+      {
+        "category": "CUSTOMS_DUTY",
+        "estimated_bdt": 0,
+        "actual_bdt": 0,
+        "status": "OK",
+        "approved_by": null
+      },
+      {
+        "category": "TRANSPORT",
+        "estimated_bdt": 57000,
+        "actual_bdt": 0,
+        "status": "OK",
+        "approved_by": null
+      },
+      {
+        "category": "WAREHOUSING",
+        "estimated_bdt": 0,
+        "actual_bdt": 0,
+        "status": "OK",
+        "approved_by": null
+      },
+      {
+        "category": "LABOR",
+        "estimated_bdt": 0,
+        "actual_bdt": 0,
+        "status": "OK",
+        "approved_by": null
+      },
+      {
+        "category": "DEMURRAGE_DETENTION",
+        "estimated_bdt": 0,
+        "actual_bdt": 0,
+        "status": "OK",
+        "approved_by": null
+      },
+      {
+        "category": "MISC",
+        "estimated_bdt": 1800,
+        "actual_bdt": 0,
+        "status": "OK",
+        "approved_by": null
+      }
+    ],
+    "revenue_estimate_bdt": 554106,
+    "close_requested_by": null,
+    "close_requested_at": null
+  },
+  {
+    "job_id": "40e4ef56-3766-4951-93c6-326374140050",
+    "lines": [
+      {
+        "category": "FREIGHT",
+        "estimated_bdt": 0,
+        "actual_bdt": 0,
+        "status": "OK",
+        "approved_by": null
+      },
+      {
+        "category": "PORT_TERMINAL",
+        "estimated_bdt": 16500,
+        "actual_bdt": 0,
+        "status": "OK",
+        "approved_by": null
+      },
+      {
+        "category": "CUSTOMS_DUTY",
+        "estimated_bdt": 1371837.53,
+        "actual_bdt": 0,
+        "status": "OK",
+        "approved_by": null
+      },
+      {
+        "category": "TRANSPORT",
+        "estimated_bdt": 9500,
+        "actual_bdt": 0,
+        "status": "OK",
+        "approved_by": null
+      },
+      {
+        "category": "WAREHOUSING",
+        "estimated_bdt": 0,
+        "actual_bdt": 0,
+        "status": "OK",
+        "approved_by": null
+      },
+      {
+        "category": "LABOR",
+        "estimated_bdt": 0,
+        "actual_bdt": 0,
+        "status": "OK",
+        "approved_by": null
+      },
+      {
+        "category": "DEMURRAGE_DETENTION",
+        "estimated_bdt": 0,
+        "actual_bdt": 0,
+        "status": "OK",
+        "approved_by": null
+      },
+      {
+        "category": "MISC",
+        "estimated_bdt": 1800,
+        "actual_bdt": 0,
+        "status": "OK",
+        "approved_by": null
+      }
+    ],
+    "revenue_estimate_bdt": 1424857.53,
+    "close_requested_by": null,
+    "close_requested_at": null
+  },
+  {
+    "job_id": "1d5202e8-378b-46f6-a333-1f853f726865",
+    "lines": [
+      {
+        "category": "FREIGHT",
+        "estimated_bdt": 0,
+        "actual_bdt": 0,
+        "status": "OK",
+        "approved_by": null
+      },
+      {
+        "category": "PORT_TERMINAL",
+        "estimated_bdt": 90900,
+        "actual_bdt": 95051.1,
+        "status": "OK",
+        "approved_by": null
+      },
+      {
+        "category": "CUSTOMS_DUTY",
+        "estimated_bdt": 4555002.89,
+        "actual_bdt": 4555002.89,
+        "status": "OK",
+        "approved_by": null
+      },
+      {
+        "category": "TRANSPORT",
+        "estimated_bdt": 85500,
+        "actual_bdt": 89404.5,
+        "status": "OK",
+        "approved_by": null
+      },
+      {
+        "category": "WAREHOUSING",
+        "estimated_bdt": 0,
+        "actual_bdt": 0,
+        "status": "OK",
+        "approved_by": null
+      },
+      {
+        "category": "LABOR",
+        "estimated_bdt": 0,
+        "actual_bdt": 4500,
+        "status": "OK",
+        "approved_by": null
+      },
+      {
+        "category": "DEMURRAGE_DETENTION",
+        "estimated_bdt": 0,
+        "actual_bdt": 0,
+        "status": "OK",
+        "approved_by": null
+      },
+      {
+        "category": "MISC",
+        "estimated_bdt": 1800,
+        "actual_bdt": 1882.2,
+        "status": "OK",
+        "approved_by": null
+      }
+    ],
+    "revenue_estimate_bdt": 4778582.89,
+    "close_requested_by": null,
+    "close_requested_at": null
+  },
+  {
+    "job_id": "d7220431-3f45-4499-89ec-c6922badc5df",
+    "lines": [
+      {
+        "category": "FREIGHT",
+        "estimated_bdt": 0,
+        "actual_bdt": 0,
+        "status": "OK",
+        "approved_by": null
+      },
+      {
+        "category": "PORT_TERMINAL",
+        "estimated_bdt": 19600,
+        "actual_bdt": 20215.84,
+        "status": "OK",
+        "approved_by": null
+      },
+      {
+        "category": "CUSTOMS_DUTY",
+        "estimated_bdt": 0,
+        "actual_bdt": 0,
+        "status": "OK",
+        "approved_by": null
+      },
+      {
+        "category": "TRANSPORT",
+        "estimated_bdt": 29000,
+        "actual_bdt": 29911.19,
+        "status": "OK",
+        "approved_by": null
+      },
+      {
+        "category": "WAREHOUSING",
+        "estimated_bdt": 0,
+        "actual_bdt": 0,
+        "status": "OK",
+        "approved_by": null
+      },
+      {
+        "category": "LABOR",
+        "estimated_bdt": 0,
+        "actual_bdt": 0,
+        "status": "OK",
+        "approved_by": null
+      },
+      {
+        "category": "DEMURRAGE_DETENTION",
+        "estimated_bdt": 0,
+        "actual_bdt": 0,
+        "status": "OK",
+        "approved_by": null
+      },
+      {
+        "category": "MISC",
+        "estimated_bdt": 1800,
+        "actual_bdt": 1856.56,
+        "status": "OK",
+        "approved_by": null
+      }
+    ],
+    "revenue_estimate_bdt": 74740,
+    "close_requested_by": null,
+    "close_requested_at": null
+  },
+  {
+    "job_id": "97343ff5-a170-48a7-8f56-d88015398fba",
+    "lines": [
+      {
+        "category": "FREIGHT",
+        "estimated_bdt": 231800,
+        "actual_bdt": 240009.66,
+        "status": "OK",
+        "approved_by": null
+      },
+      {
+        "category": "PORT_TERMINAL",
+        "estimated_bdt": 60600,
+        "actual_bdt": 62746.27,
+        "status": "OK",
+        "approved_by": null
+      },
+      {
+        "category": "CUSTOMS_DUTY",
+        "estimated_bdt": 5272337.36,
+        "actual_bdt": 5272337.36,
+        "status": "OK",
+        "approved_by": null
+      },
+      {
+        "category": "TRANSPORT",
+        "estimated_bdt": 57000,
+        "actual_bdt": 59018.77,
+        "status": "OK",
+        "approved_by": null
+      },
+      {
+        "category": "WAREHOUSING",
+        "estimated_bdt": 0,
+        "actual_bdt": 0,
+        "status": "OK",
+        "approved_by": null
+      },
+      {
+        "category": "LABOR",
+        "estimated_bdt": 0,
+        "actual_bdt": 4500,
+        "status": "OK",
+        "approved_by": null
+      },
+      {
+        "category": "DEMURRAGE_DETENTION",
+        "estimated_bdt": 0,
+        "actual_bdt": 0,
+        "status": "OK",
+        "approved_by": null
+      },
+      {
+        "category": "MISC",
+        "estimated_bdt": 1800,
+        "actual_bdt": 1863.75,
+        "status": "OK",
+        "approved_by": null
+      }
+    ],
+    "revenue_estimate_bdt": 5685855.36,
+    "close_requested_by": null,
+    "close_requested_at": null
+  },
+  {
+    "job_id": "ee6bc432-a913-401d-830d-fae3ffd44b53",
+    "lines": [
+      {
+        "category": "FREIGHT",
+        "estimated_bdt": 115900,
+        "actual_bdt": 0,
+        "status": "OK",
+        "approved_by": null
+      },
+      {
+        "category": "PORT_TERMINAL",
+        "estimated_bdt": 30300,
+        "actual_bdt": 0,
+        "status": "OK",
+        "approved_by": null
+      },
+      {
+        "category": "CUSTOMS_DUTY",
+        "estimated_bdt": 2633468.93,
+        "actual_bdt": 0,
+        "status": "OK",
+        "approved_by": null
+      },
+      {
+        "category": "TRANSPORT",
+        "estimated_bdt": 28500,
+        "actual_bdt": 0,
+        "status": "OK",
+        "approved_by": null
+      },
+      {
+        "category": "WAREHOUSING",
+        "estimated_bdt": 0,
+        "actual_bdt": 0,
+        "status": "OK",
+        "approved_by": null
+      },
+      {
+        "category": "LABOR",
+        "estimated_bdt": 0,
+        "actual_bdt": 0,
+        "status": "OK",
+        "approved_by": null
+      },
+      {
+        "category": "DEMURRAGE_DETENTION",
+        "estimated_bdt": 0,
+        "actual_bdt": 0,
+        "status": "OK",
+        "approved_by": null
+      },
+      {
+        "category": "MISC",
+        "estimated_bdt": 1800,
+        "actual_bdt": 0,
+        "status": "OK",
+        "approved_by": null
+      }
+    ],
+    "revenue_estimate_bdt": 2850977.93,
+    "close_requested_by": null,
+    "close_requested_at": null
+  },
+  {
+    "job_id": "10ec8935-b6d1-49ae-920e-ab79ac9d3d99",
+    "lines": [
+      {
+        "category": "FREIGHT",
+        "estimated_bdt": 201300,
+        "actual_bdt": 200022.54,
+        "status": "OK",
+        "approved_by": null
+      },
+      {
+        "category": "PORT_TERMINAL",
+        "estimated_bdt": 9800,
+        "actual_bdt": 9737.81,
+        "status": "OK",
+        "approved_by": null
+      },
+      {
+        "category": "CUSTOMS_DUTY",
+        "estimated_bdt": 0,
+        "actual_bdt": 0,
+        "status": "OK",
+        "approved_by": null
+      },
+      {
+        "category": "TRANSPORT",
+        "estimated_bdt": 28500,
+        "actual_bdt": 28319.14,
+        "status": "OK",
+        "approved_by": null
+      },
+      {
+        "category": "WAREHOUSING",
+        "estimated_bdt": 0,
+        "actual_bdt": 0,
+        "status": "OK",
+        "approved_by": null
+      },
+      {
+        "category": "LABOR",
+        "estimated_bdt": 0,
+        "actual_bdt": 0,
+        "status": "OK",
+        "approved_by": null
+      },
+      {
+        "category": "DEMURRAGE_DETENTION",
+        "estimated_bdt": 0,
+        "actual_bdt": 0,
+        "status": "OK",
+        "approved_by": null
+      },
+      {
+        "category": "MISC",
+        "estimated_bdt": 1800,
+        "actual_bdt": 1788.58,
+        "status": "OK",
+        "approved_by": null
+      }
+    ],
+    "revenue_estimate_bdt": 284803,
+    "close_requested_by": null,
+    "close_requested_at": null
+  },
+  {
+    "job_id": "ce92379b-3815-4614-a973-619a9f255f2c",
+    "lines": [
+      {
+        "category": "FREIGHT",
+        "estimated_bdt": 115900,
+        "actual_bdt": 118810.4,
+        "status": "OK",
+        "approved_by": null
+      },
+      {
+        "category": "PORT_TERMINAL",
+        "estimated_bdt": 30300,
+        "actual_bdt": 31060.87,
+        "status": "OK",
+        "approved_by": null
+      },
+      {
+        "category": "CUSTOMS_DUTY",
+        "estimated_bdt": 1748955.72,
+        "actual_bdt": 1748955.72,
+        "status": "OK",
+        "approved_by": null
+      },
+      {
+        "category": "TRANSPORT",
+        "estimated_bdt": 28500,
+        "actual_bdt": 31920,
+        "status": "OVERRUN_PENDING_APPROVAL",
+        "approved_by": null
+      },
+      {
+        "category": "WAREHOUSING",
+        "estimated_bdt": 0,
+        "actual_bdt": 0,
+        "status": "OK",
+        "approved_by": null
+      },
+      {
+        "category": "LABOR",
+        "estimated_bdt": 0,
+        "actual_bdt": 4500,
+        "status": "OK",
+        "approved_by": null
+      },
+      {
+        "category": "DEMURRAGE_DETENTION",
+        "estimated_bdt": 0,
+        "actual_bdt": 0,
+        "status": "OK",
+        "approved_by": null
+      },
+      {
+        "category": "MISC",
+        "estimated_bdt": 1800,
+        "actual_bdt": 1845.2,
+        "status": "OK",
+        "approved_by": null
+      }
+    ],
+    "revenue_estimate_bdt": 1966464.72,
+    "close_requested_by": null,
+    "close_requested_at": null
+  },
+  {
+    "job_id": "959b3eed-777e-40dc-912d-5979ac19eda5",
+    "lines": [
+      {
+        "category": "FREIGHT",
+        "estimated_bdt": 0,
+        "actual_bdt": 0,
+        "status": "OK",
+        "approved_by": null
+      },
+      {
+        "category": "PORT_TERMINAL",
+        "estimated_bdt": 16500,
+        "actual_bdt": 17119.41,
+        "status": "OK",
+        "approved_by": null
+      },
+      {
+        "category": "CUSTOMS_DUTY",
+        "estimated_bdt": 1050521.97,
+        "actual_bdt": 1050521.97,
+        "status": "OK",
+        "approved_by": null
+      },
+      {
+        "category": "TRANSPORT",
+        "estimated_bdt": 9500,
+        "actual_bdt": 9856.63,
+        "status": "OK",
+        "approved_by": null
+      },
+      {
+        "category": "WAREHOUSING",
+        "estimated_bdt": 0,
+        "actual_bdt": 0,
+        "status": "OK",
+        "approved_by": null
+      },
+      {
+        "category": "LABOR",
+        "estimated_bdt": 0,
+        "actual_bdt": 4500,
+        "status": "OK",
+        "approved_by": null
+      },
+      {
+        "category": "DEMURRAGE_DETENTION",
+        "estimated_bdt": 0,
+        "actual_bdt": 0,
+        "status": "OK",
+        "approved_by": null
+      },
+      {
+        "category": "MISC",
+        "estimated_bdt": 1800,
+        "actual_bdt": 1867.57,
+        "status": "OK",
+        "approved_by": null
+      }
+    ],
+    "revenue_estimate_bdt": 1103541.97,
+    "close_requested_by": null,
+    "close_requested_at": null
+  },
+  {
+    "job_id": "84a64cb9-f1b1-414d-b944-6c8eecbce0e7",
+    "lines": [
+      {
+        "category": "FREIGHT",
+        "estimated_bdt": 201300,
+        "actual_bdt": 0,
+        "status": "OK",
+        "approved_by": null
+      },
+      {
+        "category": "PORT_TERMINAL",
+        "estimated_bdt": 30300,
+        "actual_bdt": 0,
+        "status": "OK",
+        "approved_by": null
+      },
+      {
+        "category": "CUSTOMS_DUTY",
+        "estimated_bdt": 3465562.99,
+        "actual_bdt": 0,
+        "status": "OK",
+        "approved_by": null
+      },
+      {
+        "category": "TRANSPORT",
+        "estimated_bdt": 28500,
+        "actual_bdt": 0,
+        "status": "OK",
+        "approved_by": null
+      },
+      {
+        "category": "WAREHOUSING",
+        "estimated_bdt": 0,
+        "actual_bdt": 0,
+        "status": "OK",
+        "approved_by": null
+      },
+      {
+        "category": "LABOR",
+        "estimated_bdt": 0,
+        "actual_bdt": 0,
+        "status": "OK",
+        "approved_by": null
+      },
+      {
+        "category": "DEMURRAGE_DETENTION",
+        "estimated_bdt": 0,
+        "actual_bdt": 0,
+        "status": "OK",
+        "approved_by": null
+      },
+      {
+        "category": "MISC",
+        "estimated_bdt": 1800,
+        "actual_bdt": 0,
+        "status": "OK",
+        "approved_by": null
+      }
+    ],
+    "revenue_estimate_bdt": 3777865.99,
+    "close_requested_by": null,
+    "close_requested_at": null
+  }
+]

@@ -1,0 +1,84 @@
+[
+  {
+    "id": "c3a9718e-d8ab-4d81-88d0-ee0c5b6ebcfd",
+    "job_id": "71933f1c-9320-4cb6-8ff9-1eac8a6f0e78",
+    "customer_id": "57cc4144-765c-462d-a084-4a52533b6e2b",
+    "csat": 4,
+    "nps": 10,
+    "root_cause": null,
+    "comment": "Good coordination on documents.",
+    "submitted_at": "2026-11-25T04:00:00.000Z",
+    "channel": "PORTAL",
+    "capa": null
+  },
+  {
+    "id": "0bcc0d41-0495-4fb6-a655-a4dd7786bd1b",
+    "job_id": "e0915124-d26c-4525-a532-fddb59fa2394",
+    "customer_id": "411065bc-ab13-46eb-bc99-b0dc92b3e973",
+    "csat": 4,
+    "nps": 8,
+    "root_cause": null,
+    "comment": "Smooth clearance, good updates.",
+    "submitted_at": "2026-11-29T04:00:00.000Z",
+    "channel": "WHATSAPP",
+    "capa": null
+  },
+  {
+    "id": "ccc681a8-7a39-4c62-b9c4-e4c8039878a2",
+    "job_id": "1d5202e8-378b-46f6-a333-1f853f726865",
+    "customer_id": "d79d4fe9-65dd-4e4e-b477-b8c938784326",
+    "csat": 2,
+    "nps": 4,
+    "root_cause": "DELAY",
+    "comment": "Clearance took 2 days longer than promised.",
+    "submitted_at": "2026-11-12T04:00:00.000Z",
+    "channel": "EMAIL",
+    "capa": {
+      "action": "Add Day-3 GD-deadline escalation for Benapole jobs.",
+      "owner_id": "5e36750d-7ff3-44fa-a33a-50b91433bbea",
+      "due": "2026-12-09",
+      "status": "OPEN"
+    }
+  },
+  {
+    "id": "307a3a58-9c51-49a7-b5c8-889148a43141",
+    "job_id": "d7220431-3f45-4499-89ec-c6922badc5df",
+    "customer_id": "e1c5f279-a054-460c-8246-df7a4cbc4860",
+    "csat": 5,
+    "nps": 10,
+    "root_cause": null,
+    "comment": "Smooth clearance, good updates.",
+    "submitted_at": "2026-11-13T04:00:00.000Z",
+    "channel": "PORTAL",
+    "capa": null
+  },
+  {
+    "id": "f7139549-9973-4213-8cf6-8245a377aa0c",
+    "job_id": "ce92379b-3815-4614-a973-619a9f255f2c",
+    "customer_id": "001addb4-6fc7-4c22-94a8-74b60ed78864",
+    "csat": 2,
+    "nps": 4,
+    "root_cause": "CARGO_DAMAGE",
+    "comment": "Damaged crates on delivery; need faster claim follow-up.",
+    "submitted_at": "2026-11-28T04:00:00.000Z",
+    "channel": "EMAIL",
+    "capa": {
+      "action": "Review lashing/loading SOP for machinery crates; brief Rahman Transport.",
+      "owner_id": "5e36750d-7ff3-44fa-a33a-50b91433bbea",
+      "due": "2026-12-09",
+      "status": "OPEN"
+    }
+  },
+  {
+    "id": "4d5ed458-9f43-4be6-b442-6a74bf2c2d96",
+    "job_id": "959b3eed-777e-40dc-912d-5979ac19eda5",
+    "customer_id": "ba497c16-d762-46be-9f34-b9e5bdeaea90",
+    "csat": 4,
+    "nps": 10,
+    "root_cause": null,
+    "comment": "Smooth clearance, good updates.",
+    "submitted_at": "2026-11-23T04:00:00.000Z",
+    "channel": "WHATSAPP",
+    "capa": null
+  }
+]

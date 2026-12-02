@@ -1,0 +1,629 @@
+[
+  {
+    "id": "9228b9a8-aa9d-401e-b90f-089103174441",
+    "name": "Arif Hossain",
+    "email": "arif.hossain@demo-logistics.example.com",
+    "title": "Head of IT & Systems",
+    "role_id": "super_admin",
+    "account_class": "INTERNAL",
+    "branch_ids": [
+      "dd4e02f8-eaa3-42cf-afac-aaa572feb8e3",
+      "b02fdefb-6bd6-4c82-b77c-1a712ae41247",
+      "01e6ad54-0f94-4063-81a9-ed751c30a662"
+    ],
+    "port_codes": [
+      "BDCGP",
+      "BDKICD"
+    ],
+    "service_lines": [
+      "FREIGHT",
+      "CNF",
+      "TRANSPORT",
+      "WAREHOUSING",
+      "BONDED_WAREHOUSING"
+    ],
+    "warehouse_ids": [],
+    "party_id": null,
+    "max_approval_amount_bdt": 0,
+    "mfa_enabled": true,
+    "status": "ACTIVE",
+    "valid_from": "2025-01-01T00:00:00.000Z",
+    "valid_until": null,
+    "last_login_at": "2026-11-30T22:00:00.000Z",
+    "demo_order": 0
+  },
+  {
+    "id": "95e76c66-e1ef-4a73-a20c-45c255c30e07",
+    "name": "Nusrat Jahan",
+    "email": "nusrat.jahan@demo-logistics.example.com",
+    "title": "Managing Director",
+    "role_id": "management",
+    "account_class": "INTERNAL",
+    "branch_ids": [
+      "dd4e02f8-eaa3-42cf-afac-aaa572feb8e3",
+      "b02fdefb-6bd6-4c82-b77c-1a712ae41247",
+      "01e6ad54-0f94-4063-81a9-ed751c30a662"
+    ],
+    "port_codes": [
+      "BDCGP",
+      "BDKICD"
+    ],
+    "service_lines": [
+      "FREIGHT",
+      "CNF",
+      "TRANSPORT",
+      "WAREHOUSING",
+      "BONDED_WAREHOUSING"
+    ],
+    "warehouse_ids": [],
+    "party_id": null,
+    "max_approval_amount_bdt": 50000000,
+    "mfa_enabled": true,
+    "status": "ACTIVE",
+    "valid_from": "2025-01-01T00:00:00.000Z",
+    "valid_until": null,
+    "last_login_at": "2026-12-01T02:00:00.000Z",
+    "demo_order": 1
+  },
+  {
+    "id": "015c207f-bb0d-4f97-83c0-b3fb4a53dd1f",
+    "name": "Kamal Uddin",
+    "email": "kamal.uddin@demo-logistics.example.com",
+    "title": "Branch Manager, Chattogram",
+    "role_id": "branch_manager",
+    "account_class": "INTERNAL",
+    "branch_ids": [
+      "b02fdefb-6bd6-4c82-b77c-1a712ae41247"
+    ],
+    "port_codes": [
+      "BDCGP",
+      "BDKICD"
+    ],
+    "service_lines": [
+      "FREIGHT",
+      "CNF",
+      "TRANSPORT",
+      "WAREHOUSING",
+      "BONDED_WAREHOUSING"
+    ],
+    "warehouse_ids": [],
+    "party_id": null,
+    "max_approval_amount_bdt": 2000000,
+    "mfa_enabled": true,
+    "status": "ACTIVE",
+    "valid_from": "2025-01-01T00:00:00.000Z",
+    "valid_until": null,
+    "last_login_at": "2026-11-29T00:00:00.000Z",
+    "demo_order": 2
+  },
+  {
+    "id": "953f32db-8050-4d76-90a1-56518bc232a4",
+    "name": "Tania Akter",
+    "email": "tania.akter@demo-logistics.example.com",
+    "title": "Key Account Manager",
+    "role_id": "sales_cs",
+    "account_class": "INTERNAL",
+    "branch_ids": [
+      "b02fdefb-6bd6-4c82-b77c-1a712ae41247",
+      "dd4e02f8-eaa3-42cf-afac-aaa572feb8e3"
+    ],
+    "port_codes": [
+      "BDCGP",
+      "BDKICD"
+    ],
+    "service_lines": [
+      "FREIGHT",
+      "CNF",
+      "TRANSPORT",
+      "WAREHOUSING",
+      "BONDED_WAREHOUSING"
+    ],
+    "warehouse_ids": [],
+    "party_id": null,
+    "max_approval_amount_bdt": 0,
+    "mfa_enabled": false,
+    "status": "ACTIVE",
+    "valid_from": "2025-01-01T00:00:00.000Z",
+    "valid_until": null,
+    "last_login_at": "2026-12-01T02:00:00.000Z",
+    "demo_order": 3
+  },
+  {
+    "id": "0fd245f2-2532-4361-bed1-e454d5af79b0",
+    "name": "Rafiq Islam",
+    "email": "rafiq.islam@demo-logistics.example.com",
+    "title": "Pricing Specialist",
+    "role_id": "pricing",
+    "account_class": "INTERNAL",
+    "branch_ids": [
+      "b02fdefb-6bd6-4c82-b77c-1a712ae41247",
+      "dd4e02f8-eaa3-42cf-afac-aaa572feb8e3",
+      "01e6ad54-0f94-4063-81a9-ed751c30a662"
+    ],
+    "port_codes": [
+      "BDCGP",
+      "BDKICD"
+    ],
+    "service_lines": [
+      "FREIGHT",
+      "CNF",
+      "TRANSPORT",
+      "WAREHOUSING",
+      "BONDED_WAREHOUSING"
+    ],
+    "warehouse_ids": [],
+    "party_id": null,
+    "max_approval_amount_bdt": 0,
+    "mfa_enabled": false,
+    "status": "ACTIVE",
+    "valid_from": "2025-01-01T00:00:00.000Z",
+    "valid_until": null,
+    "last_login_at": "2026-12-02T02:00:00.000Z",
+    "demo_order": 4
+  },
+  {
+    "id": "5e36750d-7ff3-44fa-a33a-50b91433bbea",
+    "name": "Sabbir Ahmed",
+    "email": "sabbir.ahmed@demo-logistics.example.com",
+    "title": "Operations Officer",
+    "role_id": "operations",
+    "account_class": "INTERNAL",
+    "branch_ids": [
+      "b02fdefb-6bd6-4c82-b77c-1a712ae41247"
+    ],
+    "port_codes": [
+      "BDCGP",
+      "BDKICD"
+    ],
+    "service_lines": [
+      "FREIGHT",
+      "CNF",
+      "TRANSPORT",
+      "WAREHOUSING",
+      "BONDED_WAREHOUSING"
+    ],
+    "warehouse_ids": [],
+    "party_id": null,
+    "max_approval_amount_bdt": 0,
+    "mfa_enabled": false,
+    "status": "ACTIVE",
+    "valid_from": "2025-01-01T00:00:00.000Z",
+    "valid_until": null,
+    "last_login_at": "2026-11-30T02:00:00.000Z",
+    "demo_order": 5
+  },
+  {
+    "id": "4a9afa04-8915-4547-9536-342d0b6c877e",
+    "name": "Farhana Rahman",
+    "email": "farhana.rahman@demo-logistics.example.com",
+    "title": "Documentation Lead",
+    "role_id": "doc_compliance",
+    "account_class": "INTERNAL",
+    "branch_ids": [
+      "b02fdefb-6bd6-4c82-b77c-1a712ae41247",
+      "dd4e02f8-eaa3-42cf-afac-aaa572feb8e3"
+    ],
+    "port_codes": [
+      "BDCGP",
+      "BDKICD"
+    ],
+    "service_lines": [
+      "FREIGHT",
+      "CNF",
+      "TRANSPORT",
+      "WAREHOUSING",
+      "BONDED_WAREHOUSING"
+    ],
+    "warehouse_ids": [],
+    "party_id": null,
+    "max_approval_amount_bdt": 0,
+    "mfa_enabled": false,
+    "status": "ACTIVE",
+    "valid_from": "2025-01-01T00:00:00.000Z",
+    "valid_until": null,
+    "last_login_at": "2026-12-01T03:00:00.000Z",
+    "demo_order": 6
+  },
+  {
+    "id": "d4cc5882-36b0-4413-8828-f523be21ebdb",
+    "name": "Imran Chowdhury",
+    "email": "imran.chowdhury@demo-logistics.example.com",
+    "title": "Freight Coordinator",
+    "role_id": "freight_coord",
+    "account_class": "INTERNAL",
+    "branch_ids": [
+      "b02fdefb-6bd6-4c82-b77c-1a712ae41247",
+      "dd4e02f8-eaa3-42cf-afac-aaa572feb8e3"
+    ],
+    "port_codes": [
+      "BDCGP",
+      "BDKICD"
+    ],
+    "service_lines": [
+      "FREIGHT",
+      "CNF",
+      "TRANSPORT",
+      "WAREHOUSING",
+      "BONDED_WAREHOUSING"
+    ],
+    "warehouse_ids": [],
+    "party_id": null,
+    "max_approval_amount_bdt": 0,
+    "mfa_enabled": false,
+    "status": "ACTIVE",
+    "valid_from": "2025-01-01T00:00:00.000Z",
+    "valid_until": null,
+    "last_login_at": "2026-11-30T22:00:00.000Z",
+    "demo_order": 7
+  },
+  {
+    "id": "9dc49fdb-16b6-4af2-8cd5-0de097857068",
+    "name": "Mizanur Rahman",
+    "email": "mizanur.rahman@demo-logistics.example.com",
+    "title": "Licensed C&F Agent (Chattogram)",
+    "role_id": "cnf_agent",
+    "account_class": "INTERNAL",
+    "branch_ids": [
+      "b02fdefb-6bd6-4c82-b77c-1a712ae41247"
+    ],
+    "port_codes": [
+      "BDCGP",
+      "BDKICD"
+    ],
+    "service_lines": [
+      "FREIGHT",
+      "CNF",
+      "TRANSPORT",
+      "WAREHOUSING",
+      "BONDED_WAREHOUSING"
+    ],
+    "warehouse_ids": [],
+    "party_id": null,
+    "max_approval_amount_bdt": 0,
+    "mfa_enabled": true,
+    "status": "ACTIVE",
+    "valid_from": "2025-01-01T00:00:00.000Z",
+    "valid_until": null,
+    "last_login_at": "2026-12-02T03:00:00.000Z",
+    "demo_order": 8
+  },
+  {
+    "id": "871fc276-8983-4b88-bf52-610bee5bdca5",
+    "name": "Jahid Hasan",
+    "email": "jahid.hasan@demo-logistics.example.com",
+    "title": "Port Liaison Officer",
+    "role_id": "port_liaison",
+    "account_class": "INTERNAL",
+    "branch_ids": [
+      "b02fdefb-6bd6-4c82-b77c-1a712ae41247"
+    ],
+    "port_codes": [
+      "BDCGP",
+      "BDKICD"
+    ],
+    "service_lines": [
+      "FREIGHT",
+      "CNF",
+      "TRANSPORT",
+      "WAREHOUSING",
+      "BONDED_WAREHOUSING"
+    ],
+    "warehouse_ids": [],
+    "party_id": null,
+    "max_approval_amount_bdt": 0,
+    "mfa_enabled": false,
+    "status": "ACTIVE",
+    "valid_from": "2025-01-01T00:00:00.000Z",
+    "valid_until": null,
+    "last_login_at": "2026-11-30T22:00:00.000Z",
+    "demo_order": 9
+  },
+  {
+    "id": "77007fa1-79be-4596-9693-620b1fa15000",
+    "name": "Shahidul Alam",
+    "email": "shahidul.alam@demo-logistics.example.com",
+    "title": "Transport Manager",
+    "role_id": "transport_mgr",
+    "account_class": "INTERNAL",
+    "branch_ids": [
+      "b02fdefb-6bd6-4c82-b77c-1a712ae41247",
+      "dd4e02f8-eaa3-42cf-afac-aaa572feb8e3"
+    ],
+    "port_codes": [
+      "BDCGP",
+      "BDKICD"
+    ],
+    "service_lines": [
+      "FREIGHT",
+      "CNF",
+      "TRANSPORT",
+      "WAREHOUSING",
+      "BONDED_WAREHOUSING"
+    ],
+    "warehouse_ids": [],
+    "party_id": null,
+    "max_approval_amount_bdt": 0,
+    "mfa_enabled": false,
+    "status": "ACTIVE",
+    "valid_from": "2025-01-01T00:00:00.000Z",
+    "valid_until": null,
+    "last_login_at": "2026-12-02T02:00:00.000Z",
+    "demo_order": 10
+  },
+  {
+    "id": "1afc0189-3375-4eda-83a4-0cc893e8283c",
+    "name": "Abdul Karim",
+    "email": "abdul.karim@demo-logistics.example.com",
+    "title": "Driver — Prime Mover",
+    "role_id": "driver",
+    "account_class": "INTERNAL",
+    "branch_ids": [
+      "b02fdefb-6bd6-4c82-b77c-1a712ae41247"
+    ],
+    "port_codes": [
+      "BDCGP",
+      "BDKICD"
+    ],
+    "service_lines": [
+      "FREIGHT",
+      "CNF",
+      "TRANSPORT",
+      "WAREHOUSING",
+      "BONDED_WAREHOUSING"
+    ],
+    "warehouse_ids": [],
+    "party_id": null,
+    "max_approval_amount_bdt": 0,
+    "mfa_enabled": false,
+    "status": "ACTIVE",
+    "valid_from": "2025-01-01T00:00:00.000Z",
+    "valid_until": null,
+    "last_login_at": "2026-12-02T01:00:00.000Z",
+    "demo_order": 11
+  },
+  {
+    "id": "8cb71500-2bc5-440c-b891-0e17bfad2b77",
+    "name": "Rumana Begum",
+    "email": "rumana.begum@demo-logistics.example.com",
+    "title": "Warehouse Manager",
+    "role_id": "warehouse_mgr",
+    "account_class": "INTERNAL",
+    "branch_ids": [
+      "b02fdefb-6bd6-4c82-b77c-1a712ae41247"
+    ],
+    "port_codes": [
+      "BDCGP",
+      "BDKICD"
+    ],
+    "service_lines": [
+      "FREIGHT",
+      "CNF",
+      "TRANSPORT",
+      "WAREHOUSING",
+      "BONDED_WAREHOUSING"
+    ],
+    "warehouse_ids": [
+      "eb9cae3e-b0b0-411e-a45b-45d2d3a8eafd",
+      "24b84324-f422-47fb-a3f5-eb1084abfc9a",
+      "9502ea42-f32a-42bd-8f48-59df727cd10d"
+    ],
+    "party_id": null,
+    "max_approval_amount_bdt": 0,
+    "mfa_enabled": false,
+    "status": "ACTIVE",
+    "valid_from": "2025-01-01T00:00:00.000Z",
+    "valid_until": null,
+    "last_login_at": "2026-12-02T03:00:00.000Z",
+    "demo_order": 12
+  },
+  {
+    "id": "fa71d367-3b13-46fe-97bc-ea1017d2559d",
+    "name": "Mahmudul Hasan",
+    "email": "mahmudul.hasan@demo-logistics.example.com",
+    "title": "Senior Accounts Officer",
+    "role_id": "accounts",
+    "account_class": "INTERNAL",
+    "branch_ids": [
+      "b02fdefb-6bd6-4c82-b77c-1a712ae41247",
+      "dd4e02f8-eaa3-42cf-afac-aaa572feb8e3",
+      "01e6ad54-0f94-4063-81a9-ed751c30a662"
+    ],
+    "port_codes": [
+      "BDCGP",
+      "BDKICD"
+    ],
+    "service_lines": [
+      "FREIGHT",
+      "CNF",
+      "TRANSPORT",
+      "WAREHOUSING",
+      "BONDED_WAREHOUSING"
+    ],
+    "warehouse_ids": [],
+    "party_id": null,
+    "max_approval_amount_bdt": 500000,
+    "mfa_enabled": true,
+    "status": "ACTIVE",
+    "valid_from": "2025-01-01T00:00:00.000Z",
+    "valid_until": null,
+    "last_login_at": "2026-11-28T22:00:00.000Z",
+    "demo_order": 13
+  },
+  {
+    "id": "da38f02c-f07a-45d3-9914-3eee7c0cc8b8",
+    "name": "Shirin Sultana",
+    "email": "shirin.sultana@demo-logistics.example.com",
+    "title": "Finance Controller",
+    "role_id": "finance_controller",
+    "account_class": "INTERNAL",
+    "branch_ids": [
+      "dd4e02f8-eaa3-42cf-afac-aaa572feb8e3",
+      "b02fdefb-6bd6-4c82-b77c-1a712ae41247",
+      "01e6ad54-0f94-4063-81a9-ed751c30a662"
+    ],
+    "port_codes": [
+      "BDCGP",
+      "BDKICD"
+    ],
+    "service_lines": [
+      "FREIGHT",
+      "CNF",
+      "TRANSPORT",
+      "WAREHOUSING",
+      "BONDED_WAREHOUSING"
+    ],
+    "warehouse_ids": [],
+    "party_id": null,
+    "max_approval_amount_bdt": 25000000,
+    "mfa_enabled": true,
+    "status": "ACTIVE",
+    "valid_from": "2025-01-01T00:00:00.000Z",
+    "valid_until": null,
+    "last_login_at": "2026-11-29T02:00:00.000Z",
+    "demo_order": 14
+  },
+  {
+    "id": "9072f5c6-4fb1-4af1-b10e-64cdae994a13",
+    "name": "Laila Arjumand",
+    "email": "laila.arjumand@demo-logistics.example.com",
+    "title": "HR & Payroll Officer",
+    "role_id": "hr_payroll",
+    "account_class": "INTERNAL",
+    "branch_ids": [
+      "dd4e02f8-eaa3-42cf-afac-aaa572feb8e3",
+      "b02fdefb-6bd6-4c82-b77c-1a712ae41247",
+      "01e6ad54-0f94-4063-81a9-ed751c30a662"
+    ],
+    "port_codes": [
+      "BDCGP",
+      "BDKICD"
+    ],
+    "service_lines": [
+      "FREIGHT",
+      "CNF",
+      "TRANSPORT",
+      "WAREHOUSING",
+      "BONDED_WAREHOUSING"
+    ],
+    "warehouse_ids": [],
+    "party_id": null,
+    "max_approval_amount_bdt": 0,
+    "mfa_enabled": true,
+    "status": "ACTIVE",
+    "valid_from": "2025-01-01T00:00:00.000Z",
+    "valid_until": null,
+    "last_login_at": "2026-11-29T22:00:00.000Z",
+    "demo_order": 15
+  },
+  {
+    "id": "12af67c2-8639-4a32-87f9-da763cb3b503",
+    "name": "Zahid Khan",
+    "email": "zahid.khan@demo-logistics.example.com",
+    "title": "Internal Auditor",
+    "role_id": "auditor",
+    "account_class": "INTERNAL",
+    "branch_ids": [
+      "dd4e02f8-eaa3-42cf-afac-aaa572feb8e3",
+      "b02fdefb-6bd6-4c82-b77c-1a712ae41247",
+      "01e6ad54-0f94-4063-81a9-ed751c30a662"
+    ],
+    "port_codes": [
+      "BDCGP",
+      "BDKICD"
+    ],
+    "service_lines": [
+      "FREIGHT",
+      "CNF",
+      "TRANSPORT",
+      "WAREHOUSING",
+      "BONDED_WAREHOUSING"
+    ],
+    "warehouse_ids": [],
+    "party_id": null,
+    "max_approval_amount_bdt": 0,
+    "mfa_enabled": true,
+    "status": "ACTIVE",
+    "valid_from": "2025-01-01T00:00:00.000Z",
+    "valid_until": null,
+    "last_login_at": "2026-11-29T23:00:00.000Z",
+    "demo_order": 16
+  },
+  {
+    "id": "b59c54e3-a290-4ccc-9ed8-675eef117dfa",
+    "name": "Habibur Rahman",
+    "email": "habibur.rahman@demo-logistics.example.com",
+    "title": "Import Manager, Shapla Consumer Goods",
+    "role_id": "portal_customer",
+    "account_class": "PORTAL",
+    "branch_ids": [],
+    "port_codes": [],
+    "service_lines": [
+      "FREIGHT",
+      "CNF",
+      "TRANSPORT",
+      "WAREHOUSING",
+      "BONDED_WAREHOUSING"
+    ],
+    "warehouse_ids": [],
+    "party_id": "411065bc-ab13-46eb-bc99-b0dc92b3e973",
+    "max_approval_amount_bdt": 0,
+    "mfa_enabled": false,
+    "status": "ACTIVE",
+    "valid_from": "2025-01-01T00:00:00.000Z",
+    "valid_until": null,
+    "last_login_at": "2026-12-01T00:00:00.000Z",
+    "demo_order": 17
+  },
+  {
+    "id": "a9b6f11b-6f4c-4518-9bda-8f7a80edfaae",
+    "name": "Li Wei",
+    "email": "li.wei@demo-logistics.example.com",
+    "title": "Ops Supervisor, Eastlink Logistics",
+    "role_id": "portal_agent",
+    "account_class": "PORTAL",
+    "branch_ids": [],
+    "port_codes": [],
+    "service_lines": [
+      "FREIGHT",
+      "CNF",
+      "TRANSPORT",
+      "WAREHOUSING",
+      "BONDED_WAREHOUSING"
+    ],
+    "warehouse_ids": [],
+    "party_id": "5940e4e9-1707-4725-bd33-33c2bb5ac47b",
+    "max_approval_amount_bdt": 0,
+    "mfa_enabled": false,
+    "status": "ACTIVE",
+    "valid_from": "2025-01-01T00:00:00.000Z",
+    "valid_until": null,
+    "last_login_at": "2026-11-30T22:00:00.000Z",
+    "demo_order": 18
+  },
+  {
+    "id": "b719bc91-cae5-4313-a577-ba44e0cff3ee",
+    "name": "Motaleb Mia",
+    "email": "motaleb.mia@demo-logistics.example.com",
+    "title": "Proprietor, Rahman Transport Agency",
+    "role_id": "portal_vendor",
+    "account_class": "PORTAL",
+    "branch_ids": [],
+    "port_codes": [],
+    "service_lines": [
+      "FREIGHT",
+      "CNF",
+      "TRANSPORT",
+      "WAREHOUSING",
+      "BONDED_WAREHOUSING"
+    ],
+    "warehouse_ids": [],
+    "party_id": "a75fd2ca-ca09-40ce-90f4-2b6895137076",
+    "max_approval_amount_bdt": 0,
+    "mfa_enabled": false,
+    "status": "ACTIVE",
+    "valid_from": "2025-01-01T00:00:00.000Z",
+    "valid_until": null,
+    "last_login_at": "2026-11-30T20:00:00.000Z",
+    "demo_order": 19
+  }
+]

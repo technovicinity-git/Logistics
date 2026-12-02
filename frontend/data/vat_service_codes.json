@@ -1,0 +1,42 @@
+[
+  {
+    "code": "S015.10",
+    "description": "Freight forwarders",
+    "vat_rate": 15,
+    "vds_applicable": true,
+    "valid_from": "2026-07-01",
+    "valid_to": null
+  },
+  {
+    "code": "S015.20",
+    "description": "C&F agency",
+    "vat_rate": 15,
+    "vds_applicable": true,
+    "valid_from": "2026-07-01",
+    "valid_to": null
+  },
+  {
+    "code": "S048.00",
+    "description": "Transport contractors",
+    "vat_rate": 15,
+    "vds_applicable": true,
+    "valid_from": "2026-07-01",
+    "valid_to": null
+  },
+  {
+    "code": "S005.20",
+    "description": "Port services",
+    "vat_rate": 15,
+    "vds_applicable": false,
+    "valid_from": "2026-07-01",
+    "valid_to": null
+  },
+  {
+    "code": "WH-STOR",
+    "description": "Storage / warehousing (configure NBR code)",
+    "vat_rate": 15,
+    "vds_applicable": true,
+    "valid_from": "2026-07-01",
+    "valid_to": null
+  }
+]

@@ -1,0 +1,29 @@
+[
+  {
+    "id": "dd4e02f8-eaa3-42cf-afac-aaa572feb8e3",
+    "code": "DHK",
+    "name": "Dhaka Head Office",
+    "city": "Dhaka",
+    "address": "House 14, Road 7, Motijheel C/A, Dhaka 1000",
+    "bin_no": "000123456-0101",
+    "mushak_prefix": "DHK"
+  },
+  {
+    "id": "b02fdefb-6bd6-4c82-b77c-1a712ae41247",
+    "code": "CTG",
+    "name": "Chattogram Branch",
+    "city": "Chattogram",
+    "address": "Level 5, Agrabad Commercial Area, Chattogram 4100",
+    "bin_no": "000123456-0202",
+    "mushak_prefix": "CTG"
+  },
+  {
+    "id": "01e6ad54-0f94-4063-81a9-ed751c30a662",
+    "code": "BNP",
+    "name": "Benapole Branch",
+    "city": "Jashore",
+    "address": "Port Road, Benapole, Jashore 7431",
+    "bin_no": "000123456-0303",
+    "mushak_prefix": "BNP"
+  }
+]

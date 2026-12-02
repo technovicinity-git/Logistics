@@ -1,0 +1,92 @@
+[
+  {
+    "carrier_id": "59815839-a8c9-4825-936f-385857d69ecd",
+    "carrier": "Bay Ocean Lines",
+    "dry_free_days": 4,
+    "reefer_free_days": 2,
+    "basis": "calendar days from discharge until empty return (EIR)",
+    "slabs": [
+      {
+        "from_day": 1,
+        "to_day": 5,
+        "usd_20": 15,
+        "usd_40": 30
+      },
+      {
+        "from_day": 6,
+        "to_day": 10,
+        "usd_20": 30,
+        "usd_40": 60
+      },
+      {
+        "from_day": 11,
+        "to_day": null,
+        "usd_20": 50,
+        "usd_40": 100
+      }
+    ],
+    "reefer_multiplier": 2.5,
+    "valid_from": "2026-07-01",
+    "valid_to": "2027-06-30"
+  },
+  {
+    "carrier_id": "4a1488e5-98a9-4fd7-8979-2cca70f8c1a3",
+    "carrier": "Indus Container Line",
+    "dry_free_days": 4,
+    "reefer_free_days": 2,
+    "basis": "calendar days from discharge until empty return (EIR)",
+    "slabs": [
+      {
+        "from_day": 1,
+        "to_day": 5,
+        "usd_20": 17,
+        "usd_40": 34
+      },
+      {
+        "from_day": 6,
+        "to_day": 10,
+        "usd_20": 32,
+        "usd_40": 64
+      },
+      {
+        "from_day": 11,
+        "to_day": null,
+        "usd_20": 50,
+        "usd_40": 100
+      }
+    ],
+    "reefer_multiplier": 2.5,
+    "valid_from": "2026-07-01",
+    "valid_to": "2027-06-30"
+  },
+  {
+    "carrier_id": "55e5fa42-1214-4d84-afab-eb7dbb2cc8bd",
+    "carrier": "Orient Star Shipping",
+    "dry_free_days": 4,
+    "reefer_free_days": 2,
+    "basis": "calendar days from discharge until empty return (EIR)",
+    "slabs": [
+      {
+        "from_day": 1,
+        "to_day": 5,
+        "usd_20": 19,
+        "usd_40": 38
+      },
+      {
+        "from_day": 6,
+        "to_day": 10,
+        "usd_20": 34,
+        "usd_40": 68
+      },
+      {
+        "from_day": 11,
+        "to_day": null,
+        "usd_20": 50,
+        "usd_40": 100
+      }
+    ],
+    "reefer_multiplier": 2.5,
+    "valid_from": "2026-07-01",
+    "valid_to": "2027-06-30"
+  }
+]
