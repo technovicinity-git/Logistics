@@ -13,6 +13,7 @@ import { fmtDate, fmtDateTime, MODE_LABEL, num, labelize } from "@/lib/format"
 import { Guard, Can, useSession } from "@/components/erp/session"
 import { PageHeader, Section, KV, StatusBadge, Mono, Money, EmptyState, Callout, RowLink } from "@/components/erp/ui"
 import { CreditGatePanel } from "@/components/erp/crm-bits"
+import { LeadBanner } from "@/components/erp/customer-dialog"
 import { WithParams } from "@/components/erp/params"
 import { useRun } from "@/components/erp/actions"
 import { Button } from "@/components/ui/button"
@@ -99,7 +100,7 @@ function Quote({ id }: { id: string }) {
                 <Button variant="outline" onClick={() => run((p) => markQuotation(q.id, "LOST", "", p), "Marked lost")}>
                   <ThumbsDownIcon /> Lost
                 </Button>
-                <Button onClick={() => setWonOpen(true)}>
+                <Button disabled={!q.customer_id} title={q.customer_id ? undefined : "Create the customer from the lead first"} onClick={() => setWonOpen(true)}>
                   <TrophyIcon /> Mark won
                 </Button>
               </Can>
@@ -120,7 +121,12 @@ function Quote({ id }: { id: string }) {
         }
       />
 
-      {status === "BLOCKED" && live && (
+      {!q.customer_id && q.status !== "LOST" && q.status !== "EXPIRED" && (
+        <Can cap="crm.customer.create">
+          <LeadBanner inquiryId={inq.id} leadName={inq.lead_name ?? "Lead"} branchId={inq.branch_id} />
+        </Can>
+      )}
+      {status === "BLOCKED" && live && q.customer_id && (
         <div className="no-print mb-4">
           <Callout tone="critical" title="Job opening blocked by the Credit & KYC gate">
             The quote can be won, but no job opens until a Finance Controller approves a documented credit override (SOD-02). The person who raised the quote can’t approve it.

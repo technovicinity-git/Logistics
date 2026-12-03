@@ -48,6 +48,7 @@ Sources:
 | Data | Creates | Edits / moves it forward | Approves |
 |---|---|---|---|
 | Inquiry | Sales & CS; customer through the portal | — | — |
+| Customer | Sales & CS (Customers → New customer, or **Create customer** on a lead's inquiry or quotation) | Sales & CS: contact, KYC and credit terms (Edit customer); link a lead to an existing customer | — |
 | Cost sheet | Pricing | Pricing: sell prices, only while Draft or Rejected | Margin below 12%: Branch Manager or Management (SOD-01) |
 | Quotation | Sales & CS, Pricing | Sales & CS: send; mark won (needs a work order number) or lost | Credit & KYC gate blocked: Finance Controller override (SOD-02) |
 | Customer feedback | Customer through the portal | Sales & CS: assign and close corrective actions (7-day deadline) | — |
@@ -126,7 +127,7 @@ Sources:
 
 ## Known gaps
 
-1. **Some records have no create screen.** Customers, users, rate cards, vehicles, bookings, warehouse receipts and payroll runs exist only in the demo data. These permissions are defined but not used by any screen or action yet:
+1. **Some records have no create screen.** Users, rate cards, vehicles, bookings, warehouse receipts and payroll runs exist only in the demo data. These permissions are defined but not used by any screen or action yet:
    - `crm.rate_card.edit`
    - `jobs.job.reassign`
    - `freight.arrival.manage`

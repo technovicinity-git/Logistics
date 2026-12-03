@@ -1,12 +1,16 @@
 "use client"
 
-import { useMemo } from "react"
+import { useMemo, useState } from "react"
+import { useRouter } from "next/navigation"
+import { PlusIcon } from "lucide-react"
 import { useDB } from "@/lib/store"
 import { useIndex } from "@/lib/lookups"
 import { creditGate } from "@/lib/crm"
 import { outstanding } from "@/lib/kpi"
 
-import { Guard, useSession } from "@/components/erp/session"
+import { Guard, useSession, Can } from "@/components/erp/session"
+import { CustomerDialog } from "@/components/erp/customer-dialog"
+import { Button } from "@/components/ui/button"
 import { PageHeader, StatusBadge, Mono, Money, Bar, Stat } from "@/components/erp/ui"
 import { DataTable, opts, type Column } from "@/components/erp/data-table"
 import { labelize } from "@/lib/format"
@@ -23,6 +27,8 @@ function Customers() {
   const db = useDB()
   const ix = useIndex()
   const { perms } = useSession()
+  const router = useRouter()
+  const [open, setOpen] = useState(false)
   const rows = useMemo(() => {
     return db.parties
       .filter((p) => p.type === "CUSTOMER" && perms!.user.branch_ids.includes(p.branch_id))
@@ -58,7 +64,17 @@ function Customers() {
 
   return (
     <>
-      <PageHeader eyebrow="M1 · CRM" title="Customers" description="Customer master with KYC (BIN, TIN, trade licence, IRC/ERC), credit limits and live exposure against the Credit & KYC gate (FR-CRM-007)." />
+      <PageHeader
+        eyebrow="M1 · CRM"
+        title="Customers"
+        description="Customer master with KYC (BIN, TIN, trade licence, IRC/ERC), credit limits and live exposure against the Credit & KYC gate (FR-CRM-007)."
+        actions={
+          <Can cap="crm.customer.create">
+            <Button onClick={() => setOpen(true)}><PlusIcon /> New customer</Button>
+          </Can>
+        }
+      />
+      <CustomerDialog open={open} onOpenChange={setOpen} mode={{ kind: "create", branchId: perms?.user.branch_ids[0] }} onSaved={(id) => router.push(`/crm/customers/${id}`)} />
       <div className="mb-4 grid grid-cols-2 gap-3 md:grid-cols-4">
         <Stat label="Customers" value={rows.length} />
         <Stat label="Gate blocked" value={rows.filter((r) => !r.gate.ok).length} tone="critical" />

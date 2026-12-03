@@ -130,6 +130,7 @@ export function overrideCredit(id: string, p: EffectivePermissions) {
   const q = getDB().quotations.find((x) => x.id === id)!
   const err = needCap(p, "crm.credit.approve_override") ?? sod("SOD-02", p, q.created_by)
   if (err) return err
+  if (!q.customer_id) return problem(409, "Lead has no customer account", "A credit override needs a customer on file. Create the customer from the lead first.", "CUSTOMER_REQUIRED")
   mutate((d) => {
     d.quotations.find((x) => x.id === id)!.credit_gate = "OVERRIDDEN"
   }, { actor_id: p.user.id, action: "CRM.CREDIT.OVERRIDE", entity: "crm.quotations", entity_ref: q.qt_no, before: { credit_gate: "BLOCKED" }, after: { credit_gate: "OVERRIDDEN" }, reason_code: "SOD-02" })

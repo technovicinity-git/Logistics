@@ -159,6 +159,7 @@
       "crm.inquiry.view",
       "crm.inquiry.create",
       "crm.customer.view",
+      "crm.customer.create",
       "crm.quotation.view",
       "crm.quotation.create",
       "crm.quotation.send",

@@ -9,7 +9,7 @@ import { computeDuty, resolveRates, tariffOn } from "./duty"
 import { outstanding } from "./kpi"
 import { DEMO_NOW } from "./clock"
 import type { EffectivePermissions } from "./rbac"
-import type { CostLine, Inquiry, Job, JobDocument, Mode } from "./types"
+import type { CostLine, ImporterClass, Inquiry, Job, JobDocument, Mode, Party } from "./types"
 import type { Problem } from "./workflow"
 
 const problem = (status: number, title: string, detail: string, code: string): Problem => ({ status, title, detail, code })
@@ -194,6 +194,7 @@ export function markQuotation(id: string, outcome: "WON" | "LOST", workOrder: st
   const db = getDB()
   const q = db.quotations.find((x) => x.id === id)!
   if (outcome === "WON") {
+    if (!q.customer_id) return problem(409, "Lead has no customer account", "Create the customer (or link the lead to an existing one) before marking the quote won: a job needs a customer with KYC and credit terms.", "CUSTOMER_REQUIRED")
     if (workOrder.trim().length < 3) return problem(422, "Work order required", "Upload/enter the signed Service Agreement / Work Order number (FR-CRM-008).", "VALIDATION")
     if (q.credit_gate === "BLOCKED") return problem(409, "Credit & KYC gate blocked", "Job opening is blocked until the Finance Controller approves a credit override (SOD-02).", "CREDIT_GATE_BLOCKED")
   }
@@ -229,7 +230,8 @@ export function convertToJob(quotationId: string, p: EffectivePermissions) {
   if (db.jobs.some((j) => j.quotation_id === q.id)) return { error: problem(409, "Already converted", "A job already exists for this quotation (idempotent).", "IDEMPOTENCY_CONFLICT"), id: null }
   const inq = db.inquiries.find((i) => i.id === q.inquiry_id)!
   const cs = db.cost_sheets.find((c) => c.id === q.cost_sheet_id)!
-  const cust = db.parties.find((c) => c.id === inq.customer_id)!
+  const cust = db.parties.find((c) => c.id === inq.customer_id)
+  if (!cust) return { error: problem(409, "Lead has no customer account", "Create the customer (or link the lead to an existing one) before opening a job.", "CUSTOMER_REQUIRED"), id: null }
   const branch = reference.branches.find((b) => b.id === inq.branch_id)!
   const dirCode = inq.direction === "IMPORT" ? "IMP" : "EXP"
   // Collision-free sequential number (row-locked counter server-side; DATA-005)
@@ -263,4 +265,118 @@ export function convertToJob(quotationId: string, p: EffectivePermissions) {
     }
   }, { actor_id: p.user.id, action: "JOB.CREATE_FROM_QUOTATION", entity: "jobs.shipment_jobs", entity_ref: job_no, after: { quotation: q.qt_no, baseline: cs.cs_no } })
   return { error: null, id }
+}
+
+/* ---------------- customer master (FR-CRM-001) and lead conversion ---------------- */
+
+export const IMPORTER_CLASSES: ImporterClass[] = ["COMMERCIAL", "MANUFACTURER", "BONDED_EOU", "FTZ", "SRO_EXEMPT"]
+const BIN_RE = /^\d{9}-\d{4}$/
+const TIN_RE = /^\d{12}$/
+
+export interface CustomerInput {
+  name: string; branch_id: string; contact_person: string; phone: string; email: string; address: string
+  bin_no: string; tin_no: string; irc_no: string; erc_no: string; trade_licence_no: string; trade_licence_expiry: string
+  importer_class: ImporterClass; bonded: boolean; aeo_status: boolean
+  credit_limit_bdt: number; payment_terms_days: number; aging_stop_days: number; tier: "A" | "B" | "C"; credit_risk_notes: string
+}
+
+function customerErrors(x: CustomerInput, db: DB, selfId: string | null) {
+  const name = x.name.trim()
+  if (name.length < 3) return "Enter the registered company name."
+  if (!x.phone.trim() || !x.address.trim()) return "Phone and address are required."
+  if (x.email && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(x.email.trim())) return "Email doesn’t look right."
+  if (x.bin_no && !BIN_RE.test(x.bin_no.trim())) return "BIN must look like 000123456-0101 (9 digits, dash, 4 digits)."
+  if (x.tin_no && !TIN_RE.test(x.tin_no.trim())) return "TIN must be 12 digits."
+  if (!(x.credit_limit_bdt >= 0) || !(x.payment_terms_days >= 0)) return "Credit limit and payment terms can’t be negative."
+  if (!(x.aging_stop_days >= x.payment_terms_days)) return "The ageing stop must be at least the payment terms."
+  const others = db.parties.filter((p) => p.id !== selfId)
+  if (others.some((p) => p.name.trim().toLowerCase() === name.toLowerCase())) return `${name} is already on file.`
+  if (x.bin_no && others.some((p) => p.bin_no === x.bin_no.trim())) return "Another party already uses this BIN."
+  return null
+}
+
+const orNull = (s: string) => (s.trim() ? s.trim() : null)
+
+/** Point a lead's inquiry and its open quotations at a customer, re-running the Credit & KYC gate. */
+function linkLead(d: DB, inquiryId: string, customerId: string) {
+  const inq = d.inquiries.find((i) => i.id === inquiryId)!
+  inq.customer_id = customerId
+  inq.lead_name = null
+  for (const q of d.quotations.filter((x) => x.inquiry_id === inquiryId)) {
+    q.customer_id = customerId
+    if (q.credit_gate === "OVERRIDDEN" || q.status === "WON" || q.status === "LOST" || q.status === "EXPIRED") continue
+    q.credit_gate = creditGate(d, customerId, q.service_fee_bdt + q.vat_bdt, inq.direction).ok ? "PASSED" : "BLOCKED"
+  }
+}
+
+/** Open a customer account. With leadInquiryId, the lead's inquiry and quotations move to the new customer. */
+export function createCustomer(input: CustomerInput, p: EffectivePermissions, leadInquiryId: string | null = null) {
+  if (!p.capabilities.includes("crm.customer.create")) return { error: problem(403, "Forbidden", "Missing crm.customer.create.", "RBAC_CAPABILITY_MISSING"), id: null }
+  const db = getDB()
+  const err = customerErrors(input, db, null)
+  if (err) return { error: problem(422, "Check the customer details", err, "VALIDATION"), id: null }
+  const n = Math.max(0, ...db.parties.filter((x) => /^CUS-\d+$/.test(x.code)).map((x) => Number(x.code.slice(4)))) + 1
+  const code = `CUS-${String(n).padStart(3, "0")}`
+  const id = newId()
+  const name = input.name.trim()
+  const party: Party = {
+    id, code, type: "CUSTOMER", name, branch_id: input.branch_id, contact_person: orNull(input.contact_person), phone: input.phone.trim(), email: input.email.trim(), address: input.address.trim(),
+    bin_no: input.bin_no.trim(), tin_no: input.tin_no.trim(), irc_no: orNull(input.irc_no), erc_no: orNull(input.erc_no), trade_licence_no: orNull(input.trade_licence_no), trade_licence_expiry: orNull(input.trade_licence_expiry),
+    importer_class: input.importer_class, aeo_status: input.aeo_status, bonded: input.bonded, credit_limit_bdt: input.credit_limit_bdt, payment_terms_days: input.payment_terms_days,
+    aging_stop_days: input.aging_stop_days, tier: input.tier, credit_risk_notes: orNull(input.credit_risk_notes),
+    key: name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 32), since: DEMO_NOW.toISOString().slice(0, 10),
+  }
+  const lead = leadInquiryId ? db.inquiries.find((i) => i.id === leadInquiryId) : null
+  mutate((d) => {
+    d.parties.push(party)
+    if (lead) linkLead(d, lead.id, id)
+  }, { actor_id: p.user.id, action: lead ? "CRM.LEAD.CONVERT" : "CRM.CUSTOMER.CREATE", entity: "crm.customers", entity_ref: code, after: { name, bin: party.bin_no, credit_limit_bdt: party.credit_limit_bdt, from_lead: lead?.inq_no ?? null } })
+  return { error: null, id }
+}
+
+/** Edit a customer's contact, KYC and credit terms. */
+export function updateCustomer(id: string, input: CustomerInput, p: EffectivePermissions) {
+  if (!p.capabilities.includes("crm.customer.create")) return problem(403, "Forbidden", "Missing crm.customer.create.", "RBAC_CAPABILITY_MISSING")
+  const db = getDB()
+  const before = db.parties.find((x) => x.id === id)!
+  const err = customerErrors(input, db, id)
+  if (err) return problem(422, "Check the customer details", err, "VALIDATION")
+  mutate((d) => {
+    const c = d.parties.find((x) => x.id === id)!
+    Object.assign(c, {
+      name: input.name.trim(), branch_id: input.branch_id, contact_person: orNull(input.contact_person), phone: input.phone.trim(), email: input.email.trim(), address: input.address.trim(),
+      bin_no: input.bin_no.trim(), tin_no: input.tin_no.trim(), irc_no: orNull(input.irc_no), erc_no: orNull(input.erc_no), trade_licence_no: orNull(input.trade_licence_no), trade_licence_expiry: orNull(input.trade_licence_expiry),
+      importer_class: input.importer_class, aeo_status: input.aeo_status, bonded: input.bonded, credit_limit_bdt: input.credit_limit_bdt, payment_terms_days: input.payment_terms_days,
+      aging_stop_days: input.aging_stop_days, tier: input.tier, credit_risk_notes: orNull(input.credit_risk_notes),
+    })
+  }, { actor_id: p.user.id, action: "CRM.CUSTOMER.UPDATE", entity: "crm.customers", entity_ref: before.code, before: { bin: before.bin_no, credit_limit_bdt: before.credit_limit_bdt, tier: before.tier }, after: { bin: input.bin_no, credit_limit_bdt: input.credit_limit_bdt, tier: input.tier } })
+  return null
+}
+
+/** Attach a lead's inquiry to a customer who is already on file. */
+export function linkLeadToCustomer(inquiryId: string, customerId: string, p: EffectivePermissions) {
+  if (!p.capabilities.includes("crm.customer.create")) return problem(403, "Forbidden", "Missing crm.customer.create.", "RBAC_CAPABILITY_MISSING")
+  const db = getDB()
+  const inq = db.inquiries.find((i) => i.id === inquiryId)!
+  const c = db.parties.find((x) => x.id === customerId && x.type === "CUSTOMER")
+  if (!c) return problem(422, "Pick a customer", "", "VALIDATION")
+  if (inq.customer_id) return problem(409, "Already a customer", `${inq.inq_no} already belongs to a customer.`, "STATE_INVALID")
+  mutate((d) => linkLead(d, inquiryId, customerId), { actor_id: p.user.id, action: "CRM.LEAD.LINK", entity: "crm.inquiries", entity_ref: inq.inq_no, before: { lead: inq.lead_name }, after: { customer: c.code } })
+  return null
+}
+
+/** Blank form values; a lead's name and branch are carried over. */
+export function emptyCustomer(branchId: string, name = ""): CustomerInput {
+  return {
+    name, branch_id: branchId, contact_person: "", phone: "", email: "", address: "", bin_no: "", tin_no: "", irc_no: "", erc_no: "", trade_licence_no: "", trade_licence_expiry: "",
+    importer_class: "COMMERCIAL", bonded: false, aeo_status: false, credit_limit_bdt: 0, payment_terms_days: 30, aging_stop_days: 60, tier: "C", credit_risk_notes: "",
+  }
+}
+
+export function customerToInput(c: Party): CustomerInput {
+  return {
+    name: c.name, branch_id: c.branch_id, contact_person: c.contact_person ?? "", phone: c.phone, email: c.email, address: c.address, bin_no: c.bin_no, tin_no: c.tin_no, irc_no: c.irc_no ?? "",
+    erc_no: c.erc_no ?? "", trade_licence_no: c.trade_licence_no ?? "", trade_licence_expiry: c.trade_licence_expiry ?? "", importer_class: c.importer_class ?? "COMMERCIAL", bonded: c.bonded,
+    aeo_status: c.aeo_status, credit_limit_bdt: c.credit_limit_bdt ?? 0, payment_terms_days: c.payment_terms_days, aging_stop_days: c.aging_stop_days ?? 60, tier: c.tier ?? "C", credit_risk_notes: c.credit_risk_notes ?? "",
+  }
 }

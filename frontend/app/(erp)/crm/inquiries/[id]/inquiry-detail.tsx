@@ -10,6 +10,7 @@ import { buildCostSheet, chargeable, creditGate } from "@/lib/crm"
 import { fmtDateTime, MODE_LABEL, num, usd, labelize } from "@/lib/format"
 import { Guard, Can } from "@/components/erp/session"
 import { PageHeader, Section, KV, StatusBadge, Mono, Money, EmptyState, RowLink, Callout } from "@/components/erp/ui"
+import { LeadBanner } from "@/components/erp/customer-dialog"
 import { CreditGatePanel } from "@/components/erp/crm-bits"
 import { WithParams } from "@/components/erp/params"
 import { useRun } from "@/components/erp/actions"
@@ -89,6 +90,11 @@ function Inquiry({ id }: { id: string }) {
           </>
         }
       />
+      {!inq.customer_id && inq.status !== "LOST" && (
+        <Can cap="crm.customer.create">
+          <LeadBanner inquiryId={inq.id} leadName={inq.lead_name ?? "Lead"} branchId={inq.branch_id} />
+        </Can>
+      )}
       {job && (
         <div className="mb-4">
           <Callout tone="good" title={`Converted to job ${job.job_no}`} action={<Button size="sm" variant="outline" nativeButton={false} render={<Link href={`/jobs/${job.id}`} />}>Open job</Button>}>

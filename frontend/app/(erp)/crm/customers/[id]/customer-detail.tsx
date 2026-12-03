@@ -1,14 +1,16 @@
 "use client"
 
 import Link from "next/link"
-import { useMemo } from "react"
-import { ArrowLeftIcon } from "lucide-react"
+import { useMemo, useState } from "react"
+import { ArrowLeftIcon, PencilIcon } from "lucide-react"
 import { useDB } from "@/lib/store"
 import { useIndex } from "@/lib/lookups"
 import { creditGate } from "@/lib/crm"
 import { ageingBucket, outstanding } from "@/lib/kpi"
 import { fmtDate, labelize } from "@/lib/format"
-import { Guard } from "@/components/erp/session"
+import { Guard, Can } from "@/components/erp/session"
+import { CustomerDialog } from "@/components/erp/customer-dialog"
+import { Button } from "@/components/ui/button"
 import { PageHeader, Section, KV, StatusBadge, Mono, Money, EmptyState, RowLink, Stat } from "@/components/erp/ui"
 import { CreditGatePanel } from "@/components/erp/crm-bits"
 import { WithParams } from "@/components/erp/params"
@@ -29,6 +31,7 @@ function Customer({ id }: { id: string }) {
   const jobs = useMemo(() => db.jobs.filter((j) => j.customer_id === id), [db.jobs, id])
   const invoices = useMemo(() => db.invoices.filter((i) => i.customer_id === id), [db.invoices, id])
   const quotes = useMemo(() => db.quotations.filter((q) => q.customer_id === id), [db.quotations, id])
+  const [edit, setEdit] = useState(false)
   if (!c || c.type !== "CUSTOMER") return <EmptyState title="Customer not found" />
   const gate = creditGate(db, c.id, 0, c.erc_no && !c.irc_no ? "EXPORT" : "IMPORT")
   const ar = invoices.reduce((s, i) => s + outstanding(i), 0)
@@ -38,7 +41,17 @@ function Customer({ id }: { id: string }) {
       <Link href="/crm/customers" className="mb-2 inline-flex items-center gap-1 text-sm text-muted-foreground hover:text-foreground">
         <ArrowLeftIcon className="size-4" /> Customers
       </Link>
-      <PageHeader eyebrow={<Mono>{c.code}</Mono>} title={c.name} description={`${c.address} · since ${fmtDate(c.since)}`} />
+      <PageHeader
+        eyebrow={<Mono>{c.code}</Mono>}
+        title={c.name}
+        description={`${c.address} · since ${fmtDate(c.since)}`}
+        actions={
+          <Can cap="crm.customer.create">
+            <Button variant="outline" onClick={() => setEdit(true)}><PencilIcon /> Edit customer</Button>
+          </Can>
+        }
+      />
+      <CustomerDialog open={edit} onOpenChange={setEdit} mode={{ kind: "edit", customer: c }} />
       <div className="mb-4 grid grid-cols-2 gap-3 md:grid-cols-4">
         <Stat label="Credit limit" value={<Money value={c.credit_limit_bdt} short />} hint={`${c.payment_terms_days}-day terms · stop at ${c.aging_stop_days} days`} />
         <Stat label="Exposure" value={<Money value={gate.exposure} short />} hint="AR + unbilled − advances" tone={gate.exposure > (c.credit_limit_bdt ?? 0) ? "critical" : "default"} />
