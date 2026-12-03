@@ -1,16 +1,17 @@
 "use client"
 
 import { useState } from "react"
-import { CheckIcon, FileUpIcon, ScanSearchIcon, XIcon, SendIcon, BadgeCheckIcon } from "lucide-react"
+import { CheckIcon, ScanSearchIcon, XIcon, SendIcon, BadgeCheckIcon } from "lucide-react"
 import { useDB } from "@/lib/store"
 import { useIndex } from "@/lib/lookups"
-import { DOC_LABEL, jobReadiness, uploadDocument, verifyDocuments, applyPermit, answerPermitQuery, simulatePermitApproval } from "@/lib/jobs"
+import { DOC_LABEL, jobReadiness, verifyDocuments, applyPermit, answerPermitQuery, simulatePermitApproval } from "@/lib/jobs"
 import { canFileGD, waiveDiscrepancy } from "@/lib/workflow"
 import { fmtDateTime, fmtDate } from "@/lib/format"
 import type { Job, BswPermit } from "@/lib/types"
 import { cn } from "@/lib/utils"
 import { Section, StatusBadge, Mono, Callout, KV } from "../ui"
 import { Can } from "../session"
+import { DocFileCell, DocUploadButton } from "./doc-file"
 import { useRun } from "../actions"
 import { Button } from "@/components/ui/button"
 import { useZodForm, ZCheckGroup, ZForm, ZSubmit, ZTextarea } from "../rhf"
@@ -21,9 +22,9 @@ import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, D
 export function JobDocuments({ job }: { job: Job }) {
   const db = useDB()
   const ix = useIndex()
-  const run = useRun()
   const r = jobReadiness(db, job)
   const [verifyOpen, setVerifyOpen] = useState(false)
+  const [busy, setBusy] = useState<string | null>(null)
   const gdBlock = job.direction === "IMPORT" ? canFileGD(db, job) : null
 
   return (
@@ -69,28 +70,20 @@ export function JobDocuments({ job }: { job: Job }) {
               <TableRow key={d.id}>
                 <TableCell className="pl-4 font-medium">{DOC_LABEL[d.doc_type] ?? d.doc_type}</TableCell>
                 <TableCell><Mono className="text-xs">{d.asycuda_code}</Mono></TableCell>
-                <TableCell className="max-w-52 truncate text-xs text-muted-foreground">{d.file_name ? `${d.file_name} · ${d.size_kb} KB` : "—"}</TableCell>
+                <TableCell><DocFileCell doc={d} job={job} uploading={busy === d.id} /></TableCell>
                 <TableCell className="tabular">{d.version || "—"}</TableCell>
                 <TableCell><Mono className="text-[11px] text-muted-foreground">{d.sha256 ? `${d.sha256.slice(0, 10)}…` : "—"}</Mono></TableCell>
                 <TableCell><StatusBadge value={d.scan_status} /></TableCell>
                 <TableCell className="text-xs whitespace-nowrap">{d.uploaded_at ? `${fmtDate(d.uploaded_at)} · ${ix.user.get(d.uploaded_by ?? "")?.name ?? "Portal"}` : "—"}</TableCell>
                 <TableCell><StatusBadge value={d.status} /></TableCell>
                 <TableCell className="pr-4 text-right">
-                  <Can cap="jobs.document.upload">
-                    <Button
-                      size="sm"
-                      variant={d.status === "MISSING" ? "default" : "ghost"}
-                      onClick={() => run((p) => uploadDocument(d.id, `${job.job_no}_${d.doc_type}_v${d.version + 1}.pdf`, 180 + Math.floor(Math.random() * 900), p), `${DOC_LABEL[d.doc_type]} uploaded, scanned clean`)}
-                    >
-                      <FileUpIcon /> {d.status === "MISSING" ? "Upload" : "New version"}
-                    </Button>
-                  </Can>
+                  <DocUploadButton doc={d} onUploading={(b) => setBusy(b ? d.id : null)} />
                 </TableCell>
               </TableRow>
             ))}
           </TableBody>
         </Table>
-        <p className="px-4 pt-2 text-xs text-muted-foreground">Files go to encrypted object storage after a malware scan; superseded versions stay in the vault (append-only).</p>
+        <p className="px-4 pt-2 text-xs text-muted-foreground">Click a file to view it. Files go to encrypted object storage after a malware scan (in this demo: your browser’s storage); superseded versions stay in the vault (append-only).</p>
       </Section>
 
       {r.verification && (

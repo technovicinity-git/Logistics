@@ -34,7 +34,8 @@ export const STAGE_ORDER: JobStage[] = ["OPENED", "DOCS_PENDING", "DOCS_VERIFIED
 const MAX_KB = 25 * 1024
 
 /** FR-JOB-004: upload with type/size validation, SHA-256 fingerprint and malware scan before the file is accepted. */
-export function uploadDocument(docId: string, fileName: string, sizeKb: number, p: EffectivePermissions) {
+/** `sha` is the real SHA-256 of the uploaded bytes when a file was picked; demo uploads get a random one. */
+export function uploadDocument(docId: string, fileName: string, sizeKb: number, p: EffectivePermissions, sha?: string) {
   const err = ["jobs.document.upload", "portal.docs.upload", "portal.origin_docs.upload"].some((c) => p.capabilities.includes(c)) ? null : needCap(p, "jobs.document.upload")
   if (err) return err
   if (!/\.(pdf|jpe?g|png|tiff?)$/i.test(fileName)) return problem(415, "Unsupported file type", "Accepted: PDF, JPG, PNG, TIFF.", "VALIDATION")
@@ -48,7 +49,7 @@ export function uploadDocument(docId: string, fileName: string, sizeKb: number, 
     x.version += 1
     x.file_name = fileName
     x.size_kb = sizeKb
-    x.sha256 = hex
+    x.sha256 = sha ?? hex
     x.scan_status = "CLEAN"
     x.status = "RECEIVED"
     x.uploaded_by = p.user.id

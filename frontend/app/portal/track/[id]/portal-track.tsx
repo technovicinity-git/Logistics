@@ -1,5 +1,6 @@
 "use client"
 
+import { fileKey, MAX_BYTES, putFile, sha256 } from "@/lib/file-vault"
 import Link from "next/link"
 import { useRef } from "react"
 import { ArrowLeftIcon, UploadIcon } from "lucide-react"
@@ -71,7 +72,16 @@ function DocRow({ d, canUpload }: { d: JobDocument; canUpload: boolean }) {
       <span className="flex-1">{labelize(d.doc_type)}{d.uploaded_at && <span className="block text-xs text-muted-foreground">{d.file_name} · {fmtDateTime(d.uploaded_at)}</span>}</span>
       {d.status === "MISSING" && canUpload ? (
         <>
-          <input ref={input} type="file" className="hidden" accept=".pdf,.jpg,.jpeg,.png,.tif,.tiff" onChange={(e) => { const f = e.target.files?.[0]; if (f) run((p) => uploadDocument(d.id, f.name, Math.ceil(f.size / 1024), p), "Document uploaded") }} />
+          <input ref={input} type="file" className="hidden" accept=".pdf,.jpg,.jpeg,.png,.tif,.tiff" onChange={async (e) => {
+            const f = e.target.files?.[0]
+            e.target.value = ""
+            if (!f) return
+            const kb = Math.max(1, Math.ceil(f.size / 1024))
+            if (!/\.(pdf|jpe?g|png|tiff?)$/i.test(f.name) || f.size > MAX_BYTES) return run((p) => uploadDocument(d.id, f.name, kb, p), "")
+            const hash = await sha256(f)
+            await putFile(fileKey(d.id, d.version + 1), f)
+            await run((p) => uploadDocument(d.id, f.name, kb, p, hash), "Document uploaded")
+          }} />
           <Button size="xs" variant="outline" onClick={() => input.current?.click()}><UploadIcon /> Upload</Button>
         </>
       ) : (
