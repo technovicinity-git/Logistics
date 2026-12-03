@@ -3,6 +3,7 @@ import { Geist, Geist_Mono, Noto_Sans_Bengali } from "next/font/google"
 import { Toaster } from "@/components/ui/toast"
 import { TooltipProvider } from "@/components/ui/tooltip"
 import { StoreHydrator } from "@/components/erp/store-hydrator"
+import { THEME_SCRIPT } from "@/lib/theme"
 import "./globals.css"
 
 const geistSans = Geist({ variable: "--font-geist-sans", subsets: ["latin"] })
@@ -16,11 +17,20 @@ export const metadata: Metadata = {
   manifest: "/manifest.webmanifest",
 }
 
-export const viewport: Viewport = { themeColor: "#1d3f7a" }
+export const viewport: Viewport = {
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#1d3f7a" },
+    { media: "(prefers-color-scheme: dark)", color: "#0f1a2e" },
+  ],
+}
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${geistSans.variable} ${geistMono.variable} ${bengali.variable} h-full antialiased`}>
+    <html lang="en" className={`${geistSans.variable} ${geistMono.variable} ${bengali.variable} h-full antialiased`} suppressHydrationWarning>
+      <head>
+        {/* Applies the saved light/dark theme before first paint (no flash). */}
+        <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
+      </head>
       <body className="min-h-full">
         <TooltipProvider>
           <Toaster>

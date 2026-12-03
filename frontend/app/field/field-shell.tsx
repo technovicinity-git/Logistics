@@ -3,6 +3,7 @@
 import Link from "next/link"
 import { Suspense, type ReactNode } from "react"
 import { usePathname } from "next/navigation"
+import { ThemeToggle } from "@/components/erp/theme-toggle"
 import { CloudOffIcon, CloudIcon, LogOutIcon, RefreshCwIcon, TruckIcon, PenLineIcon, ReceiptIcon, DoorOpenIcon } from "lucide-react"
 import { logout } from "@/app/actions/auth"
 import { flush, setOffline, useOffline } from "@/lib/offline"
@@ -45,6 +46,7 @@ export function FieldShell({ children }: { children: ReactNode }) {
         >
           {offline ? <CloudOffIcon className="size-3.5" /> : <CloudIcon className="size-3.5" />} {offline ? "Offline" : "Online"}
         </button>
+        <ThemeToggle tone="inverse" />
         <button type="button" onClick={() => logout()} className="rounded-full p-1.5 hover:bg-white/15" aria-label="Sign out"><LogOutIcon className="size-4" /></button>
       </header>
       {queue.length > 0 && (

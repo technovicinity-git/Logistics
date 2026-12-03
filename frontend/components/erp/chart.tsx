@@ -10,6 +10,7 @@ import {
   type ChartConfiguration,
 } from "chart.js"
 import { TableIcon, BarChart3Icon } from "lucide-react"
+import { useTheme } from "@/lib/theme"
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table"
 
 Chart.register(BarController, BarElement, LineController, LineElement, PointElement, CategoryScale, LinearScale, Tooltip, Legend, Filler)
@@ -47,6 +48,7 @@ export function ChartView({
 }) {
   const ref = useRef<HTMLCanvasElement>(null)
   const [table, setTable] = useState(false)
+  const { resolved: theme } = useTheme() // redraw with the other palette when the theme changes
 
   useEffect(() => {
     if (table || !ref.current) return
@@ -102,7 +104,7 @@ export function ChartView({
     }
     const chart = new Chart(ref.current, cfg)
     return () => chart.destroy()
-  }, [type, labels, series, horizontal, stacked, format, table, yLabel])
+  }, [type, labels, series, horizontal, stacked, format, table, yLabel, theme])
 
   return (
     <figure className="relative">

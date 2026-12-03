@@ -1,5 +1,6 @@
 import type { Metadata } from "next"
 import { LoginForm } from "./login-form"
+import { ThemeToggle } from "@/components/erp/theme-toggle"
 
 export const metadata: Metadata = { title: "Sign in" }
 
@@ -22,7 +23,8 @@ export default function LoginPage() {
         </div>
         <p className="text-xs text-white/50">Demo environment · all data fictional · clock pinned to 02 Dec 2026, Asia/Dhaka</p>
       </div>
-      <div className="flex items-center justify-center p-6">
+      <div className="relative flex items-center justify-center p-6">
+        <ThemeToggle className="absolute top-4 right-4" />
         <LoginForm />
       </div>
     </div>

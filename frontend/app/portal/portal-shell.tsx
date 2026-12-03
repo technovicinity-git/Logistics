@@ -2,6 +2,7 @@
 
 import Link from "next/link"
 import type { ReactNode } from "react"
+import { ThemeToggle } from "@/components/erp/theme-toggle"
 import { BoxesIcon, LogOutIcon } from "lucide-react"
 import { logout } from "@/app/actions/auth"
 import { useDB } from "@/lib/store"
@@ -20,6 +21,7 @@ export function PortalShell({ children }: { children: ReactNode }) {
           <Link href="/portal" className="flex items-center gap-2 font-semibold"><BoxesIcon className="size-5 text-primary" /> Partner Portal</Link>
           <span className="text-sm text-muted-foreground">{party?.name}</span>
           <span className="ml-auto text-right text-xs leading-tight">{perms?.user.name}<span className="block text-muted-foreground">{perms?.role.name}</span></span>
+          <ThemeToggle />
           <Button size="sm" variant="ghost" onClick={() => logout()}><LogOutIcon /> Sign out</Button>
         </div>
       </header>

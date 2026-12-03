@@ -24,6 +24,7 @@ import { Skeleton } from "@/components/ui/skeleton"
 import { DropdownMenu, DropdownMenuContent, DropdownMenuGroup, DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator, DropdownMenuTrigger } from "@/components/ui/dropdown-menu"
 import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet"
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog"
+import { ThemeToggle } from "@/components/erp/theme-toggle"
 
 function isActive(pathname: string, href: string) {
   if (href === "/") return pathname === "/"
@@ -88,6 +89,7 @@ export function AppShell({ children }: { children: ReactNode }) {
             <div className="hidden items-center gap-1.5 rounded-md border px-2 py-1 text-xs text-muted-foreground lg:flex" title="Demo clock pinned to the SRS baseline (Asia/Dhaka)">
               <ClockIcon className="size-3.5" aria-hidden /> {fmtDateTime(DEMO_NOW.toISOString())} BST
             </div>
+            <ThemeToggle className="hidden sm:flex" />
             <NumberToggle />
             <AlertsBell />
           </div>
@@ -212,6 +214,10 @@ export function UserMenu({ compact = false }: { compact?: boolean }) {
           >
             <RotateCcwIcon /> Reset demo data
           </DropdownMenuItem>
+          <DropdownMenuSeparator />
+          <div className="flex items-center justify-between gap-2 px-2 py-1 text-sm">
+            Theme <ThemeToggle />
+          </div>
           <DropdownMenuSeparator />
           <DropdownMenuItem variant="destructive" onClick={() => logout()}>
             <LogOutIcon /> Sign out
