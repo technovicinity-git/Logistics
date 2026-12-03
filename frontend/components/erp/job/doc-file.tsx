@@ -3,7 +3,7 @@
 /* Document checklist file cell: shadcn Attachment card, real file upload (hashed and kept in the
  * browser vault) and a viewer for PDFs and images. */
 import { useEffect, useRef, useState } from "react"
-import { DownloadIcon, EyeIcon, FileImageIcon, FileTextIcon, FileUpIcon, FileWarningIcon } from "lucide-react"
+import { DownloadIcon, EyeIcon, FileImageIcon, FileTextIcon, FileWarningIcon, PaperclipIcon } from "lucide-react"
 import { useIndex } from "@/lib/lookups"
 import { DOC_LABEL, uploadDocument } from "@/lib/jobs"
 import { ACCEPTED, fileKey, getFile, MAX_BYTES, putFile, sha256, type StoredFile } from "@/lib/file-vault"
@@ -92,8 +92,8 @@ export function DocUploadButton({ doc, onUploading }: { doc: JobDocument; onUplo
           if (f) void pick(f)
         }}
       />
-      <Button size="sm" variant={doc.status === "MISSING" ? "default" : "ghost"} onClick={() => input.current?.click()}>
-        <FileUpIcon /> {doc.status === "MISSING" ? "Upload" : "New version"}
+      <Button size="sm" variant={doc.status === "MISSING" ? "default" : "outline"} onClick={() => input.current?.click()}>
+        <PaperclipIcon /> {doc.status === "MISSING" ? "Attach file" : "Attach new version"}
       </Button>
     </Can>
   )

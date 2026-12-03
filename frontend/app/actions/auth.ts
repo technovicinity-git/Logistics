@@ -26,7 +26,7 @@ export async function login(_prev: LoginState, form: FormData): Promise<LoginSta
     return { error: "Invalid email or password.", needsMfa: false, email }
   }
   if (!canSignIn(user.role_id)) {
-    return { error: "Only the Super Admin can sign in to this demo. Roles will be enforced by the backend.", needsMfa: false, email }
+    return { error: "Portal accounts sign in through the customer / partner portal, not the ERP.", needsMfa: false, email }
   }
   const role = roleById(user.role_id)
   if (role?.mfa_required) {

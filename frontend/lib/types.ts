@@ -38,6 +38,9 @@ export interface User {
   service_lines: ServiceLine[]; warehouse_ids: ID[]; party_id: ID | null; max_approval_amount_bdt: number; mfa_enabled: boolean; status: string
   valid_from: ISODate; valid_until: ISODate | null; last_login_at: ISODate; demo_order: number
 }
+/** Admin-assigned page access for one user: page href → allowed actions. */
+export type PageAction = "view" | "create" | "update" | "delete" | "approve" | "export"
+export interface PagePermission { user_id: ID; pages: Record<string, PageAction[]>; updated_by: ID; updated_at: ISODate }
 export interface SodRule { id: string; maker: string; checker: string; guard: string; entity: string }
 export interface Delegation { id: ID; delegator_id: ID; delegate_id: ID; scope: string; valid_from: ISODate; valid_until: ISODate; status: string; reason: string }
 

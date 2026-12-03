@@ -4,13 +4,23 @@ import { createContext, use, useEffect, useState, type ReactNode } from "react"
 import { ShieldXIcon } from "lucide-react"
 import type { EffectivePermissions } from "@/lib/rbac"
 import { actsAs, canSeeMargin, hasCap, moduleVisible, sodLocked } from "@/lib/rbac"
-import type { ModuleKey } from "@/lib/types"
+import type { ModuleKey, PageAction } from "@/lib/types"
+import { useDB } from "@/lib/store"
+import { capAction, pageAllows, pageFor } from "@/lib/page-perms"
+import { NAV } from "./nav"
+
+const ALL_HREFS = NAV.flatMap((g) => g.items.map((i) => i.href))
 import { Skeleton } from "@/components/ui/skeleton"
 
 interface SessionCtx {
   perms: EffectivePermissions | null
   loading: boolean
+  /** Role capability AND (for actions) the admin's page permission on the current page. */
   can: (cap: string) => boolean
+  /** Role capability only (no page check), e.g. for building the menu. */
+  has: (cap: string) => boolean
+  /** Admin page permission: may this user do `action` on page `href`? (null href = current page) */
+  canPage: (href: string | null, action: PageAction) => boolean
   sees: (m: ModuleKey) => boolean
   margin: boolean
   setMfaVerified: (iso: string) => void
@@ -46,10 +56,19 @@ export function SessionProvider({ children }: { children: ReactNode }) {
     }
   }, [])
 
+  const db = useDB()
+  const here = () => (typeof window === "undefined" ? null : pageFor(window.location.pathname, ALL_HREFS))
+  const canPage = (href: string | null, action: PageAction) => pageAllows(db, perms, href ?? here(), action)
   const value: SessionCtx = {
     perms,
     loading,
-    can: (cap) => hasCap(perms, cap),
+    can: (cap) => {
+      if (!hasCap(perms, cap)) return false
+      const action = capAction(cap)
+      return action === "view" || canPage(null, action)
+    },
+    has: (cap) => hasCap(perms, cap),
+    canPage,
     sees: (m) => moduleVisible(perms, m),
     margin: canSeeMargin(perms),
     ownWork: (makerId) => sodLocked(perms, makerId),
@@ -65,6 +84,12 @@ export function useSession() {
   return c
 }
 
+/** Page permission check that also works outside the ERP shell (always true there). */
+export function usePageAllows(action: PageAction, href: string | null = null) {
+  const c = use(Ctx)
+  return c ? c.canPage(href, action) : true
+}
+
 /** Renders children only when the capability is present. */
 export function Can({ cap, children, fallback = null }: { cap: string | string[]; children: ReactNode; fallback?: ReactNode }) {
   const { can } = useSession()
@@ -78,7 +103,7 @@ export function Forbidden({ what = "this page" }: { what?: string }) {
       <ShieldXIcon className="size-10 text-destructive" aria-hidden />
       <h2 className="text-lg font-semibold">403 — Not permitted</h2>
       <p className="text-sm text-muted-foreground">
-        Your role does not grant access to {what}. Access is decided by the server (default-deny, RBAC-001); this screen only reflects your permission manifest.
+        You don’t have access to {what}. An administrator can grant it on Administration → Permissions.
       </p>
     </div>
   )
@@ -86,7 +111,7 @@ export function Forbidden({ what = "this page" }: { what?: string }) {
 
 /** Page-level guard: shows a skeleton while the manifest loads, then 403 or the page. */
 export function Guard({ cap, module, children }: { cap?: string | string[]; module?: ModuleKey; children: ReactNode }) {
-  const { loading, can, sees, perms } = useSession()
+  const { loading, can, sees, perms, canPage } = useSession()
   if (loading || !perms)
     return (
       <div className="space-y-3 p-1">
@@ -96,6 +121,6 @@ export function Guard({ cap, module, children }: { cap?: string | string[]; modu
       </div>
     )
   const caps = cap ? (Array.isArray(cap) ? cap : [cap]) : []
-  const ok = (module ? sees(module) : true) && (caps.length === 0 || caps.some(can))
+  const ok = (module ? sees(module) : true) && (caps.length === 0 || caps.some(can)) && canPage(null, "view")
   return ok ? <>{children}</> : <Forbidden />
 }

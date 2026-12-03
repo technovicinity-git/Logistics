@@ -1,6 +1,7 @@
 "use client"
 
 import { useMemo, useState, type ReactNode } from "react"
+import { usePageAllows } from "./session"
 import { useRouter } from "next/navigation"
 import { ArrowDownIcon, ArrowUpIcon, ChevronLeftIcon, ChevronRightIcon, DownloadIcon, SearchIcon } from "lucide-react"
 import { cn } from "@/lib/utils"
@@ -54,6 +55,7 @@ export function DataTable<T>({
   dense?: boolean
 }) {
   const router = useRouter()
+  const canExport = usePageAllows("export")
   const [q, setQ] = useState("")
   const [f, setF] = useState<Record<string, string>>({})
   const [sort, setSort] = useState<{ key: string; dir: 1 | -1 } | null>(null)
@@ -117,7 +119,7 @@ export function DataTable<T>({
           ))}
           <div className="ml-auto flex items-center gap-2">
             {toolbar}
-            {exportName && (
+            {exportName && canExport && (
               <Button variant="outline" size="sm" onClick={exportCsv}>
                 <DownloadIcon data-icon="inline-start" /> CSV
               </Button>

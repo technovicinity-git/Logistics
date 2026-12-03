@@ -35,16 +35,16 @@ function isActive(pathname: string, href: string) {
 }
 
 export function AppShell({ children }: { children: ReactNode }) {
-  const { perms, loading, can, sees } = useSession()
+  const { perms, loading, has, sees, canPage } = useSession()
 
   const groups = useMemo(
     () =>
       NAV.map((g) => ({
         ...g,
-        items: g.items.filter((i) => (!g.module || sees(g.module)) && (!i.cap || (Array.isArray(i.cap) ? i.cap.some(can) : can(i.cap)))),
+        items: g.items.filter((i) => (!g.module || sees(g.module)) && (!i.cap || (Array.isArray(i.cap) ? i.cap.some(has) : has(i.cap))) && canPage(i.href, "view")),
       })).filter((g) => g.items.length > 0),
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    [perms],
+    [perms, canPage],
   )
 
   return (

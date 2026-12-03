@@ -134,6 +134,7 @@ export const seedDB = {
   compliance_filings: as<T.ComplianceFiling[]>(compliance_filings),
   audit_events: as<T.AuditEvent[]>(audit_events),
   security_events: as<T.SecurityEvent[]>(security_events),
+  page_permissions: [] as T.PagePermission[],
 }
 
 export type DB = typeof seedDB

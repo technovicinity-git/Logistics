@@ -153,7 +153,7 @@ function WaiveForm({ jobId }: { jobId: string }) {
   const form = useZodForm(waiveSchema, { reason: "" })
   return (
     <ZForm form={form} className="mt-3 flex flex-col gap-2 sm:flex-row sm:items-start" onSubmit={async (v) => { if (await run((p) => waiveDiscrepancy(jobId, v.reason, p), "Discrepancy waived and logged")) form.reset() }}>
-      <ZTextarea name="reason" aria-label="Justification" className="flex-1" inputClassName="min-h-9 bg-white text-foreground" placeholder="Justification, e.g. typo in packing-list marks confirmed by shipper email ref. …" />
+      <ZTextarea name="reason" aria-label="Justification" className="flex-1" inputClassName="min-h-9 bg-background text-foreground" placeholder="Justification, e.g. typo in packing-list marks confirmed by shipper email ref. …" />
       <ZSubmit variant="destructive">Waive discrepancy</ZSubmit>
     </ZForm>
   )

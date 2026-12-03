@@ -32,7 +32,7 @@ export function LoginForm() {
       <div>
         <h2 className="text-2xl font-semibold tracking-tight">Sign in</h2>
         <p className="text-sm text-muted-foreground">
-          {ROLES_ENFORCED ? "Pick a demo persona or type an email." : "One account, Super Admin, can do everything. Roles will be enforced by the backend."} Any password works; MFA code is <span className="font-mono font-medium text-foreground">123456</span>.
+          {ROLES_ENFORCED ? "Pick a demo persona or type an email." : "Pick an account or type an email. What each person can do is set by the administrator on Administration → Permissions."} Any password works; MFA code is <span className="font-mono font-medium text-foreground">123456</span>.
         </p>
       </div>
 
@@ -73,8 +73,8 @@ export function LoginForm() {
         </ZSubmit>
       </ZForm>
 
-      {ROLES_ENFORCED && <div>
-        <div className="mb-2 text-xs font-medium text-muted-foreground uppercase">Demo personas</div>
+      <div>
+        <div className="mb-2 text-xs font-medium text-muted-foreground uppercase">{ROLES_ENFORCED ? "Demo personas" : "Accounts"}</div>
         <div className="grid max-h-72 grid-cols-2 gap-1.5 overflow-y-auto pr-1">
           {seedDB.users.map((u) => {
             const r = reference.roles.find((x) => x.id === u.role_id)!
@@ -94,7 +94,7 @@ export function LoginForm() {
             )
           })}
         </div>
-      </div>}
+      </div>
     </div>
   )
 }

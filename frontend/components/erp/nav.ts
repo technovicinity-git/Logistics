@@ -128,7 +128,7 @@ export const NAV: NavGroup[] = [
   {
     label: "Administration",
     items: [
-      { title: "Roles & SoD matrix", href: "/admin/roles", icon: KeyRoundIcon, cap: "rbac.role.view" },
+      { title: "Permissions", href: "/admin/permissions", icon: KeyRoundIcon, cap: "rbac.role.view" },
       { title: "Users & scopes", href: "/admin/users", icon: UserCogIcon, cap: "rbac.role.view" },
       { title: "Tariffs & config", href: "/admin/config", icon: SlidersHorizontalIcon, cap: ["config.tariff.manage", "customs.duty_calc.use", "audit.view"] },
       { title: "Audit & security log", href: "/admin/audit", icon: HistoryIcon, cap: "audit.view" },

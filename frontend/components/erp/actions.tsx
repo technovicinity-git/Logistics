@@ -75,11 +75,17 @@ export function showProblem(p: Problem) {
 
 /** Run a workflow action with problem toasts and automatic step-up MFA. */
 export function useRun() {
-  const { perms } = useSession()
+  const { perms, canPage } = useSession()
   const ctx = use(Ctx)
+  // Admin page permissions: a page granted View only is read-only.
+  const writable = (["create", "update", "delete", "approve"] as const).some((a) => canPage(null, a))
   return useCallback(
     async (action: Action, success: string) => {
       if (!perms) return false
+      if (!writable) {
+        showProblem({ status: 403, title: "View-only access", detail: "You can view this page but not change anything here. An administrator can grant more on Administration → Permissions.", code: "PAGE_PERMISSION" })
+        return false
+      }
       let res = action(perms)
       if (res?.code === "MFA_STEP_UP_REQUIRED" && ctx) {
         const verified = await ctx.requestStepUp()
@@ -93,6 +99,6 @@ export function useRun() {
       toast.add({ title: success, type: "success", timeout: 4000 })
       return true
     },
-    [perms, ctx],
+    [perms, ctx, writable],
   )
 }
