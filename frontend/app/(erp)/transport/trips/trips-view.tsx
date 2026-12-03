@@ -1,6 +1,6 @@
 "use client"
 
-import { useMemo, useState } from "react"
+import { useMemo } from "react"
 import { SendIcon, TriangleAlertIcon, MapPinIcon } from "lucide-react"
 import { useDB, nowISO } from "@/lib/store"
 import { useIndex, useScopedJobIds } from "@/lib/lookups"
@@ -11,8 +11,8 @@ import { Guard, Can } from "@/components/erp/session"
 import { PageHeader, StatusBadge, Mono, Stat, Section, Money } from "@/components/erp/ui"
 import { DataTable, opts, type Column } from "@/components/erp/data-table"
 import { useRun } from "@/components/erp/actions"
-import { Button } from "@/components/ui/button"
-import { NativeSelect, NativeSelectOption } from "@/components/ui/native-select"
+import { useZodForm, ZForm, ZSelect, ZSubmit } from "@/components/erp/rhf"
+import { pick, z } from "@/lib/validation"
 
 export function TripsView() {
   return (
@@ -123,9 +123,20 @@ function PlanRow({ trip }: { trip: Trip }) {
   const ix = useIndex()
   const run = useRun()
   const day = trip.scheduled_start.slice(0, 10)
-  const [veh, setVeh] = useState(trip.vehicle_id ?? "")
-  const [drv, setDrv] = useState(trip.driver_id ?? "")
   const drivers = db.employees.filter((e) => e.type === "DRIVER")
+  const schema = z
+    .object({ vehicleId: pick("Vehicle"), driverId: pick("Driver") })
+    .superRefine((x, ctx) => {
+      const vv = db.vehicles.find((y) => y.id === x.vehicleId)
+      const dd = drivers.find((y) => y.id === x.driverId)
+      const vBlock = vv ? vehicleBlocks(vv, day)[0] : null
+      const dBlock = dd ? driverBlocks(dd, day)[0] : null
+      if (vBlock) ctx.addIssue({ code: "custom", path: ["vehicleId"], message: `Vehicle can’t go: ${vBlock}` })
+      if (dBlock) ctx.addIssue({ code: "custom", path: ["driverId"], message: `Driver can’t go: ${dBlock}` })
+      if (conflicts(db, trip, x.vehicleId || null, x.driverId || null).length) ctx.addIssue({ code: "custom", path: ["vehicleId"], message: "Double-booked with another trip in this window" })
+    })
+  const form = useZodForm(schema, { vehicleId: trip.vehicle_id ?? "", driverId: trip.driver_id ?? "" })
+  const [veh, drv] = form.watch(["vehicleId", "driverId"])
   const clash = conflicts(db, trip, veh || null, drv || null)
   const v = db.vehicles.find((x) => x.id === veh)
   const d = drivers.find((x) => x.id === drv)
@@ -140,35 +151,33 @@ function PlanRow({ trip }: { trip: Trip }) {
           {trip.job_ids.map((j) => ix.job.get(j)?.job_no).join(", ")} · {labelize(trip.load_type)} · {num(trip.gross_kg)} kg · {fmtDateTime(trip.scheduled_start)} → {fmtDateTime(trip.scheduled_end)}
         </span>
       </div>
-      <div className="mt-3 flex flex-wrap items-end gap-2">
-        <NativeSelect value={veh} onChange={(e) => setVeh(e.target.value)} aria-label="Vehicle" className="min-w-72">
-          <NativeSelectOption value="">Choose vehicle…</NativeSelectOption>
-          {db.vehicles.map((x) => {
-            const b = vehicleBlocks(x, day)
-            return (
-              <NativeSelectOption key={x.id} value={x.id}>
-                {x.reg_no} · {labelize(x.type)} · {x.capacity_ton} t{x.ownership === "HIRED" ? " · hired" : ""}{b.length ? ` — ${b[0]}` : ""}
-              </NativeSelectOption>
-            )
-          })}
-        </NativeSelect>
-        <NativeSelect value={drv} onChange={(e) => setDrv(e.target.value)} aria-label="Driver" className="min-w-60">
-          <NativeSelectOption value="">Choose driver…</NativeSelectOption>
-          {drivers.map((x) => {
-            const b = driverBlocks(x, day)
-            return (
-              <NativeSelectOption key={x.id} value={x.id}>
-                {x.name}{b.length ? ` — ${b[0]}` : ` · licence to ${x.licence_expiry}`}
-              </NativeSelectOption>
-            )
-          })}
-        </NativeSelect>
+      <ZForm form={form} className="mt-3 flex flex-wrap items-start gap-2" onSubmit={(x) => run((p) => dispatchTrip(trip.id, x.vehicleId, x.driverId, p), `${trip.trip_no} dispatched`)}>
+        <div className="min-w-72">
+          <ZSelect
+            name="vehicleId"
+            placeholder="Choose vehicle…"
+            options={db.vehicles.map((x) => {
+              const b = vehicleBlocks(x, day)
+              return { value: x.id, label: `${x.reg_no} · ${labelize(x.type)} · ${x.capacity_ton} t${x.ownership === "HIRED" ? " · hired" : ""}${b.length ? ` — ${b[0]}` : ""}` }
+            })}
+          />
+        </div>
+        <div className="min-w-60">
+          <ZSelect
+            name="driverId"
+            placeholder="Choose driver…"
+            options={drivers.map((x) => {
+              const b = driverBlocks(x, day)
+              return { value: x.id, label: `${x.name}${b.length ? ` — ${b[0]}` : ` · licence to ${x.licence_expiry}`}` }
+            })}
+          />
+        </div>
         <Can cap="transport.trip.manage">
-          <Button disabled={!veh || !drv} onClick={() => run((p) => dispatchTrip(trip.id, veh, drv, p), `${trip.trip_no} dispatched`)}>
+          <ZSubmit>
             <SendIcon /> Dispatch
-          </Button>
+          </ZSubmit>
         </Can>
-      </div>
+      </ZForm>
       {(vb.length > 0 || dbk.length > 0 || clash.length > 0) && (
         <ul className="mt-2 space-y-0.5 text-xs text-red-700">
           {vb.map((b) => <li key={b}>Vehicle: {b}</li>)}

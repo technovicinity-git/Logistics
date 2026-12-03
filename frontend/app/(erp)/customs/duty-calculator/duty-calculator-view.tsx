@@ -1,6 +1,6 @@
 "use client"
 
-import { useMemo, useState } from "react"
+import { useMemo } from "react"
 import { CheckCircle2Icon, XCircleIcon } from "lucide-react"
 import { useDB } from "@/lib/store"
 import { reference } from "@/lib/seed"
@@ -12,9 +12,11 @@ import { Guard } from "@/components/erp/session"
 import { PageHeader, Section, Money, Callout, KV, Mono } from "@/components/erp/ui"
 import { DutyTable } from "@/components/erp/duty-table"
 import { Input } from "@/components/ui/input"
+import { useZodForm, ZForm, ZInput, ZSelect } from "@/components/erp/rhf"
+import { money, num, pick, positive, z } from "@/lib/validation"
+import { Controller } from "react-hook-form"
 import { Label } from "@/components/ui/label"
 import { Switch } from "@/components/ui/switch"
-import { NativeSelect, NativeSelectOption } from "@/components/ui/native-select"
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table"
 
 export function DutyCalculatorView() {
@@ -28,24 +30,39 @@ export function DutyCalculatorView() {
 const CLASSES: ImporterClass[] = ["COMMERCIAL", "MANUFACTURER", "BONDED_EOU", "FTZ", "SRO_EXEMPT"]
 const LAYERS: (keyof DutyRates)[] = ["cd", "rd", "sd", "vat", "at", "ait"]
 
+const rate = (k: string) => num(k.toUpperCase()).min(0, `${k.toUpperCase()} can’t be negative`).max(500, `${k.toUpperCase()} can be at most 500 %`)
+const calcSchema = z.object({
+  hs: pick("HS code"),
+  cls: z.enum(["COMMERCIAL", "MANUFACTURER", "BONDED_EOU", "FTZ", "SRO_EXEMPT"]),
+  fob: positive("FOB").max(1e9, "FOB is too large"),
+  freight: money("Freight"),
+  ins: z.string().regex(/^(\d+(\.\d{1,2})?)?$/, "Enter USD (up to 2 decimals) or leave blank"),
+  fx: num("Customs FX").min(50, "FX looks too low (min 50)").max(500, "FX looks too high (max 500)"),
+  override: z.boolean(),
+  manual: z.object({ cd: rate("cd"), rd: rate("rd"), sd: rate("sd"), vat: rate("vat"), at: rate("at"), ait: rate("ait") }),
+})
+
 function Calculator() {
   const db = useDB()
   const today = DEMO_NOW.toISOString().slice(0, 10)
   const tariffs = useMemo(() => db.hs_tariffs.filter((t) => t.valid_from <= today && today <= t.valid_to), [db.hs_tariffs, today])
   const customsFx = db.fx_rates.find((f) => f.currency === "USD" && f.type === "CUSTOMS")?.rate_bdt ?? 122
-  const [hs, setHs] = useState(tariffs.find((t) => t.hs_code === "85166000")?.hs_code ?? tariffs[0]?.hs_code ?? "")
-  const [cls, setCls] = useState<ImporterClass>("COMMERCIAL")
-  const [fob, setFob] = useState(10000)
-  const [freight, setFreight] = useState(600)
-  const [ins, setIns] = useState<string>("100")
-  const [fx, setFx] = useState(customsFx)
-  const [override, setOverride] = useState(false)
-  const [manual, setManual] = useState<DutyRates>({ cd: 25, rd: 5, sd: 20, vat: 15, at: 7.5, ait: 5 })
+  const form = useZodForm(
+    calcSchema,
+    { hs: tariffs.find((t) => t.hs_code === "85166000")?.hs_code ?? tariffs[0]?.hs_code ?? "", cls: "COMMERCIAL", fob: 10000, freight: 600, ins: "100", fx: customsFx, override: false, manual: { cd: 25, rd: 5, sd: 20, vat: 15, at: 7.5, ait: 5 } },
+    "onChange",
+  )
+  const values = form.watch()
+  const parsed = calcSchema.safeParse(values)
+  const hs = String(values.hs ?? "")
+  const cls = (values.cls ?? "COMMERCIAL") as ImporterClass
+  const override = !!values.override
 
   const tariff = tariffOn(db.hs_tariffs, hs, today)
   const resolved = tariff ? resolveRates(tariff, db.at_rates, cls, today) : null
-  const rates: DutyRates = override || !resolved ? manual : resolved
-  const r = computeDuty({ fob, freight, insurance: ins === "" ? null : Number(ins), fx, rates })
+  const v = parsed.success ? parsed.data : null
+  const rates: DutyRates | null = v ? (v.override || !resolved ? v.manual : resolved) : null
+  const r = v && rates ? computeDuty({ fob: v.fob, freight: v.freight, insurance: v.ins === "" ? null : Number(v.ins), fx: v.fx, rates }) : null
   const valuePerKgHint = tariff?.min_value_usd_per_kg
 
   const golden = reference.golden_tests.map((t) => {
@@ -64,63 +81,55 @@ function Calculator() {
       />
       <div className="grid gap-4 xl:grid-cols-[minmax(0,400px)_1fr]">
         <Section title="Inputs">
-          <div className="grid gap-3">
-            <div className="grid gap-1.5">
-              <Label className="text-xs">HS code</Label>
-              <NativeSelect className="w-full" value={hs} onChange={(e) => setHs(e.target.value)}>
-                {tariffs.map((t) => (
-                  <NativeSelectOption key={t.id} value={t.hs_code}>
-                    {t.hs_code} · {t.description}
-                  </NativeSelectOption>
-                ))}
-              </NativeSelect>
-              {tariff && (
-                <p className="text-xs text-muted-foreground">
-                  Effective {tariff.valid_from} → {tariff.valid_to}
-                  {tariff.sro ? ` · ${tariff.sro}` : ""}
-                  {tariff.permits.length ? ` · permits: ${tariff.permits.join(", ")}` : ""}
-                </p>
+          <ZForm form={form} onSubmit={() => undefined} className="grid gap-3">
+            <ZSelect
+              name="hs"
+              label="HS code"
+              options={tariffs.map((t) => ({ value: t.hs_code, label: `${t.hs_code} · ${t.description}` }))}
+              hint={tariff ? `Effective ${tariff.valid_from} → ${tariff.valid_to}${tariff.sro ? ` · ${tariff.sro}` : ""}${tariff.permits.length ? ` · permits: ${tariff.permits.join(", ")}` : ""}` : undefined}
+            />
+            <ZSelect name="cls" label="Importer class (drives AT)" options={CLASSES.map((c) => ({ value: c, label: labelize(c) }))} />
+            <div className="grid grid-cols-2 gap-3">
+              <ZInput name="fob" label="FOB (USD)" type="number" min={0} inputClassName="tabular" />
+              <ZInput name="freight" label="Freight (USD)" type="number" min={0} inputClassName="tabular" />
+              <ZInput name="ins" label="Insurance (USD)" inputMode="decimal" placeholder="Blank = 1 % notional" transform={(x) => x.replace(/[^\d.]/g, "")} />
+              <ZInput name="fx" label="Customs FX (BDT/USD)" type="number" min={0} step="0.01" inputClassName="tabular" />
+            </div>
+            <Controller
+              control={form.control}
+              name="override"
+              render={({ field }) => (
+                <label className="flex items-center gap-2 pt-1 text-sm">
+                  <Switch
+                    checked={!!field.value}
+                    onCheckedChange={(on) => {
+                      if (on && resolved) form.setValue("manual", { cd: resolved.cd, rd: resolved.rd, sd: resolved.sd, vat: resolved.vat, at: resolved.at, ait: resolved.ait }, { shouldValidate: true })
+                      field.onChange(on)
+                    }}
+                  />{" "}
+                  Override rates (advance ruling / SRO)
+                </label>
+              )}
+            />
+            <div className="grid grid-cols-6 gap-1.5">
+              {LAYERS.map((k) =>
+                override ? (
+                  <ZInput key={k} name={`manual.${k}`} label={<span className="text-[11px] uppercase">{k}</span>} type="number" min={0} step="0.01" inputClassName="h-8 px-1.5 text-right tabular" aria-label={`${k.toUpperCase()} rate %`} />
+                ) : (
+                  <div key={k} className="grid gap-1.5">
+                    <Label className="text-[11px] uppercase">{k}</Label>
+                    <Input className="h-8 px-1.5 text-right tabular" disabled value={resolved ? resolved[k] : ""} aria-label={`${k.toUpperCase()} rate %`} />
+                  </div>
+                ),
               )}
             </div>
-            <div className="grid gap-1.5">
-              <Label className="text-xs">Importer class (drives AT)</Label>
-              <NativeSelect className="w-full" value={cls} onChange={(e) => setCls(e.target.value as ImporterClass)}>
-                {CLASSES.map((c) => (
-                  <NativeSelectOption key={c} value={c}>{labelize(c)}</NativeSelectOption>
-                ))}
-              </NativeSelect>
-            </div>
-            <div className="grid grid-cols-2 gap-3">
-              <NumField label="FOB (USD)" value={fob} onChange={setFob} />
-              <NumField label="Freight (USD)" value={freight} onChange={setFreight} />
-              <div className="grid gap-1.5">
-                <Label className="text-xs">Insurance (USD)</Label>
-                <Input inputMode="decimal" value={ins} onChange={(e) => setIns(e.target.value.replace(/[^\d.]/g, ""))} placeholder="Blank = 1 % notional" />
-              </div>
-              <NumField label="Customs FX (BDT/USD)" value={fx} onChange={setFx} step="0.01" />
-            </div>
-            <label className="flex items-center gap-2 pt-1 text-sm">
-              <Switch checked={override} onCheckedChange={setOverride} /> Override rates (advance ruling / SRO)
-            </label>
-            <div className="grid grid-cols-6 gap-1.5">
-              {LAYERS.map((k) => (
-                <div key={k} className="grid gap-1">
-                  <Label className="text-[11px] uppercase">{k}</Label>
-                  <Input
-                    className="h-8 px-1.5 text-right tabular"
-                    inputMode="decimal"
-                    disabled={!override}
-                    value={override ? manual[k] : rates[k]}
-                    onChange={(e) => setManual((m) => ({ ...m, [k]: Number(e.target.value) || 0 }))}
-                    aria-label={`${k.toUpperCase()} rate %`}
-                  />
-                </div>
-              ))}
-            </div>
             {resolved && !override && <p className="text-xs text-muted-foreground">AT from {resolved.at_source}</p>}
-          </div>
+          </ZForm>
         </Section>
 
+        {!r ? (
+          <Callout tone="warning" title="Fix the highlighted inputs">The duty is calculated as soon as every input is valid.</Callout>
+        ) : (
         <div className="space-y-4">
           {r.small_consignment_exempt && <Callout tone="good" title="Small consignment: duty-free">Assessable value is at or below Tk 4,000 (Customs Act s.18(1)).</Callout>}
           {r.insurance_notional && <Callout tone="info" title="Insurance not declared">A notional 1 % of FOB ({usd(r.insurance_used)}) was added to CIF.</Callout>}
@@ -132,7 +141,7 @@ function Calculator() {
             <Tile label="Recoverable (VAT/AT/AIT)" value={<Money value={r.recoverable_bdt} />} hint="Claimable as input credit / advance tax" />
           </div>
           <Section title="Cascade" contentClassName="px-0">
-            <DutyTable r={r} rates={rates} />
+            <DutyTable r={r} rates={rates ?? undefined} />
           </Section>
           <Section title="Landed cost">
             <KV
@@ -145,6 +154,7 @@ function Calculator() {
             />
           </Section>
         </div>
+        )}
       </div>
 
       <Section title="Golden tests" description="SRS §5 acceptance cases: the engine must reproduce these to the poisha" className="mt-4" contentClassName="px-0">
@@ -180,15 +190,6 @@ function Calculator() {
         </Table>
       </Section>
     </>
-  )
-}
-
-function NumField({ label, value, onChange, step }: { label: string; value: number; onChange: (n: number) => void; step?: string }) {
-  return (
-    <div className="grid gap-1.5">
-      <Label className="text-xs">{label}</Label>
-      <Input type="number" min={0} step={step} value={value} onChange={(e) => onChange(Number(e.target.value))} className="tabular" />
-    </div>
   )
 }
 

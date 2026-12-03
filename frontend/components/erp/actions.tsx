@@ -1,6 +1,6 @@
 "use client"
 
-import { createContext, use, useCallback, useRef, useState, useTransition, type ReactNode } from "react"
+import { createContext, use, useCallback, useRef, useState, type ReactNode } from "react"
 import { ShieldCheckIcon } from "lucide-react"
 import { stepUpMfa } from "@/app/actions/auth"
 import type { Problem } from "@/lib/workflow"
@@ -8,8 +8,11 @@ import type { EffectivePermissions } from "@/lib/rbac"
 import { useSession } from "./session"
 import { toast } from "@/components/ui/toast"
 import { Button } from "@/components/ui/button"
-import { Input } from "@/components/ui/input"
+import { useZodForm, ZForm, ZInput, ZSubmit } from "./rhf"
+import { otp, z } from "@/lib/validation"
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog"
+
+const stepUpSchema = z.object({ code: otp })
 
 type Action = (p: EffectivePermissions) => Problem | null
 
@@ -18,17 +21,14 @@ const Ctx = createContext<{ requestStepUp: () => Promise<EffectivePermissions | 
 export function StepUpProvider({ children }: { children: ReactNode }) {
   const { perms, setMfaVerified } = useSession()
   const [open, setOpen] = useState(false)
-  const [code, setCode] = useState("")
-  const [error, setError] = useState<string | null>(null)
-  const [pending, start] = useTransition()
+  const form = useZodForm(stepUpSchema, { code: "" })
   const resolver = useRef<((p: EffectivePermissions | null) => void) | null>(null)
 
   const requestStepUp = useCallback(() => {
-    setCode("")
-    setError(null)
+    form.reset({ code: "" })
     setOpen(true)
     return new Promise<EffectivePermissions | null>((res) => (resolver.current = res))
-  }, [])
+  }, [form])
 
   const close = (p: EffectivePermissions | null) => {
     setOpen(false)
@@ -47,25 +47,22 @@ export function StepUpProvider({ children }: { children: ReactNode }) {
             </DialogTitle>
             <DialogDescription>Approving a disbursement above BDT 500,000 requires re-verifying your authenticator within the last 5 minutes (RBAC-008). Demo code: 123456.</DialogDescription>
           </DialogHeader>
-          <form
-            onSubmit={(e) => {
-              e.preventDefault()
-              start(async () => {
-                const r = await stepUpMfa(code)
-                if (!r.ok) return setError(r.error ?? "Verification failed")
-                setMfaVerified(r.verifiedAt!)
-                close(perms ? { ...perms, mfa_verified_at: r.verifiedAt! } : null)
-              })
+          <ZForm
+            form={form}
+            onSubmit={async (v) => {
+              const r = await stepUpMfa(v.code)
+              if (!r.ok) return form.setError("code", { message: r.error ?? "Verification failed" })
+              setMfaVerified(r.verifiedAt!)
+              close(perms ? { ...perms, mfa_verified_at: r.verifiedAt! } : null)
             }}
             className="space-y-3"
           >
-            <Input autoFocus inputMode="numeric" maxLength={6} value={code} onChange={(e) => setCode(e.target.value)} placeholder="6-digit code" aria-label="Authenticator code" />
-            {error && <p role="alert" className="text-sm text-destructive">{error}</p>}
+            <ZInput name="code" autoFocus inputMode="numeric" maxLength={6} placeholder="6-digit code" aria-label="Authenticator code" transform={(x) => x.replace(/\D/g, "").slice(0, 6)} />
             <DialogFooter>
               <Button type="button" variant="outline" onClick={() => close(null)}>Cancel</Button>
-              <Button type="submit" disabled={pending || code.length < 6}>Verify</Button>
+              <ZSubmit>Verify</ZSubmit>
             </DialogFooter>
-          </form>
+          </ZForm>
         </DialogContent>
       </Dialog>
     </Ctx>

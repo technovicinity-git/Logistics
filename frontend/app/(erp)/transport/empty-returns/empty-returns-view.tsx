@@ -1,6 +1,6 @@
 "use client"
 
-import { useMemo, useState } from "react"
+import { useMemo } from "react"
 import { useDB, nowISO } from "@/lib/store"
 import { useIndex, useScopedJobIds } from "@/lib/lookups"
 import { recordEmptyReturn, settleDeposit } from "@/lib/transport"
@@ -12,9 +12,8 @@ import { PageHeader, StatusBadge, Mono, Stat, Section, Money } from "@/component
 import { DataTable, opts, type Column } from "@/components/erp/data-table"
 import { ClockCell } from "@/components/erp/clock-cell"
 import { useRun } from "@/components/erp/actions"
-import { Button } from "@/components/ui/button"
-import { Input } from "@/components/ui/input"
-import { NativeSelect, NativeSelectOption } from "@/components/ui/native-select"
+import { useZodForm, ZForm, ZInput, ZSelect, ZSubmit } from "@/components/erp/rhf"
+import { money, pick, z } from "@/lib/validation"
 
 export function EmptyReturnsView() {
   return (
@@ -80,23 +79,22 @@ function Returns() {
   )
 }
 
+const returnSchema = z.object({ depot: pick("Depot"), eir: z.string().trim().regex(/^[A-Za-z0-9/-]{4,30}$/, "Enter the EIR number (4–30 letters, digits, / or -)") })
+
 function ReturnRow({ r }: { r: EmptyReturn }) {
   const run = useRun()
   const ix = useIndex()
-  const [depot, setDepot] = useState(DEPOTS[0])
-  const [eir, setEir] = useState("")
+  const form = useZodForm(returnSchema, { depot: DEPOTS[0], eir: "" })
   return (
     <div className="flex flex-wrap items-center gap-2 rounded-lg border p-2.5 text-sm">
       <Mono className="font-medium">{r.container_no}</Mono>
       <span className="text-xs text-muted-foreground">{ix.job.get(r.job_id)?.job_no} · still out</span>
       <Can cap="transport.empty_return.manage">
-        <span className="ml-auto flex flex-wrap items-center gap-2">
-          <NativeSelect size="sm" value={depot} onChange={(e) => setDepot(e.target.value)} aria-label="Depot">
-            {DEPOTS.map((d) => <NativeSelectOption key={d} value={d}>{d}</NativeSelectOption>)}
-          </NativeSelect>
-          <Input className="h-7 w-36" value={eir} onChange={(e) => setEir(e.target.value)} placeholder="EIR number" aria-label="EIR number" />
-          <Button size="sm" onClick={() => run((p) => recordEmptyReturn(r.id, depot, eir, p), "Empty returned; detention clock stopped")}>Record return</Button>
-        </span>
+        <ZForm form={form} className="ml-auto flex flex-wrap items-start gap-2" onSubmit={(v) => run((p) => recordEmptyReturn(r.id, v.depot, v.eir, p), "Empty returned; detention clock stopped")}>
+          <ZSelect name="depot" size="sm" options={DEPOTS.map((d) => ({ value: d, label: d }))} />
+          <ZInput name="eir" inputClassName="h-7 w-36" placeholder="EIR number" aria-label="EIR number" />
+          <ZSubmit size="sm">Record return</ZSubmit>
+        </ZForm>
       </Can>
     </div>
   )
@@ -104,16 +102,16 @@ function ReturnRow({ r }: { r: EmptyReturn }) {
 
 function SettleRow({ r }: { r: EmptyReturn }) {
   const run = useRun()
-  const [ded, setDed] = useState("0")
+  const form = useZodForm(z.object({ deduction: money("Deduction").max(r.deposit_bdt, `Can’t deduct more than the ৳${r.deposit_bdt.toLocaleString("en-IN")} deposit`) }), { deduction: 0 })
   return (
     <div className="flex flex-wrap items-center gap-2 rounded-lg border p-2.5 text-sm">
       <Mono className="font-medium">{r.container_no}</Mono>
       <span className="text-xs text-muted-foreground">Returned {fmtDateTime(r.returned_at)} · EIR {r.eir_no} · deposit <Money value={r.deposit_bdt} decimals={0} /></span>
       <Can cap="transport.empty_return.manage">
-        <span className="ml-auto flex items-center gap-2">
-          <Input className="h-7 w-28 text-right" inputMode="numeric" value={ded} onChange={(e) => setDed(e.target.value.replace(/\D/g, ""))} aria-label="Deduction (BDT)" />
-          <Button size="sm" variant="outline" onClick={() => run((p) => settleDeposit(r.id, Number(ded), p), Number(ded) ? "Deposit settled with deduction" : "Deposit refunded")}>Settle deposit</Button>
-        </span>
+        <ZForm form={form} className="ml-auto flex items-start gap-2" onSubmit={(v) => run((p) => settleDeposit(r.id, v.deduction, p), v.deduction ? "Deposit settled with deduction" : "Deposit refunded")}>
+          <ZInput name="deduction" type="number" min={0} inputMode="numeric" inputClassName="h-7 w-28 text-right" aria-label="Deduction (BDT)" />
+          <ZSubmit size="sm" variant="outline">Settle deposit</ZSubmit>
+        </ZForm>
       </Can>
     </div>
   )

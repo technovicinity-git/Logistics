@@ -269,7 +269,7 @@ export function convertToJob(quotationId: string, p: EffectivePermissions) {
 
 /* ---------------- customer master (FR-CRM-001) and lead conversion ---------------- */
 
-export const IMPORTER_CLASSES: ImporterClass[] = ["COMMERCIAL", "MANUFACTURER", "BONDED_EOU", "FTZ", "SRO_EXEMPT"]
+export const IMPORTER_CLASSES = ["COMMERCIAL", "MANUFACTURER", "BONDED_EOU", "FTZ", "SRO_EXEMPT"] as const satisfies readonly ImporterClass[]
 const BIN_RE = /^\d{9}-\d{4}$/
 const TIN_RE = /^\d{12}$/
 

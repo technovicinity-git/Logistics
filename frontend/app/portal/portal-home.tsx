@@ -11,15 +11,14 @@ import { createInquiry } from "@/lib/crm"
 import { postPreAlert, submitVendorBill } from "@/lib/finance"
 import { submitFeedback } from "@/lib/mgmt"
 import { fmtDate, labelize, MODE_LABEL } from "@/lib/format"
-import type { Direction, Job, Mode } from "@/lib/types"
+import type { Job } from "@/lib/types"
 import { useSession } from "@/components/erp/session"
 import { Section, Stat, StatusBadge, Mono, Money, EmptyState } from "@/components/erp/ui"
 import { usePortalAs, usePortalRun } from "./portal-as"
-import { Fld } from "@/components/erp/form"
+import { useZodForm, ZCheckGroup, ZForm, ZInput, ZSelect, ZSubmit } from "@/components/erp/rhf"
+import { count, hsCode, optText, orEmpty, positive, text, z } from "@/lib/validation"
+import { Controller } from "react-hook-form"
 import { Button } from "@/components/ui/button"
-import { Input } from "@/components/ui/input"
-import { Checkbox } from "@/components/ui/checkbox"
-import { NativeSelect, NativeSelectOption } from "@/components/ui/native-select"
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog"
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table"
 
@@ -128,48 +127,68 @@ function CustomerHome() {
   )
 }
 
+const surveySchema = z
+  .object({
+    csat: count("Rating", 0, 5).min(1, "Pick 1 to 5 stars"),
+    nps: z.string().regex(/^(10|[0-9])$/, "Pick 0 to 10"),
+    rootCause: z.string(),
+    comment: optText("Comment", 500),
+  })
+  .refine((v) => v.csat > 2 || !!v.rootCause, { path: ["rootCause"], message: "Tell us what went wrong" })
+
 function Survey({ job }: { job: Job }) {
   const run = usePortalRun()
-  const [csat, setCsat] = useState(0)
-  const [nps, setNps] = useState(9)
-  const [rc, setRc] = useState("")
-  const [comment, setComment] = useState("")
+  const form = useZodForm(surveySchema, { csat: 0, nps: "9", rootCause: "", comment: "" })
+  const csat = Number(form.watch("csat"))
   return (
     <Section title={`How did we do on ${job.job_no}?`} description="Takes 20 seconds. Low scores go straight to the branch manager.">
-      <div className="flex flex-wrap items-center gap-4">
-        <span className="flex gap-1" role="radiogroup" aria-label="Satisfaction">
-          {[1, 2, 3, 4, 5].map((n) => (
-            <button key={n} type="button" role="radio" aria-checked={csat === n} aria-label={`${n} star`} onClick={() => setCsat(n)}>
-              <StarIcon className={`size-7 ${n <= csat ? "fill-amber-400 text-amber-400" : "text-zinc-300"}`} />
-            </button>
-          ))}
-        </span>
-        <Fld label="Likely to recommend us (0–10)">
-          <NativeSelect value={String(nps)} onChange={(e) => setNps(Number(e.target.value))}>{Array.from({ length: 11 }, (_, i) => <NativeSelectOption key={i} value={String(i)}>{i}</NativeSelectOption>)}</NativeSelect>
-        </Fld>
-        {csat > 0 && csat <= 2 && (
-          <Fld label="What went wrong?">
-            <NativeSelect value={rc} onChange={(e) => setRc(e.target.value)}>
-              <NativeSelectOption value="">Choose…</NativeSelectOption>
-              {["DELAY", "CARGO_DAMAGE", "BILLING_DISPUTE", "DOC_MISMATCH"].map((x) => <NativeSelectOption key={x} value={x}>{labelize(x)}</NativeSelectOption>)}
-            </NativeSelect>
-          </Fld>
-        )}
-        <Input className="min-w-56 flex-1" placeholder="Comment (optional)" value={comment} onChange={(e) => setComment(e.target.value)} />
-        <Button disabled={!csat} onClick={() => run((p) => submitFeedback({ jobId: job.id, csat, nps, rootCause: rc || null, comment }, p), "Thank you for your feedback")}>Send</Button>
-      </div>
+      <ZForm
+        form={form}
+        className="flex flex-wrap items-start gap-4"
+        onSubmit={(v) => run((p) => submitFeedback({ jobId: job.id, csat: v.csat, nps: Number(v.nps), rootCause: v.csat <= 2 ? v.rootCause : null, comment: v.comment }, p), "Thank you for your feedback")}
+      >
+        <Controller
+          control={form.control}
+          name="csat"
+          render={({ field, fieldState }) => (
+            <div className="grid gap-1">
+              <span className="flex gap-1" role="radiogroup" aria-label="Satisfaction" aria-invalid={!!fieldState.error}>
+                {[1, 2, 3, 4, 5].map((n) => (
+                  <button key={n} type="button" role="radio" aria-checked={field.value === n} aria-label={`${n} star`} onClick={() => field.onChange(n)} onBlur={field.onBlur}>
+                    <StarIcon className={`size-7 ${n <= Number(field.value) ? "fill-amber-400 text-amber-400" : "text-zinc-300"}`} />
+                  </button>
+                ))}
+              </span>
+              {fieldState.error && <p role="alert" className="text-xs text-destructive">{fieldState.error.message}</p>}
+            </div>
+          )}
+        />
+        <ZSelect name="nps" label="Likely to recommend us (0–10)" options={Array.from({ length: 11 }, (_, i) => ({ value: String(i), label: String(i) }))} />
+        {csat > 0 && csat <= 2 && <ZSelect name="rootCause" label="What went wrong?" placeholder="Choose…" options={["DELAY", "CARGO_DAMAGE", "BILLING_DISPUTE", "DOC_MISMATCH"].map((x) => ({ value: x, label: labelize(x) }))} />}
+        <ZInput name="comment" label="Comment (optional)" className="min-w-56 flex-1" />
+        <ZSubmit className="mt-5">Send</ZSubmit>
+      </ZForm>
     </Section>
   )
 }
 
+const LOCODE = z.string().trim().toUpperCase().regex(/^[A-Z]{5}$/, "Use a 5-letter UN/LOCODE, e.g. CNSHA")
+const quoteSchema = z
+  .object({
+    direction: z.enum(["IMPORT", "EXPORT"]),
+    mode: z.enum(["SEA_FCL", "SEA_LCL", "AIR", "LAND"]),
+    origin: LOCODE,
+    destination: LOCODE,
+    commodity: text("Commodity", 3, 120),
+    hs_code: orEmpty(hsCode),
+    packages: count("Packages", 1),
+    gross_weight_kg: positive("Gross weight"),
+    volume_cbm: positive("Volume"),
+    cargo_value_usd: positive("Cargo value"),
+  })
+  .refine((v) => v.origin !== v.destination, { path: ["destination"], message: "From and To must be different places" })
+
 function QuoteDialog({ open, onOpenChange }: { open: boolean; onOpenChange: (o: boolean) => void }) {
-  const db = useDB()
-  const run = usePortalRun()
-  const { partyId } = usePortalAs()
-  const party = db.parties.find((p) => p.id === partyId)
-  const [f, setF] = useState({ direction: "IMPORT" as Direction, mode: "SEA_FCL" as Mode, origin: "CNSHA", destination: "BDCGP", commodity: "", hs_code: "", packages: 100, gross_weight_kg: 5000, volume_cbm: 20, cargo_value_usd: 20000, containers: 1, incoterm: "FOB" })
-  const set = <K extends keyof typeof f>(k: K, v: (typeof f)[K]) => setF((x) => ({ ...x, [k]: v }))
-  const places = [...reference.ports.map((p) => p.code), ...reference.locations.map((l) => l.locode)]
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="sm:max-w-xl">
@@ -177,33 +196,47 @@ function QuoteDialog({ open, onOpenChange }: { open: boolean; onOpenChange: (o: 
           <DialogTitle>Request a quote</DialogTitle>
           <DialogDescription>Our pricing team replies with a quotation, usually the same working day.</DialogDescription>
         </DialogHeader>
-        <datalist id="portal-places">{places.map((p) => <option key={p} value={p} />)}</datalist>
-        <div className="grid grid-cols-2 gap-3">
-          <Fld label="Direction"><NativeSelect className="w-full" value={f.direction} onChange={(e) => set("direction", e.target.value as Direction)}><NativeSelectOption value="IMPORT">Import</NativeSelectOption><NativeSelectOption value="EXPORT">Export</NativeSelectOption></NativeSelect></Fld>
-          <Fld label="Mode"><NativeSelect className="w-full" value={f.mode} onChange={(e) => set("mode", e.target.value as Mode)}>{Object.entries(MODE_LABEL).map(([v, l]) => <NativeSelectOption key={v} value={v}>{l}</NativeSelectOption>)}</NativeSelect></Fld>
-          <Fld label="From (UN/LOCODE)"><Input list="portal-places" value={f.origin} onChange={(e) => set("origin", e.target.value.toUpperCase())} /></Fld>
-          <Fld label="To (UN/LOCODE)"><Input list="portal-places" value={f.destination} onChange={(e) => set("destination", e.target.value.toUpperCase())} /></Fld>
-          <Fld label="Commodity"><Input value={f.commodity} onChange={(e) => set("commodity", e.target.value)} /></Fld>
-          <Fld label="HS code (if known)"><Input inputMode="numeric" value={f.hs_code} onChange={(e) => set("hs_code", e.target.value.replace(/\D/g, "").slice(0, 8))} /></Fld>
-          <Fld label="Packages"><Input type="number" value={f.packages} onChange={(e) => set("packages", Number(e.target.value))} /></Fld>
-          <Fld label="Gross weight (kg)"><Input type="number" value={f.gross_weight_kg} onChange={(e) => set("gross_weight_kg", Number(e.target.value))} /></Fld>
-          <Fld label="Volume (CBM)"><Input type="number" value={f.volume_cbm} onChange={(e) => set("volume_cbm", Number(e.target.value))} /></Fld>
-          <Fld label="Cargo value (USD)"><Input type="number" value={f.cargo_value_usd} onChange={(e) => set("cargo_value_usd", Number(e.target.value))} /></Fld>
-        </div>
-        <DialogFooter>
-          <Button variant="outline" onClick={() => onOpenChange(false)}>Cancel</Button>
-          <Button
-            disabled={!f.commodity.trim()}
-            onClick={async () => {
-              const ok = await run((p) => createInquiry({ customer_id: party?.id ?? null, lead_name: null, branch_id: party?.branch_id ?? reference.branches[0].id, direction: f.direction, mode: f.mode, incoterm: f.incoterm, origin: f.origin, destination: f.destination, commodity: f.commodity, hs_code: f.hs_code, packages: f.packages, gross_weight_kg: f.gross_weight_kg, net_weight_kg: f.gross_weight_kg * 0.95, volume_cbm: f.volume_cbm, containers: f.mode === "SEA_FCL" ? [{ type: "40HC", count: f.containers }] : [], warehousing: false, bonded: false, cargo_value_usd: f.cargo_value_usd }, p).error, "Quote request sent")
-              if (ok) onOpenChange(false)
-            }}
-          >
-            <SendIcon /> Send request
-          </Button>
-        </DialogFooter>
+        {open && <QuoteForm onClose={() => onOpenChange(false)} />}
       </DialogContent>
     </Dialog>
+  )
+}
+
+function QuoteForm({ onClose }: { onClose: () => void }) {
+  const db = useDB()
+  const run = usePortalRun()
+  const { partyId } = usePortalAs()
+  const party = db.parties.find((p) => p.id === partyId)
+  const places = [...reference.ports.map((p) => p.code), ...reference.locations.map((l) => l.locode)]
+  const form = useZodForm(quoteSchema, { direction: "IMPORT", mode: "SEA_FCL", origin: "CNSHA", destination: "BDCGP", commodity: "", hs_code: "", packages: 100, gross_weight_kg: 5000, volume_cbm: 20, cargo_value_usd: 20000 })
+  const upper = (v: string) => v.toUpperCase()
+  return (
+    <ZForm
+      form={form}
+      className="grid gap-4"
+      onSubmit={async (f) => {
+        const ok = await run((p) => createInquiry({ customer_id: party?.id ?? null, lead_name: null, branch_id: party?.branch_id ?? reference.branches[0].id, direction: f.direction, mode: f.mode, incoterm: "FOB", origin: f.origin, destination: f.destination, commodity: f.commodity, hs_code: f.hs_code, packages: f.packages, gross_weight_kg: f.gross_weight_kg, net_weight_kg: f.gross_weight_kg * 0.95, volume_cbm: f.volume_cbm, containers: f.mode === "SEA_FCL" ? [{ type: "40HC", count: 1 }] : [], warehousing: false, bonded: false, cargo_value_usd: f.cargo_value_usd }, p).error, "Quote request sent")
+        if (ok) onClose()
+      }}
+    >
+      <datalist id="portal-places">{places.map((p) => <option key={p} value={p} />)}</datalist>
+      <div className="grid grid-cols-2 gap-3">
+        <ZSelect name="direction" label="Direction" options={[{ value: "IMPORT", label: "Import" }, { value: "EXPORT", label: "Export" }]} />
+        <ZSelect name="mode" label="Mode" options={Object.entries(MODE_LABEL).map(([v, l]) => ({ value: v, label: l }))} />
+        <ZInput name="origin" label="From (UN/LOCODE)" list="portal-places" transform={upper} />
+        <ZInput name="destination" label="To (UN/LOCODE)" list="portal-places" transform={upper} />
+        <ZInput name="commodity" label="Commodity" />
+        <ZInput name="hs_code" label="HS code (if known)" inputMode="numeric" transform={(v) => v.replace(/\D/g, "").slice(0, 8)} />
+        <ZInput name="packages" label="Packages" type="number" min={1} />
+        <ZInput name="gross_weight_kg" label="Gross weight (kg)" type="number" min={0} />
+        <ZInput name="volume_cbm" label="Volume (CBM)" type="number" min={0} step="0.01" />
+        <ZInput name="cargo_value_usd" label="Cargo value (USD)" type="number" min={0} />
+      </div>
+      <DialogFooter>
+        <Button type="button" variant="outline" onClick={onClose}>Cancel</Button>
+        <ZSubmit><SendIcon /> Send request</ZSubmit>
+      </DialogFooter>
+    </ZForm>
   )
 }
 
@@ -211,9 +244,7 @@ function QuoteDialog({ open, onOpenChange }: { open: boolean; onOpenChange: (o: 
 
 function AgentHome() {
   const db = useDB()
-  const run = usePortalRun()
   const jobs = useMemo(() => db.jobs.filter((j) => j.direction === "IMPORT" && j.origin.startsWith("CN") && j.status === "ACTIVE"), [db.jobs])
-  const [msg, setMsg] = useState<Record<string, string>>({})
   return (
     <div className="space-y-4">
       <div>
@@ -224,11 +255,7 @@ function AgentHome() {
       <Section title="Send a pre-alert" description="Posts to the shipment timeline and notifies the freight coordinator">
         <ul className="divide-y">
           {jobs.filter((j) => ["OPENED", "DOCS_PENDING", "DOCS_VERIFIED", "BOOKED", "STUFFED", "IN_TRANSIT"].includes(j.stage)).map((j) => (
-            <li key={j.id} className="flex flex-wrap items-center gap-2 py-2 text-sm">
-              <Mono>{j.job_no}</Mono>
-              <Input className="min-w-64 flex-1" placeholder="e.g. Sailed 01 Dec on MV …, OBL couriered DHL 1234" value={msg[j.id] ?? ""} onChange={(e) => setMsg({ ...msg, [j.id]: e.target.value })} />
-              <Button size="sm" disabled={!msg[j.id]?.trim()} onClick={async () => { if (await run((p) => postPreAlert(j.id, msg[j.id], p), "Pre-alert sent")) setMsg({ ...msg, [j.id]: "" }) }}><SendIcon /> Send</Button>
-            </li>
+            <PreAlertRow key={j.id} job={j} />
           ))}
         </ul>
       </Section>
@@ -236,7 +263,29 @@ function AgentHome() {
   )
 }
 
+const preAlertSchema = z.object({ message: text("Pre-alert", 10, 500) })
+
+function PreAlertRow({ job }: { job: Job }) {
+  const run = usePortalRun()
+  const form = useZodForm(preAlertSchema, { message: "" })
+  return (
+    <li className="py-2 text-sm">
+      <ZForm form={form} className="flex flex-wrap items-start gap-2" onSubmit={async (v) => { if (await run((p) => postPreAlert(job.id, v.message, p), "Pre-alert sent")) form.reset() }}>
+        <Mono className="pt-1.5">{job.job_no}</Mono>
+        <ZInput name="message" aria-label={`Pre-alert for ${job.job_no}`} className="min-w-64 flex-1" placeholder="e.g. Sailed 01 Dec on MV …, OBL couriered DHL 1234" />
+        <ZSubmit size="sm"><SendIcon /> Send</ZSubmit>
+      </ZForm>
+    </li>
+  )
+}
+
 /* ---------------- hired transport vendor ---------------- */
+
+const vendorBillSchema = z.object({
+  tripIds: z.array(z.string()).min(1, "Tick at least one trip"),
+  vendorRef: text("Your bill no.", 3, 40),
+  amount: positive("Amount"),
+})
 
 function VendorHome() {
   const db = useDB()
@@ -247,9 +296,7 @@ function VendorHome() {
   const billed = new Set(bills.flatMap((b) => b.trip_ids))
   const trips = db.trips.filter((t) => billed.has(t.id) || ix.vehicle.get(t.vehicle_id ?? "")?.vendor_id === party)
   const unbilled = trips.filter((t) => !billed.has(t.id) && t.status === "DELIVERED")
-  const [sel, setSel] = useState<string[]>([])
-  const [ref, setRef] = useState("")
-  const [amt, setAmt] = useState("")
+  const form = useZodForm(vendorBillSchema, { tripIds: [], vendorRef: "", amount: Number.NaN })
   return (
     <div className="space-y-4">
       <div>
@@ -266,16 +313,18 @@ function VendorHome() {
         {unbilled.length === 0 ? (
           <p className="text-sm text-muted-foreground">All your delivered trips are billed.</p>
         ) : (
-          <div className="space-y-2">
-            {unbilled.map((t) => (
-              <label key={t.id} className="flex items-center gap-2 text-sm"><Checkbox checked={sel.includes(t.id)} onCheckedChange={(v) => setSel((s) => (v ? [...s, t.id] : s.filter((x) => x !== t.id)))} /><Mono>{t.trip_no}</Mono><span className="text-xs text-muted-foreground">{t.route} · delivered {fmtDate(t.delivered_at)}</span></label>
-            ))}
-            <div className="flex flex-wrap gap-2">
-              <Input className="w-48" placeholder="Your bill no." value={ref} onChange={(e) => setRef(e.target.value)} />
-              <Input className="w-40" inputMode="numeric" placeholder="Amount (BDT)" value={amt} onChange={(e) => setAmt(e.target.value.replace(/\D/g, ""))} />
-              <Button onClick={async () => { if (await run((p) => submitVendorBill({ tripIds: sel, vendorRef: ref, amount: Number(amt) }, p), "Bill submitted")) { setSel([]); setRef(""); setAmt("") } }}>Submit bill</Button>
+          <ZForm form={form} className="space-y-3" onSubmit={async (v) => { if (await run((p) => submitVendorBill(v, p), "Bill submitted")) form.reset() }}>
+            <ZCheckGroup
+              name="tripIds"
+              label="Trips on this bill"
+              options={unbilled.map((t) => ({ value: t.id, label: <><Mono>{t.trip_no}</Mono><span className="text-xs text-muted-foreground">{t.route} · delivered {fmtDate(t.delivered_at)}</span></> }))}
+            />
+            <div className="flex flex-wrap items-start gap-2">
+              <ZInput name="vendorRef" label="Your bill no." className="w-48" />
+              <ZInput name="amount" label="Amount (BDT)" type="number" min={1} inputMode="numeric" className="w-40" />
+              <ZSubmit className="mt-5">Submit bill</ZSubmit>
             </div>
-          </div>
+          </ZForm>
         )}
       </Section>
       <Section title="Your bills" contentClassName="px-0">

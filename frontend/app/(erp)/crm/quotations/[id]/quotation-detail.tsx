@@ -17,8 +17,8 @@ import { LeadBanner } from "@/components/erp/customer-dialog"
 import { WithParams } from "@/components/erp/params"
 import { useRun } from "@/components/erp/actions"
 import { Button } from "@/components/ui/button"
-import { Input } from "@/components/ui/input"
-import { Label } from "@/components/ui/label"
+import { useZodForm, ZForm, ZInput, ZSubmit } from "@/components/erp/rhf"
+import { z } from "@/lib/validation"
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog"
 
 export function QuotationDetail({ params }: { params: Promise<{ id: string }> }) {
@@ -36,7 +36,6 @@ function Quote({ id }: { id: string }) {
   const router = useRouter()
   const { ownWork } = useSession()
   const [wonOpen, setWonOpen] = useState(false)
-  const [wo, setWo] = useState("")
   const q = db.quotations.find((x) => x.id === id)
   if (!q) return <EmptyState title="Quotation not found" />
   const inq = db.inquiries.find((i) => i.id === q.inquiry_id)!
@@ -230,23 +229,27 @@ function Quote({ id }: { id: string }) {
             <DialogTitle>Mark {q.qt_no} as won</DialogTitle>
             <DialogDescription>Record the signed Service Agreement / Work Order. Winning freezes cost sheet {cs?.cs_no} as the Job Cost Baseline.</DialogDescription>
           </DialogHeader>
-          <div className="grid gap-1.5">
-            <Label htmlFor="wo">Work order number</Label>
-            <Input id="wo" value={wo} onChange={(e) => setWo(e.target.value)} placeholder="WO-2026-…" />
-          </div>
-          <DialogFooter>
-            <Button variant="outline" onClick={() => setWonOpen(false)}>Cancel</Button>
-            <Button
-              onClick={async () => {
-                if (await run((p) => markQuotation(q.id, "WON", wo, p), "Quotation won and baseline frozen")) setWonOpen(false)
-              }}
-            >
-              Confirm won
-            </Button>
-          </DialogFooter>
+          {wonOpen && <WonForm onClose={() => setWonOpen(false)} onSubmit={(wo) => run((p) => markQuotation(q.id, "WON", wo, p), "Quotation won and baseline frozen")} />}
         </DialogContent>
       </Dialog>
     </>
+  )
+}
+
+const wonSchema = z.object({
+  wo: z.string().trim().min(1, "Work order number is required").regex(/^[A-Za-z0-9/-]{3,40}$/, "Work order no.: 3–40 letters, digits, - or /"),
+})
+
+function WonForm({ onClose, onSubmit }: { onClose: () => void; onSubmit: (wo: string) => Promise<boolean> }) {
+  const form = useZodForm(wonSchema, { wo: "" })
+  return (
+    <ZForm form={form} className="grid gap-4" onSubmit={async (v) => { if (await onSubmit(v.wo)) onClose() }}>
+      <ZInput name="wo" label="Work order number" placeholder="WO-2026-…" inputClassName="font-mono" autoFocus />
+      <DialogFooter>
+        <Button type="button" variant="outline" onClick={onClose}>Cancel</Button>
+        <ZSubmit>Confirm won</ZSubmit>
+      </DialogFooter>
+    </ZForm>
   )
 }
 

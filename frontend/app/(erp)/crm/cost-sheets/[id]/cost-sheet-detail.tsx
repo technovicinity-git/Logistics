@@ -1,7 +1,6 @@
 "use client"
 
 import Link from "next/link"
-import { useState } from "react"
 import { useRouter } from "next/navigation"
 import { ArrowLeftIcon, CheckIcon, FileSignatureIcon, SendIcon, XIcon } from "lucide-react"
 import { useDB } from "@/lib/store"
@@ -16,8 +15,9 @@ import { WithParams } from "@/components/erp/params"
 import { useRun } from "@/components/erp/actions"
 import { useSeesCost } from "../cost-sheets-view"
 import { Button } from "@/components/ui/button"
+import { useZodForm, ZField, ZForm, ZSubmit, ZTextarea } from "@/components/erp/rhf"
+import { money, optText, z } from "@/lib/validation"
 import { Input } from "@/components/ui/input"
-import { Textarea } from "@/components/ui/textarea"
 import { Table, TableBody, TableCell, TableFooter, TableHead, TableHeader, TableRow } from "@/components/ui/table"
 
 export function CostSheetDetail({ params }: { params: Promise<{ id: string }> }) {
@@ -36,7 +36,6 @@ function Sheet({ id }: { id: string }) {
   const { can, ownWork } = useSession()
   const seesCost = useSeesCost()
   const m = useMoney()
-  const [reason, setReason] = useState("")
   const cs = db.cost_sheets.find((c) => c.id === id)
   if (!cs) return <EmptyState title="Cost sheet not found" />
   const inq = db.inquiries.find((i) => i.id === cs.inquiry_id)!
@@ -206,10 +205,7 @@ function Sheet({ id }: { id: string }) {
         </Section>
         {editable && (
           <Section title="Submit" description={below ? "Below the floor: add a justification for the approver." : "At or above the floor: approves automatically."}>
-            {below && <Textarea value={reason} onChange={(e) => setReason(e.target.value)} placeholder="e.g. Strategic account, matching competitor quote for annual contract" className="mb-3" />}
-            <Button onClick={() => run((p) => submitCostSheet(cs.id, reason, p), below ? "Sent for discount approval" : "Cost sheet approved")}>
-              <SendIcon /> {below ? "Submit for approval" : "Submit & approve"}
-            </Button>
+            <SubmitForm key={String(below)} below={below} onSubmit={(reason) => run((p) => submitCostSheet(cs.id, reason, p), below ? "Sent for discount approval" : "Cost sheet approved")} />
           </Section>
         )}
       </div>
@@ -227,20 +223,48 @@ function SummaryTile({ label, value, hint }: { label: string; value: React.React
   )
 }
 
-function SellInput({ line, onCommit }: { line: CostLine; onCommit: (v: number) => void }) {
-  const [v, setV] = useState(String(line.sell_bdt))
+const submitSchema = z.object({ below: z.boolean(), reason: optText("Justification", 500) }).refine((v) => !v.below || v.reason.length >= 15, {
+  path: ["reason"],
+  message: "Explain why the margin is below the floor (at least 15 characters)",
+})
+
+function SubmitForm({ below, onSubmit }: { below: boolean; onSubmit: (reason: string) => unknown }) {
+  const form = useZodForm(submitSchema, { below, reason: "" })
   return (
-    <Input
-      aria-label={`Sell price for ${line.description}`}
-      className="ml-auto h-7 w-32 text-right tabular"
-      inputMode="decimal"
-      value={v}
-      onChange={(e) => setV(e.target.value)}
-      onBlur={() => {
-        const n = Number(v)
-        if (Number.isFinite(n) && n >= 0 && n !== line.sell_bdt) onCommit(Math.round(n * 100) / 100)
-      }}
-      onKeyDown={(e) => e.key === "Enter" && (e.target as HTMLInputElement).blur()}
-    />
+    <ZForm form={form} className="grid gap-3" onSubmit={(v) => onSubmit(v.below ? v.reason : "")}>
+      {below && <ZTextarea name="reason" label="Justification for the approver" placeholder="e.g. Strategic account, matching competitor quote for annual contract" />}
+      <ZSubmit className="justify-self-start">
+        <SendIcon /> {below ? "Submit for approval" : "Submit & approve"}
+      </ZSubmit>
+    </ZForm>
+  )
+}
+
+const sellSchema = z.object({ sell: money("Sell price") })
+
+/** Inline sell-price cell: validates as you type, saves on blur or Enter when valid. */
+function SellInput({ line, onCommit }: { line: CostLine; onCommit: (v: number) => void }) {
+  const form = useZodForm(sellSchema, { sell: line.sell_bdt }, "onChange")
+  const commit = form.handleSubmit((v) => {
+    const n = Math.round(v.sell * 100) / 100
+    if (n !== line.sell_bdt) onCommit(n)
+  })
+  return (
+    <ZForm form={form} className="ml-auto w-32" onSubmit={() => commit()}>
+      <ZField name="sell">
+        {(a) => (
+          <Input
+            {...a}
+            {...form.register("sell", { valueAsNumber: true, onBlur: () => void commit() })}
+            type="number"
+            min={0}
+            step="any"
+            aria-label={`Sell price for ${line.description}`}
+            className="h-7 text-right tabular"
+            inputMode="decimal"
+          />
+        )}
+      </ZField>
+    </ZForm>
   )
 }

@@ -1,6 +1,5 @@
 "use client"
 
-import { useState } from "react"
 import { FileCheckIcon, FileXIcon, RotateCwIcon, SendIcon } from "lucide-react"
 import { useDB, nowISO } from "@/lib/store"
 import { useIndex } from "@/lib/lookups"
@@ -11,8 +10,8 @@ import { Guard, useSession } from "@/components/erp/session"
 import { PageHeader, Section, StatusBadge, Mono, Stat } from "@/components/erp/ui"
 import { DataTable, opts, type Column } from "@/components/erp/data-table"
 import { useRun } from "@/components/erp/actions"
-import { Button } from "@/components/ui/button"
-import { Input } from "@/components/ui/input"
+import { useZodForm, ZForm, ZInput, ZSubmit } from "@/components/erp/rhf"
+import { futureDate, z } from "@/lib/validation"
 import { cn } from "@/lib/utils"
 
 export function ComplianceView() {
@@ -78,10 +77,12 @@ function Compliance() {
   )
 }
 
+const ackSchema = z.object({ ack: z.string().trim().min(1, "Acknowledgement no. is required").regex(/^[A-Za-z0-9/-]{4,40}$/, "Acknowledgement no.: 4–40 letters, digits, - or /") })
+
 function FilingRow({ f, today }: { f: ComplianceFiling; today: string }) {
   const run = useRun()
   const { can } = useSession()
-  const [ack, setAck] = useState("")
+  const form = useZodForm(ackSchema, { ack: "" })
   const d = renewalTier(f.due_date, today).days
   const canFile = can("compliance.manage") || can("finance.invoice.finalize")
   return (
@@ -92,24 +93,28 @@ function FilingRow({ f, today }: { f: ComplianceFiling; today: string }) {
       </div>
       <StatusBadge value={f.status} tone={f.status === "FILED" ? "green" : d < 0 ? "red" : d <= 15 ? "amber" : "gray"} />
       {f.status !== "FILED" && canFile && (
-        <span className="flex items-center gap-1.5">
-          <Input className="h-7 w-36 text-xs" placeholder="Acknowledgement no." value={ack} onChange={(e) => setAck(e.target.value)} aria-label="Acknowledgement number" />
-          <Button size="xs" variant="outline" disabled={!ack.trim()} onClick={() => run((p) => markFiled(f.id, ack, p), "Filing recorded")}><SendIcon /> Mark filed</Button>
-        </span>
+        <ZForm form={form} className="flex items-start gap-1.5" onSubmit={(v) => run((p) => markFiled(f.id, v.ack, p), "Filing recorded")}>
+          <ZInput name="ack" className="w-44" inputClassName="h-7 text-xs font-mono" placeholder="Acknowledgement no." aria-label="Acknowledgement number" />
+          <ZSubmit size="xs" variant="outline"><SendIcon /> Mark filed</ZSubmit>
+        </ZForm>
       )}
     </li>
   )
 }
 
+const renewSchema = z.object({ until: futureDate("Renewed until") })
+
 function LicenceRenew({ l }: { l: CompanyLicence }) {
   const run = useRun()
   const { can } = useSession()
-  const [d, setD] = useState("")
+  const form = useZodForm(renewSchema, { until: "" })
   if (!can("compliance.manage")) return null
   return (
     <span className="flex items-center gap-1.5" onClick={(e) => e.stopPropagation()}>
-      <Input type="date" className="h-7 w-36 text-xs" value={d} onChange={(e) => setD(e.target.value)} aria-label="Renewed until" />
-      <Button size="xs" variant="outline" disabled={!d} onClick={() => run((p) => renewLicence(l.id, d, p), "Licence renewed")}><RotateCwIcon /> Renew</Button>
+      <ZForm form={form} className="flex items-start gap-1.5" onSubmit={(v) => run((p) => renewLicence(l.id, v.until, p), "Licence renewed")}>
+        <ZInput name="until" type="date" className="w-40" inputClassName="h-7 text-xs" aria-label="Renewed until" />
+        <ZSubmit size="xs" variant="outline"><RotateCwIcon /> Renew</ZSubmit>
+      </ZForm>
     </span>
   )
 }

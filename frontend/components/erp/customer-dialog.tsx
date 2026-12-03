@@ -7,12 +7,10 @@ import { createCustomer, customerToInput, emptyCustomer, IMPORTER_CLASSES, linkL
 import { labelize } from "@/lib/format"
 import type { Party } from "@/lib/types"
 import { useRun } from "@/components/erp/actions"
-import { Fld } from "@/components/erp/form"
+import { useZodForm, ZForm, ZInput, ZSelect, ZSubmit, ZSwitch } from "@/components/erp/rhf"
+import { bdPhone, bin, count, isoDate, money, optEmail, optText, orEmpty, pick, text, tin, z } from "@/lib/validation"
 import { Callout } from "@/components/erp/ui"
 import { Button } from "@/components/ui/button"
-import { Input } from "@/components/ui/input"
-import { Switch } from "@/components/ui/switch"
-import { NativeSelect, NativeSelectOption } from "@/components/ui/native-select"
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog"
 
 type Mode = { kind: "create"; branchId?: string } | { kind: "lead"; inquiryId: string; leadName: string; branchId: string } | { kind: "edit"; customer: Party }
@@ -28,17 +26,41 @@ export function CustomerDialog({ open, onOpenChange, mode, onSaved }: { open: bo
   )
 }
 
+const customerSchema = z
+  .object({
+    name: text("Registered name", 3, 120),
+    branch_id: pick("Branch"),
+    contact_person: optText("Contact person", 100),
+    phone: bdPhone,
+    email: optEmail,
+    address: text("Address", 5, 300),
+    bin_no: bin,
+    tin_no: tin,
+    irc_no: optText("IRC", 40),
+    erc_no: optText("ERC", 40),
+    trade_licence_no: optText("Trade licence no.", 60),
+    trade_licence_expiry: orEmpty(isoDate("Trade licence expiry")),
+    importer_class: z.enum(IMPORTER_CLASSES),
+    bonded: z.boolean(),
+    aeo_status: z.boolean(),
+    credit_limit_bdt: money("Credit limit"),
+    payment_terms_days: count("Payment terms", 0, 365),
+    aging_stop_days: count("Stop at", 0, 730),
+    tier: z.enum(["A", "B", "C"]),
+    credit_risk_notes: optText("Credit risk notes", 500),
+  })
+  .refine((v) => v.aging_stop_days >= v.payment_terms_days, { path: ["aging_stop_days"], message: "Must be at least the payment terms" })
+  .refine((v) => !v.trade_licence_no || !!v.trade_licence_expiry, { path: ["trade_licence_expiry"], message: "Give the licence expiry date" })
+  .refine((v) => !v.trade_licence_expiry || !!v.trade_licence_no, { path: ["trade_licence_no"], message: "Give the licence number" }) satisfies z.ZodType<CustomerInput, unknown>
+
 function CustomerForm({ mode, onClose, onSaved }: { mode: Mode; onClose: () => void; onSaved?: (id: string) => void }) {
   const run = useRun()
-  const [f, setF] = useState<CustomerInput>(() =>
+  const form = useZodForm(
+    customerSchema,
     mode.kind === "edit" ? customerToInput(mode.customer) : mode.kind === "lead" ? emptyCustomer(mode.branchId, mode.leadName) : emptyCustomer(mode.branchId ?? reference.branches[0].id),
   )
-  const set = <K extends keyof CustomerInput>(k: K, v: CustomerInput[K]) => setF((x) => ({ ...x, [k]: v }))
-  const numIn = (k: "credit_limit_bdt" | "payment_terms_days" | "aging_stop_days") => (
-    <Input type="number" min={0} inputMode="numeric" value={f[k]} onChange={(e) => set(k, Number(e.target.value))} className="tabular" />
-  )
 
-  const save = async () => {
+  const save = async (f: CustomerInput) => {
     let id: string | null = mode.kind === "edit" ? mode.customer.id : null
     const ok = await run(
       (p) => {
@@ -65,74 +87,58 @@ function CustomerForm({ mode, onClose, onSaved }: { mode: Mode; onClose: () => v
             : "Contact, KYC and credit terms. The Credit & KYC gate checks BIN, TIN, trade licence, IRC/ERC and the credit limit before a job can open."}
         </DialogDescription>
       </DialogHeader>
-      <form
-        className="grid gap-5"
-        onSubmit={(e) => {
-          e.preventDefault()
-          void save()
-        }}
-      >
+      <ZForm form={form} onSubmit={save} className="grid gap-5">
         <fieldset className="grid gap-3 sm:grid-cols-2">
           <legend className="mb-2 text-sm font-semibold">Company & contact</legend>
-          <Fld label="Registered name" className="sm:col-span-2"><Input value={f.name} onChange={(e) => set("name", e.target.value)} required autoFocus /></Fld>
-          <Fld label="Branch">
-            <NativeSelect className="w-full" value={f.branch_id} onChange={(e) => set("branch_id", e.target.value)}>
-              {reference.branches.map((b) => <NativeSelectOption key={b.id} value={b.id}>{b.name}</NativeSelectOption>)}
-            </NativeSelect>
-          </Fld>
-          <Fld label="Contact person"><Input value={f.contact_person} onChange={(e) => set("contact_person", e.target.value)} /></Fld>
-          <Fld label="Phone"><Input type="tel" value={f.phone} onChange={(e) => set("phone", e.target.value)} placeholder="+8801…" required /></Fld>
-          <Fld label="Email"><Input type="email" value={f.email} onChange={(e) => set("email", e.target.value)} /></Fld>
-          <Fld label="Address" className="sm:col-span-2"><Input value={f.address} onChange={(e) => set("address", e.target.value)} required /></Fld>
+          <ZInput name="name" label="Registered name" className="sm:col-span-2" autoFocus />
+          <ZSelect name="branch_id" label="Branch" options={reference.branches.map((b) => ({ value: b.id, label: b.name }))} />
+          <ZInput name="contact_person" label="Contact person" />
+          <ZInput name="phone" label="Phone" type="tel" placeholder="01711000111" />
+          <ZInput name="email" label="Email" type="email" />
+          <ZInput name="address" label="Address" className="sm:col-span-2" />
         </fieldset>
 
         <fieldset className="grid gap-3 sm:grid-cols-2">
           <legend className="mb-2 text-sm font-semibold">KYC & registration</legend>
-          <Fld label="BIN (VAT)" hint="000123456-0101"><Input value={f.bin_no} onChange={(e) => set("bin_no", e.target.value)} className="font-mono" /></Fld>
-          <Fld label="TIN" hint="12 digits"><Input value={f.tin_no} onChange={(e) => set("tin_no", e.target.value.replace(/\D/g, "").slice(0, 12))} inputMode="numeric" className="font-mono" /></Fld>
-          <Fld label="IRC (import)"><Input value={f.irc_no} onChange={(e) => set("irc_no", e.target.value)} className="font-mono" /></Fld>
-          <Fld label="ERC (export)"><Input value={f.erc_no} onChange={(e) => set("erc_no", e.target.value)} className="font-mono" /></Fld>
-          <Fld label="Trade licence no."><Input value={f.trade_licence_no} onChange={(e) => set("trade_licence_no", e.target.value)} className="font-mono" /></Fld>
-          <Fld label="Trade licence expiry"><Input type="date" value={f.trade_licence_expiry} onChange={(e) => set("trade_licence_expiry", e.target.value)} /></Fld>
-          <Fld label="Importer class">
-            <NativeSelect className="w-full" value={f.importer_class} onChange={(e) => set("importer_class", e.target.value as CustomerInput["importer_class"])}>
-              {IMPORTER_CLASSES.map((c) => <NativeSelectOption key={c} value={c}>{labelize(c)}</NativeSelectOption>)}
-            </NativeSelect>
-          </Fld>
-          <div className="flex items-end gap-6 pb-1.5 text-sm">
-            <label className="flex items-center gap-2"><Switch checked={f.bonded} onCheckedChange={(v) => set("bonded", v)} /> Bonded</label>
-            <label className="flex items-center gap-2"><Switch checked={f.aeo_status} onCheckedChange={(v) => set("aeo_status", v)} /> AEO</label>
+          <ZInput name="bin_no" label="BIN (VAT)" hint="000123456-0101" inputClassName="font-mono" />
+          <ZInput name="tin_no" label="TIN" hint="12 digits" inputMode="numeric" inputClassName="font-mono" transform={(v) => v.replace(/\D/g, "").slice(0, 12)} />
+          <ZInput name="irc_no" label="IRC (import)" inputClassName="font-mono" />
+          <ZInput name="erc_no" label="ERC (export)" inputClassName="font-mono" />
+          <ZInput name="trade_licence_no" label="Trade licence no." inputClassName="font-mono" />
+          <ZInput name="trade_licence_expiry" label="Trade licence expiry" type="date" />
+          <ZSelect name="importer_class" label="Importer class" options={IMPORTER_CLASSES.map((c) => ({ value: c, label: labelize(c) }))} />
+          <div className="flex items-end gap-6 pb-1.5">
+            <ZSwitch name="bonded" label="Bonded" />
+            <ZSwitch name="aeo_status" label="AEO" />
           </div>
         </fieldset>
 
         <fieldset className="grid gap-3 sm:grid-cols-4">
           <legend className="mb-2 text-sm font-semibold">Credit terms <span className="font-normal text-muted-foreground">· a limit of 0 blocks jobs at the credit gate</span></legend>
-          <Fld label="Credit limit (৳)" className="sm:col-span-2">{numIn("credit_limit_bdt")}</Fld>
-          <Fld label="Payment terms (days)">{numIn("payment_terms_days")}</Fld>
-          <Fld label="Stop at (days overdue)">{numIn("aging_stop_days")}</Fld>
-          <Fld label="Tier">
-            <NativeSelect className="w-full" value={f.tier} onChange={(e) => set("tier", e.target.value as CustomerInput["tier"])}>
-              {(["A", "B", "C"] as const).map((t) => <NativeSelectOption key={t} value={t}>{t}</NativeSelectOption>)}
-            </NativeSelect>
-          </Fld>
-          <Fld label="Credit risk notes" className="sm:col-span-3"><Input value={f.credit_risk_notes} onChange={(e) => set("credit_risk_notes", e.target.value)} /></Fld>
+          <ZInput name="credit_limit_bdt" label="Credit limit (৳)" type="number" min={0} inputMode="numeric" className="sm:col-span-2" inputClassName="tabular" />
+          <ZInput name="payment_terms_days" label="Payment terms (days)" type="number" min={0} inputMode="numeric" inputClassName="tabular" />
+          <ZInput name="aging_stop_days" label="Stop at (days overdue)" type="number" min={0} inputMode="numeric" inputClassName="tabular" />
+          <ZSelect name="tier" label="Tier" options={["A", "B", "C"].map((t) => ({ value: t, label: t }))} />
+          <ZInput name="credit_risk_notes" label="Credit risk notes" className="sm:col-span-3" />
         </fieldset>
 
         <DialogFooter>
           <Button type="button" variant="outline" onClick={onClose}>Cancel</Button>
-          <Button type="submit">{mode.kind === "edit" ? "Save changes" : mode.kind === "lead" ? "Create customer" : "Create customer"}</Button>
+          <ZSubmit>{mode.kind === "edit" ? "Save changes" : "Create customer"}</ZSubmit>
         </DialogFooter>
-      </form>
+      </ZForm>
     </>
   )
 }
+
+const linkSchema = z.object({ customer_id: pick("A customer") })
 
 /** Attach a lead to a customer who is already on file. */
 export function LinkLeadDialog({ open, onOpenChange, inquiryId, leadName }: { open: boolean; onOpenChange: (o: boolean) => void; inquiryId: string; leadName: string }) {
   const db = useDB()
   const run = useRun()
   const customers = db.parties.filter((p) => p.type === "CUSTOMER").sort((a, b) => a.name.localeCompare(b.name))
-  const [id, setId] = useState("")
+  const form = useZodForm(linkSchema, { customer_id: "" })
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent>
@@ -140,16 +146,13 @@ export function LinkLeadDialog({ open, onOpenChange, inquiryId, leadName }: { op
           <DialogTitle>Link “{leadName}” to an existing customer</DialogTitle>
           <DialogDescription>Use this when the lead is a company already on file. Its inquiry and quotations move to that customer.</DialogDescription>
         </DialogHeader>
-        <Fld label="Customer">
-          <NativeSelect className="w-full" value={id} onChange={(e) => setId(e.target.value)}>
-            <NativeSelectOption value="">Choose…</NativeSelectOption>
-            {customers.map((c) => <NativeSelectOption key={c.id} value={c.id}>{c.name} ({c.code})</NativeSelectOption>)}
-          </NativeSelect>
-        </Fld>
-        <DialogFooter>
-          <Button variant="outline" onClick={() => onOpenChange(false)}>Cancel</Button>
-          <Button disabled={!id} onClick={async () => { if (await run((p) => linkLeadToCustomer(inquiryId, id, p), "Lead linked to customer")) onOpenChange(false) }}>Link</Button>
-        </DialogFooter>
+        <ZForm form={form} className="grid gap-4" onSubmit={async (v) => { if (await run((p) => linkLeadToCustomer(inquiryId, v.customer_id, p), "Lead linked to customer")) onOpenChange(false) }}>
+          <ZSelect name="customer_id" label="Customer" placeholder="Choose…" options={customers.map((c) => ({ value: c.id, label: `${c.name} (${c.code})` }))} />
+          <DialogFooter>
+            <Button type="button" variant="outline" onClick={() => onOpenChange(false)}>Cancel</Button>
+            <ZSubmit>Link</ZSubmit>
+          </DialogFooter>
+        </ZForm>
       </DialogContent>
     </Dialog>
   )

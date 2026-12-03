@@ -1,6 +1,5 @@
 "use client"
 
-import { useState } from "react"
 import { useSearchParams } from "next/navigation"
 import { CameraIcon } from "lucide-react"
 import { useDB } from "@/lib/store"
@@ -9,37 +8,40 @@ import { clientId, enqueue, isOffline } from "@/lib/offline"
 import { fmtDateTime, labelize } from "@/lib/format"
 import { EmptyState, Money, StatusBadge } from "@/components/erp/ui"
 import { useRun } from "@/components/erp/actions"
-import { Fld } from "@/components/erp/form"
+import { useZodForm, ZForm, ZInput, ZSelect, ZSubmit } from "@/components/erp/rhf"
+import { optText, positive, z } from "@/lib/validation"
+import { Controller } from "react-hook-form"
 import { Button } from "@/components/ui/button"
-import { Input } from "@/components/ui/input"
-import { NativeSelect, NativeSelectOption } from "@/components/ui/native-select"
 import { toast } from "@/components/ui/toast"
 import { useMyTrips } from "../use-my-trips"
+
+const expenseSchema = z
+  .object({
+    tripId: z.string(),
+    category: z.enum(EXPENSE_CATEGORIES),
+    amount: positive("Amount").max(100_000, "Amount looks too high for one voucher (max ৳1,00,000)"),
+    photo: z.boolean(),
+    note: optText("Note", 200),
+  })
+  .refine((v) => v.category === "MISC" || v.photo, { path: ["photo"], message: "Photograph the voucher (required except for misc.)" })
+  .refine((v) => v.category !== "MISC" || v.note.length >= 5, { path: ["note"], message: "Say what the misc. expense was for" })
 
 export function ExpenseForm() {
   const db = useDB()
   const run = useRun()
   const trips = useMyTrips().filter((t) => t.status !== "CANCELLED")
   const q = useSearchParams().get("trip")
-  const [tripId, setTripId] = useState(q ?? "")
-  const [cat, setCat] = useState<string>("FUEL")
-  const [amt, setAmt] = useState("")
-  const [photo, setPhoto] = useState(false)
-  const [note, setNote] = useState("")
+  const form = useZodForm(expenseSchema, { tripId: q ?? "", category: "FUEL", amount: Number.NaN, photo: false, note: "" })
+  const [tripId, cat] = form.watch(["tripId", "category"])
   const trip = trips.find((t) => t.id === (tripId || trips[0]?.id))
   if (!trip) return <EmptyState title="No trip assigned">Expenses are logged against a trip.</EmptyState>
   const mine = db.trip_expenses.filter((e) => e.trip_id === trip.id)
 
-  const submit = async () => {
-    const input = { tripId: trip.id, category: cat, amount: Number(amt), photo, note }
-    const reset = () => {
-      setAmt("")
-      setPhoto(false)
-      setNote("")
-    }
+  const submit = async (v: z.output<typeof expenseSchema>) => {
+    const input = { tripId: trip.id, category: v.category, amount: v.amount, photo: v.photo, note: v.note }
+    const reset = () => form.reset({ tripId: v.tripId, category: v.category, amount: Number.NaN, photo: false, note: "" })
     if (isOffline()) {
-      if (!(input.amount > 0)) return toast.add({ title: "Amount required", type: "error" })
-      enqueue({ clientId: clientId(), at: new Date().toISOString(), kind: "expense", label: `${labelize(cat)} ৳${amt} on ${trip.trip_no}`, input })
+      enqueue({ clientId: clientId(), at: new Date().toISOString(), kind: "expense", label: `${labelize(v.category)} ৳${v.amount} on ${trip.trip_no}`, input })
       toast.add({ title: "Saved on device", description: "Will sync when you’re back online.", type: "success" })
       reset()
       return
@@ -50,27 +52,40 @@ export function ExpenseForm() {
   return (
     <div className="space-y-4">
       <h1 className="text-lg font-semibold">Trip expense</h1>
-      <div className="space-y-3 rounded-xl border bg-card p-4">
-        <Fld label="Trip">
-          <NativeSelect className="h-11 w-full" value={trip.id} onChange={(e) => setTripId(e.target.value)}>
-            {trips.map((t) => <NativeSelectOption key={t.id} value={t.id}>{t.trip_no} · {t.route}</NativeSelectOption>)}
-          </NativeSelect>
-        </Fld>
-        <Fld label="Category">
-          <div className="grid grid-cols-4 gap-1.5">
-            {EXPENSE_CATEGORIES.map((c) => <Button key={c} type="button" variant={cat === c ? "default" : "outline"} className="h-11" onClick={() => setCat(c)}>{labelize(c)}</Button>)}
-          </div>
-        </Fld>
-        <Fld label="Amount (BDT)"><Input className="h-11 text-lg" inputMode="numeric" value={amt} onChange={(e) => setAmt(e.target.value.replace(/\D/g, ""))} /></Fld>
-        <Fld label={cat === "MISC" ? "Voucher photo (optional for misc.)" : "Voucher photo (required)"}>
-          <label className="flex h-11 cursor-pointer items-center justify-center gap-2 rounded-lg border border-dashed text-sm">
-            <CameraIcon className="size-4" /> {photo ? "Voucher attached ✓" : "Photograph the receipt"}
-            <input type="file" accept="image/*" capture="environment" className="sr-only" onChange={(e) => setPhoto(!!e.target.files?.length)} />
-          </label>
-        </Fld>
-        <Fld label="Note"><Input className="h-11" value={note} onChange={(e) => setNote(e.target.value)} placeholder="e.g. Toll at Meghna bridge" /></Fld>
-      </div>
-      <Button className="h-12 w-full text-base" onClick={submit}>Submit expense</Button>
+      <ZForm form={form} onSubmit={submit} className="space-y-4">
+        <div className="space-y-3 rounded-xl border bg-card p-4">
+          <ZSelect name="tripId" label="Trip" options={trips.map((t) => ({ value: t.id, label: `${t.trip_no} · ${t.route}` }))} />
+          <Controller
+            control={form.control}
+            name="category"
+            render={({ field }) => (
+              <div className="grid gap-1.5" role="radiogroup" aria-label="Category">
+                <span className="text-xs font-medium">Category</span>
+                <div className="grid grid-cols-4 gap-1.5">
+                  {EXPENSE_CATEGORIES.map((c) => <Button key={c} type="button" role="radio" aria-checked={field.value === c} variant={field.value === c ? "default" : "outline"} className="h-11" onClick={() => field.onChange(c)}>{labelize(c)}</Button>)}
+                </div>
+              </div>
+            )}
+          />
+          <ZInput name="amount" label="Amount (BDT)" type="number" min={0} inputMode="numeric" inputClassName="h-11 text-lg" />
+          <Controller
+            control={form.control}
+            name="photo"
+            render={({ field, fieldState }) => (
+              <div className="grid gap-1.5">
+                <span className="text-xs font-medium">{cat === "MISC" ? "Voucher photo (optional for misc.)" : "Voucher photo (required)"}</span>
+                <label className={`flex h-11 cursor-pointer items-center justify-center gap-2 rounded-lg border border-dashed text-sm ${fieldState.error ? "border-destructive" : ""}`}>
+                  <CameraIcon className="size-4" /> {field.value ? "Voucher attached ✓" : "Photograph the receipt"}
+                  <input type="file" accept="image/*" capture="environment" className="sr-only" onChange={(e) => field.onChange(!!e.target.files?.length)} />
+                </label>
+                {fieldState.error && <p role="alert" className="text-xs text-destructive">{fieldState.error.message}</p>}
+              </div>
+            )}
+          />
+          <ZInput name="note" label="Note" inputClassName="h-11" placeholder="e.g. Toll at Meghna bridge" />
+        </div>
+        <ZSubmit className="h-12 w-full text-base">Submit expense</ZSubmit>
+      </ZForm>
       <section>
         <h2 className="mb-2 text-sm font-semibold text-muted-foreground">On this trip · advance <Money value={trip.driver_advance_bdt} decimals={0} /></h2>
         <ul className="divide-y rounded-xl border bg-card text-sm">

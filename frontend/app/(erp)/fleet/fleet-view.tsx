@@ -13,10 +13,9 @@ import { Guard, useSession } from "@/components/erp/session"
 import { PageHeader, Section, StatusBadge, Mono, Stat, Money, Bar, KV } from "@/components/erp/ui"
 import { DataTable, opts, type Column } from "@/components/erp/data-table"
 import { useRun } from "@/components/erp/actions"
-import { Fld } from "@/components/erp/form"
 import { Button } from "@/components/ui/button"
-import { Input } from "@/components/ui/input"
-import { NativeSelect, NativeSelectOption } from "@/components/ui/native-select"
+import { useZodForm, ZForm, ZInput, ZSelect, ZSubmit } from "@/components/erp/rhf"
+import { futureDate, money, optText, positive, text, z } from "@/lib/validation"
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog"
 
 export function FleetView() {
@@ -118,16 +117,18 @@ function Fleet() {
   )
 }
 
+const renewSchema = z.object({ until: futureDate("New expiry") })
+
 function RenewInline({ v, field }: { v: Vehicle; field: (typeof VEHICLE_DOCS)[number][0] }) {
   const run = useRun()
   const { can } = useSession()
-  const [d, setD] = useState("")
+  const form = useZodForm(renewSchema, { until: "" })
   if (!can("fleet.manage")) return null
   return (
-    <span className="ml-auto flex items-center gap-1.5">
-      <Input type="date" className="h-7 w-36 text-xs" value={d} onChange={(e) => setD(e.target.value)} aria-label="New expiry date" />
-      <Button size="xs" variant="outline" disabled={!d} onClick={() => run((p) => renewVehicleDoc(v.id, field, d, p), "Renewal recorded")}><RotateCwIcon /> Renew</Button>
-    </span>
+    <ZForm form={form} className="ml-auto flex items-start gap-1.5" onSubmit={async (x) => { if (await run((p) => renewVehicleDoc(v.id, field, x.until, p), "Renewal recorded")) form.reset() }}>
+      <ZInput name="until" type="date" inputClassName="h-7 w-36 text-xs" aria-label="New expiry date" />
+      <ZSubmit size="xs" variant="outline"><RotateCwIcon /> Renew</ZSubmit>
+    </ZForm>
   )
 }
 
@@ -162,18 +163,13 @@ function VehiclePanel({ v }: { v: Vehicle }) {
   )
 }
 
+const MAINT_TYPES = ["PREVENTIVE", "BREAKDOWN", "TYRES", "PARTS"] as const
+const maintSchema = z.object({ type: z.enum(MAINT_TYPES), cost: money("Cost"), workshop: text("Workshop", 3, 120), notes: optText("Notes", 500) })
+const fuelSchema = z
+  .object({ litres: positive("Litres").max(2000, "Litres looks too high for one fill"), amount: positive("Amount"), km: positive("Kilometres").max(5000, "Kilometres looks too high for one fill") })
+  .refine((v) => v.amount / v.litres >= 50 && v.amount / v.litres <= 300, { path: ["amount"], message: "Price per litre should be between ৳50 and ৳300" })
+
 function LogDialog({ v, kind, onClose }: { v: Vehicle; kind: "m" | "f" | null; onClose: () => void }) {
-  const run = useRun()
-  const [a, setA] = useState({ type: "PREVENTIVE", cost: "", workshop: "Fleet in-house bay", notes: "", litres: "", amount: "", km: "" })
-  const set = (k: keyof typeof a, val: string) => setA((x) => ({ ...x, [k]: val }))
-  const submit = async () => {
-    const ok = await run((p) => {
-      if (kind === "m") return logMaintenance(v.id, { type: a.type, cost: Number(a.cost), workshop: a.workshop, notes: a.notes }, p)
-      const r = logFuel(v.id, Number(a.litres), Number(a.amount), Number(a.km), p)
-      return r?.status === 202 ? null : r
-    }, kind === "m" ? "Maintenance logged" : "Fuel fill logged")
-    if (ok) onClose()
-  }
   return (
     <Dialog open={!!kind} onOpenChange={(o) => !o && onClose()}>
       <DialogContent>
@@ -181,25 +177,56 @@ function LogDialog({ v, kind, onClose }: { v: Vehicle; kind: "m" | "f" | null; o
           <DialogTitle>{kind === "m" ? "Log maintenance" : "Log fuel fill"} — {v.reg_no}</DialogTitle>
           <DialogDescription>{kind === "m" ? "Preventive service resets the next-service kilometre (+10,000 km)." : "km/L is compared with the fleet median for this vehicle type."}</DialogDescription>
         </DialogHeader>
-        {kind === "m" ? (
-          <div className="grid grid-cols-2 gap-3">
-            <Fld label="Type"><NativeSelect className="w-full" value={a.type} onChange={(e) => set("type", e.target.value)}>{["PREVENTIVE", "BREAKDOWN", "TYRES", "PARTS"].map((t) => <NativeSelectOption key={t} value={t}>{labelize(t)}</NativeSelectOption>)}</NativeSelect></Fld>
-            <Fld label="Cost (BDT)"><Input inputMode="numeric" value={a.cost} onChange={(e) => set("cost", e.target.value.replace(/\D/g, ""))} /></Fld>
-            <Fld label="Workshop" className="col-span-2"><Input value={a.workshop} onChange={(e) => set("workshop", e.target.value)} /></Fld>
-            <Fld label="Notes" className="col-span-2"><Input value={a.notes} onChange={(e) => set("notes", e.target.value)} /></Fld>
-          </div>
-        ) : (
-          <div className="grid grid-cols-3 gap-3">
-            <Fld label="Litres"><Input inputMode="decimal" value={a.litres} onChange={(e) => set("litres", e.target.value.replace(/[^\d.]/g, ""))} /></Fld>
-            <Fld label="Amount (BDT)"><Input inputMode="numeric" value={a.amount} onChange={(e) => set("amount", e.target.value.replace(/\D/g, ""))} /></Fld>
-            <Fld label="km since last fill"><Input inputMode="numeric" value={a.km} onChange={(e) => set("km", e.target.value.replace(/\D/g, ""))} /></Fld>
-          </div>
-        )}
-        <DialogFooter>
-          <Button variant="outline" onClick={onClose}>Cancel</Button>
-          <Button onClick={submit}>Save</Button>
-        </DialogFooter>
+        {kind === "m" && <MaintForm v={v} onClose={onClose} />}
+        {kind === "f" && <FuelForm v={v} onClose={onClose} />}
       </DialogContent>
     </Dialog>
+  )
+}
+
+function MaintForm({ v, onClose }: { v: Vehicle; onClose: () => void }) {
+  const run = useRun()
+  const form = useZodForm(maintSchema, { type: "PREVENTIVE", cost: Number.NaN, workshop: "Fleet in-house bay", notes: "" })
+  return (
+    <ZForm form={form} className="grid gap-4" onSubmit={async (a) => { if (await run((p) => logMaintenance(v.id, a, p), "Maintenance logged")) onClose() }}>
+      <div className="grid grid-cols-2 gap-3">
+        <ZSelect name="type" label="Type" options={MAINT_TYPES.map((t) => ({ value: t, label: labelize(t) }))} />
+        <ZInput name="cost" label="Cost (BDT)" type="number" min={0} inputMode="numeric" />
+        <ZInput name="workshop" label="Workshop" className="col-span-2" />
+        <ZInput name="notes" label="Notes" className="col-span-2" />
+      </div>
+      <DialogFooter>
+        <Button type="button" variant="outline" onClick={onClose}>Cancel</Button>
+        <ZSubmit>Save</ZSubmit>
+      </DialogFooter>
+    </ZForm>
+  )
+}
+
+function FuelForm({ v, onClose }: { v: Vehicle; onClose: () => void }) {
+  const run = useRun()
+  const form = useZodForm(fuelSchema, { litres: Number.NaN, amount: Number.NaN, km: Number.NaN })
+  return (
+    <ZForm
+      form={form}
+      className="grid gap-4"
+      onSubmit={async (a) => {
+        const ok = await run((p) => {
+          const r = logFuel(v.id, a.litres, a.amount, a.km, p)
+          return r?.status === 202 ? null : r
+        }, "Fuel fill logged")
+        if (ok) onClose()
+      }}
+    >
+      <div className="grid grid-cols-3 gap-3">
+        <ZInput name="litres" label="Litres" type="number" min={0} step="0.01" inputMode="decimal" />
+        <ZInput name="amount" label="Amount (BDT)" type="number" min={0} inputMode="numeric" />
+        <ZInput name="km" label="km since last fill" type="number" min={0} inputMode="numeric" />
+      </div>
+      <DialogFooter>
+        <Button type="button" variant="outline" onClick={onClose}>Cancel</Button>
+        <ZSubmit>Save</ZSubmit>
+      </DialogFooter>
+    </ZForm>
   )
 }

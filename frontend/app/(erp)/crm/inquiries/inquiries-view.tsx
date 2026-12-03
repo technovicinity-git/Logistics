@@ -8,16 +8,14 @@ import { useIndex, placeName } from "@/lib/lookups"
 import { chargeable, createInquiry } from "@/lib/crm"
 import { reference } from "@/lib/seed"
 import { fmtDate, MODE_LABEL, labelize, num } from "@/lib/format"
-import type { Direction, Inquiry, Mode } from "@/lib/types"
+import type { Inquiry, Mode } from "@/lib/types"
 import { Guard, useSession, Can } from "@/components/erp/session"
 import { PageHeader, StatusBadge, Mono, Stat } from "@/components/erp/ui"
 import { DataTable, opts, type Column } from "@/components/erp/data-table"
 import { useRun } from "@/components/erp/actions"
 import { Button } from "@/components/ui/button"
-import { Input } from "@/components/ui/input"
-import { Label } from "@/components/ui/label"
-import { Switch } from "@/components/ui/switch"
-import { NativeSelect, NativeSelectOption } from "@/components/ui/native-select"
+import { useZodForm, ZForm, ZInput, ZSelect, ZSubmit, ZSwitch } from "@/components/erp/rhf"
+import { count, hsCode, optText, pick, positive, text, z } from "@/lib/validation"
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog"
 
 export function InquiriesView() {
@@ -93,7 +91,48 @@ function Inquiries() {
 const ORIGINS = ["CNSHA", "CNNGB", "CNTAO", "SGSIN", "INNSA", "INBOM", "AUMEL", "DEHAM", "HKHKG", "MYPKG"]
 const DESTS = ["DEHAM", "NLRTM", "ESBCN", "USNYC", "GBLHR", "INCCU"]
 
+const INCOTERMS = ["EXW", "FCA", "FOB", "CFR", "CIF", "DAP", "DDP"] as const
+const CONTAINER_TYPES = ["20GP", "40GP", "40HC", "20RF", "40RF"] as const
+
+const inquirySchema = z
+  .object({
+    customer_id: z.string(),
+    lead_name: optText("Lead name", 120),
+    branch_id: pick("Branch"),
+    direction: z.enum(["IMPORT", "EXPORT"]),
+    mode: z.enum(["SEA_FCL", "SEA_LCL", "AIR", "LAND"]),
+    incoterm: z.enum(INCOTERMS),
+    origin: pick("Origin"),
+    destination: pick("Bangladesh port"),
+    commodity: text("Commodity", 3, 120),
+    hs_code: hsCode,
+    packages: count("Packages", 1),
+    gross_weight_kg: positive("Gross weight"),
+    volume_cbm: positive("Volume"),
+    cargo_value_usd: positive("Cargo value"),
+    container_type: z.enum(CONTAINER_TYPES),
+    container_count: count("Containers", 1, 200),
+    warehousing: z.boolean(),
+    bonded: z.boolean(),
+  })
+  .refine((v) => !!v.customer_id || v.lead_name.length >= 3, { path: ["lead_name"], message: "Enter the lead’s company name (at least 3 characters)" })
+type InquiryForm = z.output<typeof inquirySchema>
+
 function NewInquiryDialog({ open, onOpenChange }: { open: boolean; onOpenChange: (o: boolean) => void }) {
+  return (
+    <Dialog open={open} onOpenChange={onOpenChange}>
+      <DialogContent className="max-h-[90vh] overflow-y-auto sm:max-w-2xl">
+        <DialogHeader>
+          <DialogTitle>New inquiry</DialogTitle>
+          <DialogDescription>Step 1 · capture the cargo profile. Pricing builds the cost sheet from it in Step 2.</DialogDescription>
+        </DialogHeader>
+        {open && <NewInquiryForm onClose={() => onOpenChange(false)} />}
+      </DialogContent>
+    </Dialog>
+  )
+}
+
+function NewInquiryForm({ onClose }: { onClose: () => void }) {
   const db = useDB()
   const ix = useIndex()
   const run = useRun()
@@ -101,12 +140,12 @@ function NewInquiryDialog({ open, onOpenChange }: { open: boolean; onOpenChange:
   const { perms } = useSession()
   const customers = db.parties.filter((p) => p.type === "CUSTOMER" && perms!.user.branch_ids.includes(p.branch_id))
   const branches = reference.branches.filter((b) => perms!.user.branch_ids.includes(b.id))
-  const [f, setF] = useState({
+  const form = useZodForm(inquirySchema, {
     customer_id: customers[0]?.id ?? "",
     lead_name: "",
     branch_id: branches[0]?.id ?? "",
-    direction: "IMPORT" as Direction,
-    mode: "SEA_FCL" as Mode,
+    direction: "IMPORT",
+    mode: "SEA_FCL",
     incoterm: "FOB",
     origin: "CNSHA",
     destination: "BDCGP",
@@ -121,13 +160,12 @@ function NewInquiryDialog({ open, onOpenChange }: { open: boolean; onOpenChange:
     warehousing: false,
     bonded: false,
   })
-  const set = <K extends keyof typeof f>(k: K, v: (typeof f)[K]) => setF((x) => ({ ...x, [k]: v }))
-  const ch = chargeable(f.mode, f.gross_weight_kg, f.volume_cbm)
-  const ports = reference.ports.filter((p) => (f.mode === "AIR" ? p.type === "AIR" : f.mode === "LAND" ? p.type === "LAND" : p.type === "SEA" || p.type === "ICD"))
+  const [customerId, direction, mode, gross, cbm] = form.watch(["customer_id", "direction", "mode", "gross_weight_kg", "volume_cbm"])
+  const ch = chargeable(mode as Mode, Number(gross) || 0, Number(cbm) || 0)
+  const ports = reference.ports.filter((p) => (mode === "AIR" ? p.type === "AIR" : mode === "LAND" ? p.type === "LAND" : p.type === "SEA" || p.type === "ICD"))
   const tariffs = db.hs_tariffs.filter((t, i, a) => a.findIndex((x) => x.hs_code === t.hs_code) === i)
-  const valid = f.commodity.trim().length > 2 && /^\d{8}$/.test(f.hs_code) && (f.customer_id || f.lead_name.trim())
 
-  const submit = async () => {
+  const submit = async (f: InquiryForm) => {
     let newId: string | null = null
     const ok = await run((p) => {
       const isFcl = f.mode === "SEA_FCL"
@@ -158,147 +196,67 @@ function NewInquiryDialog({ open, onOpenChange }: { open: boolean; onOpenChange:
       return r.error
     }, "Inquiry logged")
     if (ok && newId) {
-      onOpenChange(false)
+      onClose()
       router.push(`/crm/inquiries/${newId}`)
     }
   }
 
   return (
-    <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="max-h-[90vh] overflow-y-auto sm:max-w-2xl">
-        <DialogHeader>
-          <DialogTitle>New inquiry</DialogTitle>
-          <DialogDescription>Step 1 · capture the cargo profile. Pricing builds the cost sheet from it in Step 2.</DialogDescription>
-        </DialogHeader>
-        <div className="grid grid-cols-2 gap-3">
-          <Fld label="Customer">
-            <NativeSelect className="w-full" value={f.customer_id} onChange={(e) => set("customer_id", e.target.value)}>
-              {customers.map((c) => (
-                <NativeSelectOption key={c.id} value={c.id}>{c.name}</NativeSelectOption>
-              ))}
-              <NativeSelectOption value="">— New lead (no KYC yet) —</NativeSelectOption>
-            </NativeSelect>
-          </Fld>
-          {f.customer_id ? (
-            <Fld label="Branch">
-              <NativeSelect className="w-full" value={f.branch_id} onChange={(e) => set("branch_id", e.target.value)}>
-                {branches.map((b) => (
-                  <NativeSelectOption key={b.id} value={b.id}>{b.name}</NativeSelectOption>
-                ))}
-              </NativeSelect>
-            </Fld>
-          ) : (
-            <Fld label="Lead name">
-              <Input value={f.lead_name} onChange={(e) => set("lead_name", e.target.value)} placeholder="Company name" />
-            </Fld>
-          )}
-          <Fld label="Direction">
-            <NativeSelect className="w-full" value={f.direction} onChange={(e) => { const d = e.target.value as Direction; setF((x) => ({ ...x, direction: d, origin: d === "IMPORT" ? ORIGINS[0] : DESTS[0] })) }}>
-              <NativeSelectOption value="IMPORT">Import</NativeSelectOption>
-              <NativeSelectOption value="EXPORT">Export</NativeSelectOption>
-            </NativeSelect>
-          </Fld>
-          <Fld label="Mode">
-            <NativeSelect
-              className="w-full"
-              value={f.mode}
-              onChange={(e) => {
-                const m = e.target.value as Mode
-                setF((x) => ({ ...x, mode: m, destination: m === "AIR" ? "BDDAC" : m === "LAND" ? "BDBEN" : "BDCGP" }))
-              }}
-            >
-              {(["SEA_FCL", "SEA_LCL", "AIR", "LAND"] as Mode[]).map((m) => (
-                <NativeSelectOption key={m} value={m}>{MODE_LABEL[m]}</NativeSelectOption>
-              ))}
-            </NativeSelect>
-          </Fld>
-          <Fld label={f.direction === "IMPORT" ? "Origin (foreign)" : "Destination (foreign)"}>
-            <NativeSelect className="w-full" value={f.origin} onChange={(e) => set("origin", e.target.value)}>
-              {(f.direction === "IMPORT" ? ORIGINS : DESTS).map((c) => (
-                <NativeSelectOption key={c} value={c}>{placeName(ix, c)} ({c})</NativeSelectOption>
-              ))}
-            </NativeSelect>
-          </Fld>
-          <Fld label="Bangladesh port">
-            <NativeSelect className="w-full" value={f.destination} onChange={(e) => set("destination", e.target.value)}>
-              {ports.map((p) => (
-                <NativeSelectOption key={p.code} value={p.code}>{p.name}</NativeSelectOption>
-              ))}
-            </NativeSelect>
-          </Fld>
-          <Fld label="Commodity">
-            <Input value={f.commodity} onChange={(e) => set("commodity", e.target.value)} placeholder="e.g. Cotton yarn" />
-          </Fld>
-          <Fld label="HS code (8-digit)">
-            <Input list="hs-list" value={f.hs_code} onChange={(e) => set("hs_code", e.target.value.replace(/\D/g, "").slice(0, 8))} inputMode="numeric" className="font-mono" />
-            <datalist id="hs-list">
-              {tariffs.map((t) => (
-                <option key={t.hs_code} value={t.hs_code}>{t.description}</option>
-              ))}
-            </datalist>
-          </Fld>
-          <Fld label="Incoterm">
-            <NativeSelect className="w-full" value={f.incoterm} onChange={(e) => set("incoterm", e.target.value)}>
-              {["EXW", "FCA", "FOB", "CFR", "CIF", "DAP", "DDP"].map((t) => (
-                <NativeSelectOption key={t} value={t}>{t}</NativeSelectOption>
-              ))}
-            </NativeSelect>
-          </Fld>
-          <Fld label="Cargo value (USD)">
-            <Input type="number" min={0} value={f.cargo_value_usd} onChange={(e) => set("cargo_value_usd", Number(e.target.value))} />
-          </Fld>
-          <Fld label="Packages">
-            <Input type="number" min={1} value={f.packages} onChange={(e) => set("packages", Number(e.target.value))} />
-          </Fld>
-          <Fld label="Gross weight (kg)">
-            <Input type="number" min={0} value={f.gross_weight_kg} onChange={(e) => set("gross_weight_kg", Number(e.target.value))} />
-          </Fld>
-          <Fld label="Volume (CBM)">
-            <Input type="number" min={0} step="0.01" value={f.volume_cbm} onChange={(e) => set("volume_cbm", Number(e.target.value))} />
-          </Fld>
-          {f.mode === "SEA_FCL" ? (
-            <Fld label="Containers">
-              <div className="flex gap-2">
-                <Input type="number" min={1} className="w-20" value={f.container_count} onChange={(e) => set("container_count", Number(e.target.value))} />
-                <NativeSelect className="flex-1" value={f.container_type} onChange={(e) => set("container_type", e.target.value)}>
-                  {["20GP", "40GP", "40HC", "20RF", "40RF"].map((t) => (
-                    <NativeSelectOption key={t} value={t}>{t}</NativeSelectOption>
-                  ))}
-                </NativeSelect>
-              </div>
-            </Fld>
-          ) : (
-            <div className="rounded-lg bg-muted/60 p-2.5 text-xs">
-              <div className="text-muted-foreground">Chargeable weight (FR-CRM-002)</div>
-              <div className="mt-0.5 text-sm font-semibold tabular">{ch.chargeable != null ? `${num(ch.chargeable, 2)} ${f.mode === "SEA_LCL" ? "kg W/M" : "kg"}` : "—"}</div>
-              <div className="text-muted-foreground">
-                {ch.volumetric != null ? `Volumetric ${num(ch.volumetric, 2)} kg · ${ch.basis}` : ch.basis}
-              </div>
-            </div>
-          )}
-          <div className="col-span-2 flex flex-wrap gap-6 pt-1">
-            <label className="flex items-center gap-2 text-sm">
-              <Switch checked={f.warehousing} onCheckedChange={(v) => set("warehousing", v)} /> Warehousing required
-            </label>
-            <label className="flex items-center gap-2 text-sm">
-              <Switch checked={f.bonded} onCheckedChange={(v) => set("bonded", v)} /> Bonded (UD/UP)
-            </label>
+    <ZForm form={form} onSubmit={submit} className="grid gap-4">
+      <div className="grid grid-cols-2 gap-3">
+        <ZSelect name="customer_id" label="Customer" options={[...customers.map((c) => ({ value: c.id, label: c.name })), { value: "", label: "— New lead (no KYC yet) —" }]} />
+        {customerId ? (
+          <ZSelect name="branch_id" label="Branch" options={branches.map((b) => ({ value: b.id, label: b.name }))} />
+        ) : (
+          <ZInput name="lead_name" label="Lead name" placeholder="Company name" />
+        )}
+        <ZSelect
+          name="direction"
+          label="Direction"
+          options={[{ value: "IMPORT", label: "Import" }, { value: "EXPORT", label: "Export" }]}
+          onValueChange={(d) => form.setValue("origin", d === "IMPORT" ? ORIGINS[0] : DESTS[0])}
+        />
+        <ZSelect
+          name="mode"
+          label="Mode"
+          options={(["SEA_FCL", "SEA_LCL", "AIR", "LAND"] as Mode[]).map((m) => ({ value: m, label: MODE_LABEL[m] }))}
+          onValueChange={(m) => form.setValue("destination", m === "AIR" ? "BDDAC" : m === "LAND" ? "BDBEN" : "BDCGP")}
+        />
+        <ZSelect name="origin" label={direction === "IMPORT" ? "Origin (foreign)" : "Destination (foreign)"} options={(direction === "IMPORT" ? ORIGINS : DESTS).map((c) => ({ value: c, label: `${placeName(ix, c)} (${c})` }))} />
+        <ZSelect name="destination" label="Bangladesh port" options={ports.map((p) => ({ value: p.code, label: p.name }))} />
+        <ZInput name="commodity" label="Commodity" placeholder="e.g. Cotton yarn" />
+        <ZInput name="hs_code" label="HS code (8-digit)" list="hs-list" inputMode="numeric" inputClassName="font-mono" transform={(v) => v.replace(/\D/g, "").slice(0, 8)} />
+        <datalist id="hs-list">
+          {tariffs.map((t) => (
+            <option key={t.hs_code} value={t.hs_code}>{t.description}</option>
+          ))}
+        </datalist>
+        <ZSelect name="incoterm" label="Incoterm" options={INCOTERMS.map((t) => ({ value: t, label: t }))} />
+        <ZInput name="cargo_value_usd" label="Cargo value (USD)" type="number" min={0} />
+        <ZInput name="packages" label="Packages" type="number" min={1} />
+        <ZInput name="gross_weight_kg" label="Gross weight (kg)" type="number" min={0} />
+        <ZInput name="volume_cbm" label="Volume (CBM)" type="number" min={0} step="0.01" />
+        {mode === "SEA_FCL" ? (
+          <div className="grid grid-cols-[5rem_1fr] gap-2">
+            <ZInput name="container_count" label="Containers" type="number" min={1} />
+            <ZSelect name="container_type" label="Type" options={CONTAINER_TYPES.map((t) => ({ value: t, label: t }))} />
           </div>
+        ) : (
+          <div className="rounded-lg bg-muted/60 p-2.5 text-xs">
+            <div className="text-muted-foreground">Chargeable weight (FR-CRM-002)</div>
+            <div className="mt-0.5 text-sm font-semibold tabular">{ch.chargeable != null ? `${num(ch.chargeable, 2)} ${mode === "SEA_LCL" ? "kg W/M" : "kg"}` : "—"}</div>
+            <div className="text-muted-foreground">{ch.volumetric != null ? `Volumetric ${num(ch.volumetric, 2)} kg · ${ch.basis}` : ch.basis}</div>
+          </div>
+        )}
+        <div className="col-span-2 flex flex-wrap gap-6 pt-1">
+          <ZSwitch name="warehousing" label="Warehousing required" />
+          <ZSwitch name="bonded" label="Bonded (UD/UP)" />
         </div>
-        <DialogFooter>
-          <Button variant="outline" onClick={() => onOpenChange(false)}>Cancel</Button>
-          <Button disabled={!valid} onClick={submit}>Log inquiry</Button>
-        </DialogFooter>
-      </DialogContent>
-    </Dialog>
-  )
-}
-
-function Fld({ label, children }: { label: string; children: React.ReactNode }) {
-  return (
-    <div className="grid gap-1.5">
-      <Label className="text-xs">{label}</Label>
-      {children}
-    </div>
+      </div>
+      <DialogFooter>
+        <Button type="button" variant="outline" onClick={onClose}>Cancel</Button>
+        <ZSubmit>Log inquiry</ZSubmit>
+      </DialogFooter>
+    </ZForm>
   )
 }

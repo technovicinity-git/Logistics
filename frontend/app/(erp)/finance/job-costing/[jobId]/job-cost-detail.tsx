@@ -14,9 +14,9 @@ import { Guard, useSession } from "@/components/erp/session"
 import { PageHeader, Section, StatusBadge, Mono, Money, Masked, EmptyState, Stat, Callout, Bar } from "@/components/erp/ui"
 import { WithParams } from "@/components/erp/params"
 import { useRun } from "@/components/erp/actions"
-import { Fld } from "@/components/erp/form"
 import { Button } from "@/components/ui/button"
-import { Input } from "@/components/ui/input"
+import { useZodForm, ZForm, ZInput, ZSubmit } from "@/components/erp/rhf"
+import { positive, text, z } from "@/lib/validation"
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog"
 import { Table, TableBody, TableCell, TableFooter, TableHead, TableHeader, TableRow } from "@/components/ui/table"
 
@@ -190,54 +190,49 @@ function Detail({ id }: { id: string }) {
   )
 }
 
+const accrueSchema = z.object({
+  amount: positive("Amount"),
+  ref: text("Reference", 3, 60),
+})
+
 function AccrueDialog({ jobId, line, onClose }: { jobId: string; line: JobCostLine | null; onClose: () => void }) {
-  const run = useRun()
-  const [amt, setAmt] = useState("")
-  const [ref, setRef] = useState("")
-  const n = Number(amt)
-  const after = (line?.actual_bdt ?? 0) + (n || 0)
-  const flag = line ? isOverrun(line.category, line.estimated_bdt, after) && line.status !== "APPROVED" : false
   return (
     <Dialog open={!!line} onOpenChange={(o) => !o && onClose()}>
-      <DialogContent>
-        <DialogHeader>
-          <DialogTitle>Accrue actual cost — {BUCKET_LABEL[line?.category ?? ""] ?? labelize(line?.category)}</DialogTitle>
-          <DialogDescription>Posts against the job’s live cost sheet. Estimate ৳{line?.estimated_bdt.toLocaleString("en-IN")}, actual so far ৳{line?.actual_bdt.toLocaleString("en-IN")}.</DialogDescription>
-        </DialogHeader>
-        <div className="grid gap-3">
-          <Fld label="Amount (BDT)">
-            <Input inputMode="decimal" value={amt} onChange={(e) => setAmt(e.target.value.replace(/[^\d.]/g, ""))} autoFocus />
-          </Fld>
-          <Fld label="Bill / voucher / challan reference">
-            <Input value={ref} onChange={(e) => setRef(e.target.value)} placeholder="e.g. CPA-BILL-88213" />
-          </Fld>
-          {flag && <Callout tone="warning" title="Will exceed tolerance">The line will move to Overrun — approval and hold vendor settlement.</Callout>}
-        </div>
-        <DialogFooter>
-          <Button variant="outline" onClick={onClose}>Cancel</Button>
-          <Button
-            onClick={() =>
-              run((p) => {
-                const r = recordActualCost(jobId, line!.category, n, ref, p)
-                if (r && r.status === 202) {
-                  onClose()
-                  setAmt("")
-                  setRef("")
-                  return null
-                }
-                if (!r) {
-                  onClose()
-                  setAmt("")
-                  setRef("")
-                }
-                return r
-              }, flag ? "Accrued — overrun sent for approval" : "Cost accrued")
-            }
-          >
-            Post accrual
-          </Button>
-        </DialogFooter>
-      </DialogContent>
+      <DialogContent>{line && <AccrueForm key={line.category} jobId={jobId} line={line} onClose={onClose} />}</DialogContent>
     </Dialog>
+  )
+}
+
+function AccrueForm({ jobId, line, onClose }: { jobId: string; line: JobCostLine; onClose: () => void }) {
+  const run = useRun()
+  const form = useZodForm(accrueSchema, { amount: Number.NaN, ref: "" })
+  const n = form.watch("amount")
+  const after = line.actual_bdt + (Number.isFinite(n) && n > 0 ? n : 0)
+  const flag = isOverrun(line.category, line.estimated_bdt, after) && line.status !== "APPROVED"
+  return (
+    <>
+      <DialogHeader>
+        <DialogTitle>Accrue actual cost — {BUCKET_LABEL[line.category] ?? labelize(line.category)}</DialogTitle>
+        <DialogDescription>Posts against the job’s live cost sheet. Estimate ৳{line.estimated_bdt.toLocaleString("en-IN")}, actual so far ৳{line.actual_bdt.toLocaleString("en-IN")}.</DialogDescription>
+      </DialogHeader>
+      <ZForm
+        form={form}
+        className="grid gap-3"
+        onSubmit={async (v) => {
+          if (await run((p) => {
+            const r = recordActualCost(jobId, line.category, v.amount, v.ref, p)
+            return r && r.status === 202 ? null : r
+          }, flag ? "Accrued — overrun sent for approval" : "Cost accrued")) onClose()
+        }}
+      >
+        <ZInput name="amount" label="Amount (BDT)" type="number" min={0} step="any" inputMode="decimal" inputClassName="tabular" autoFocus />
+        <ZInput name="ref" label="Bill / voucher / challan reference" placeholder="e.g. CPA-BILL-88213" inputClassName="font-mono" />
+        {flag && <Callout tone="warning" title="Will exceed tolerance">The line will move to Overrun — approval and hold vendor settlement.</Callout>}
+        <DialogFooter>
+          <Button type="button" variant="outline" onClick={onClose}>Cancel</Button>
+          <ZSubmit>Post accrual</ZSubmit>
+        </DialogFooter>
+      </ZForm>
+    </>
   )
 }

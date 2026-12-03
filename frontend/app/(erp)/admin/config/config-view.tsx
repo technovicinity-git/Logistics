@@ -1,6 +1,5 @@
 "use client"
 
-import { useState } from "react"
 import { PlusIcon } from "lucide-react"
 import { useDB, nowISO } from "@/lib/store"
 import { reference } from "@/lib/seed"
@@ -9,9 +8,8 @@ import { fmtDate, labelize } from "@/lib/format"
 import { Guard, Can } from "@/components/erp/session"
 import { PageHeader, Section, StatusBadge, Mono, Money } from "@/components/erp/ui"
 import { useRun } from "@/components/erp/actions"
-import { Button } from "@/components/ui/button"
-import { Input } from "@/components/ui/input"
-import { NativeSelect, NativeSelectOption } from "@/components/ui/native-select"
+import { useZodForm, ZForm, ZInput, ZSelect, ZSubmit } from "@/components/erp/rhf"
+import { isoDate, pick, positive, z } from "@/lib/validation"
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table"
 
 export function ConfigView() {
@@ -29,9 +27,7 @@ const Eff = ({ from, to, today }: { from: string; to: string | null; today: stri
 
 function Config() {
   const db = useDB()
-  const run = useRun()
   const today = nowISO().slice(0, 10)
-  const [fx, setFx] = useState({ currency: "USD", type: "CUSTOMS" as "CUSTOMS" | "BANK", rate: "", from: "" })
   const fxRows = [...db.fx_rates].sort((a, b) => a.currency.localeCompare(b.currency) || a.type.localeCompare(b.type) || b.valid_from.localeCompare(a.valid_from))
   return (
     <>
@@ -56,13 +52,7 @@ function Config() {
             </TableBody>
           </Table>
           <Can cap="config.tariff.manage">
-            <div className="flex flex-wrap items-end gap-2 border-t px-4 pt-3">
-              <NativeSelect className="h-8" value={fx.currency} onChange={(e) => setFx({ ...fx, currency: e.target.value })} aria-label="Currency">{[...new Set(db.fx_rates.map((f) => f.currency))].map((c) => <NativeSelectOption key={c} value={c}>{c}</NativeSelectOption>)}</NativeSelect>
-              <NativeSelect className="h-8" value={fx.type} onChange={(e) => setFx({ ...fx, type: e.target.value as "CUSTOMS" | "BANK" })} aria-label="Rate type"><NativeSelectOption value="CUSTOMS">Customs</NativeSelectOption><NativeSelectOption value="BANK">Bank</NativeSelectOption></NativeSelect>
-              <Input className="h-8 w-24" inputMode="decimal" placeholder="Rate" value={fx.rate} onChange={(e) => setFx({ ...fx, rate: e.target.value.replace(/[^\d.]/g, "") })} aria-label="Rate in BDT" />
-              <Input className="h-8 w-40" type="date" value={fx.from} onChange={(e) => setFx({ ...fx, from: e.target.value })} aria-label="Effective from" />
-              <Button size="sm" onClick={async () => { if (await run((p) => addFxRate(fx.currency, fx.type, Number(fx.rate), fx.from, p), "New FX version scheduled")) setFx({ ...fx, rate: "", from: "" }) }}><PlusIcon /> New version</Button>
-            </div>
+            <FxForm />
           </Can>
         </Section>
         <Section title="VAT service codes" description="Mushak 6.3 Section B mapping (FR-FIN-003)" contentClassName="px-0">
@@ -145,3 +135,32 @@ function Config() {
     </>
   )
 }
+
+/** New exchange-rate version: positive rate, starting after the current version for that currency and type. */
+function FxForm() {
+  const db = useDB()
+  const run = useRun()
+  const currencies = [...new Set(db.fx_rates.map((f) => f.currency))]
+  const schema = z
+    .object({
+      currency: pick("Currency"),
+      type: z.enum(["CUSTOMS", "BANK"]),
+      rate: positive("Rate").max(10_000, "Rate looks too high"),
+      from: isoDate("Effective date"),
+    })
+    .superRefine((v, ctx) => {
+      const cur = db.fx_rates.filter((f) => f.currency === v.currency && f.type === v.type).sort((a, b) => b.valid_from.localeCompare(a.valid_from))[0]
+      if (cur && v.from <= cur.valid_from) ctx.addIssue({ code: "custom", path: ["from"], message: `Must start after ${cur.valid_from} (the current version)` })
+    })
+  const form = useZodForm(schema, { currency: "USD", type: "CUSTOMS", rate: Number.NaN, from: "" })
+  return (
+    <ZForm form={form} className="flex flex-wrap items-start gap-2 border-t px-4 pt-3" onSubmit={async (v) => { if (await run((p) => addFxRate(v.currency, v.type, v.rate, v.from, p), "New FX version scheduled")) form.reset({ ...v, rate: Number.NaN, from: "" }) }}>
+      <ZSelect name="currency" size="sm" options={currencies.map((c) => ({ value: c, label: c }))} />
+      <ZSelect name="type" size="sm" options={[{ value: "CUSTOMS", label: "Customs" }, { value: "BANK", label: "Bank" }]} />
+      <ZInput name="rate" type="number" min={0} step="0.0001" inputMode="decimal" placeholder="Rate" aria-label="Rate in BDT" inputClassName="h-8 w-28" />
+      <ZInput name="from" type="date" aria-label="Effective from" inputClassName="h-8 w-40" />
+      <ZSubmit size="sm"><PlusIcon /> New version</ZSubmit>
+    </ZForm>
+  )
+}
+

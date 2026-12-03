@@ -12,9 +12,9 @@ import { Guard, Can, useSession } from "@/components/erp/session"
 import { PageHeader, Section, StatusBadge, Mono, Stat, Money, Masked, Callout } from "@/components/erp/ui"
 import { DataTable, opts, type Column } from "@/components/erp/data-table"
 import { useRun } from "@/components/erp/actions"
-import { Fld } from "@/components/erp/form"
 import { Button } from "@/components/ui/button"
-import { Input } from "@/components/ui/input"
+import { useZodForm, ZForm, ZInput, ZSubmit } from "@/components/erp/rhf"
+import { reason, z } from "@/lib/validation"
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog"
 import { Table, TableBody, TableCell, TableFooter, TableHead, TableHeader, TableRow } from "@/components/ui/table"
 
@@ -173,22 +173,32 @@ function Hr() {
   )
 }
 
+const terminateSchema = z.object({ reason: reason(10) })
+
 function TerminateDialog({ e, onClose }: { e: Employee | null; onClose: () => void }) {
-  const run = useRun()
-  const [reason, setReason] = useState("")
   return (
     <Dialog open={!!e} onOpenChange={(o) => !o && onClose()}>
-      <DialogContent>
-        <DialogHeader>
-          <DialogTitle>Terminate {e?.name}</DialogTitle>
-          <DialogDescription>Their login is disabled and, under PDPA 2026, the biometric template is deleted. The deletion is logged in the audit trail. This can’t be undone.</DialogDescription>
-        </DialogHeader>
-        <Fld label="Reason"><Input value={reason} onChange={(x) => setReason(x.target.value)} placeholder="e.g. Resignation accepted, last day 30 Nov" /></Fld>
-        <DialogFooter>
-          <Button variant="outline" onClick={onClose}>Cancel</Button>
-          <Button variant="destructive" onClick={async () => { if (await run((p) => terminateEmployee(e!.id, reason, p), "Employee terminated · biometric template purged")) { setReason(""); onClose() } }}>Terminate &amp; purge</Button>
-        </DialogFooter>
-      </DialogContent>
+      <DialogContent>{e && <TerminateForm key={e.id} e={e} onClose={onClose} />}</DialogContent>
     </Dialog>
+  )
+}
+
+function TerminateForm({ e, onClose }: { e: Employee; onClose: () => void }) {
+  const run = useRun()
+  const form = useZodForm(terminateSchema, { reason: "" })
+  return (
+    <>
+      <DialogHeader>
+        <DialogTitle>Terminate {e.name}</DialogTitle>
+        <DialogDescription>Their login is disabled and, under PDPA 2026, the biometric template is deleted. The deletion is logged in the audit trail. This can’t be undone.</DialogDescription>
+      </DialogHeader>
+      <ZForm form={form} className="grid gap-4" onSubmit={async (v) => { if (await run((p) => terminateEmployee(e.id, v.reason, p), "Employee terminated · biometric template purged")) onClose() }}>
+        <ZInput name="reason" label="Reason" placeholder="e.g. Resignation accepted, last day 30 Nov" autoFocus />
+        <DialogFooter>
+          <Button type="button" variant="outline" onClick={onClose}>Cancel</Button>
+          <ZSubmit variant="destructive">Terminate &amp; purge</ZSubmit>
+        </DialogFooter>
+      </ZForm>
+    </>
   )
 }

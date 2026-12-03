@@ -13,11 +13,9 @@ import { Guard, Can, useSession } from "@/components/erp/session"
 import { PageHeader, Section, StatusBadge, Mono, Stat, Money, Bar, RowLink } from "@/components/erp/ui"
 import { DataTable, opts, type Column } from "@/components/erp/data-table"
 import { useRun } from "@/components/erp/actions"
-import { Fld } from "@/components/erp/form"
 import { Button } from "@/components/ui/button"
-import { Input } from "@/components/ui/input"
-import { Checkbox } from "@/components/ui/checkbox"
-import { NativeSelect, NativeSelectOption } from "@/components/ui/native-select"
+import { useZodForm, ZCheckGroup, ZForm, ZInput, ZSelect, ZSubmit } from "@/components/erp/rhf"
+import { optText, pick, positive, text, z } from "@/lib/validation"
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog"
 import { Table, TableBody, TableCell, TableFooter, TableHead, TableHeader, TableRow } from "@/components/ui/table"
 
@@ -171,9 +169,11 @@ function Receivables() {
   )
 }
 
+const certSchema = z.object({ no: text("Certificate number", 3, 40) })
+
 function CertRow({ m, canEdit, name }: { m: MoneyReceipt; canEdit: boolean; name?: string }) {
   const run = useRun()
-  const [v, setV] = useState("")
+  const form = useZodForm(certSchema, { no: "" })
   return (
     <li className="flex flex-wrap items-center gap-2 py-2">
       <Mono>{m.mr_no}</Mono>
@@ -181,36 +181,37 @@ function CertRow({ m, canEdit, name }: { m: MoneyReceipt; canEdit: boolean; name
       <span className="text-xs text-muted-foreground">received {fmtDate(m.received_at)}</span>
       <span className="ml-auto"><Money value={m.amount_bdt} decimals={0} /></span>
       {canEdit && (
-        <span className="flex items-center gap-1.5">
-          <Input className="h-7 w-36 text-xs" placeholder="Mushak 6.6 no." value={v} onChange={(e) => setV(e.target.value)} aria-label="VDS certificate number" />
-          <Button size="xs" variant="outline" disabled={!v.trim()} onClick={() => run((p) => attachCertificate(m.id, "vds", v, p), "VDS certificate recorded")}>Record</Button>
-        </span>
+        <ZForm form={form} className="flex items-start gap-1.5" onSubmit={(v) => run((p) => attachCertificate(m.id, "vds", v.no, p), "VDS certificate recorded")}>
+          <ZInput name="no" inputClassName="h-7 w-36 text-xs" placeholder="Mushak 6.6 no." aria-label="VDS certificate number" />
+          <ZSubmit size="xs" variant="outline">Record</ZSubmit>
+        </ZForm>
       )}
     </li>
   )
 }
 
+const METHODS = ["PAY_ORDER", "CHEQUE", "BEFTN", "RTGS", "NPSB"] as const
+
+/** Receipt rules: at least one invoice, amount within what those invoices still owe. */
+function receiptSchema(outstandingOf: (id: string) => number) {
+  return z
+    .object({
+      customerId: pick("Customer"),
+      invoiceIds: z.array(z.string()).min(1, "Tick at least one invoice"),
+      amount: positive("Amount"),
+      method: z.enum(METHODS),
+      reference: text("Instrument reference", 3, 60),
+      vds: optText("VDS certificate", 40),
+      tds: optText("TDS certificate", 40),
+    })
+    .superRefine((v, ctx) => {
+      const due = v.invoiceIds.reduce((s, id) => s + outstandingOf(id), 0)
+      if (v.invoiceIds.length && v.amount > due + 0.5)
+        ctx.addIssue({ code: "custom", path: ["amount"], message: `Selected invoices owe only ৳${(Math.round(due * 100) / 100).toLocaleString("en-IN")}` })
+    })
+}
+
 function ReceiptDialog({ customerId, onClose, openInvs }: { customerId: string | null; onClose: () => void; openInvs: Invoice[] }) {
-  const ix = useIndex()
-  const run = useRun()
-  const customers = [...new Set(openInvs.map((i) => i.customer_id))]
-  const [cust, setCust] = useState("")
-  const [sel, setSel] = useState<string[]>([])
-  const [amt, setAmt] = useState("")
-  const [method, setMethod] = useState("PAY_ORDER")
-  const [ref, setRef] = useState("")
-  const [vds, setVds] = useState("")
-  const [tds, setTds] = useState("")
-  const c = cust || customers[0] || ""
-  const mine = openInvs.filter((i) => i.customer_id === c)
-  const due = mine.filter((i) => sel.includes(i.id)).reduce((s, i) => s + outstanding(i), 0)
-  const reset = () => {
-    setSel([])
-    setAmt("")
-    setRef("")
-    setVds("")
-    setTds("")
-  }
   return (
     <Dialog open={customerId !== null} onOpenChange={(o) => !o && onClose()}>
       <DialogContent className="sm:max-w-xl">
@@ -218,55 +219,56 @@ function ReceiptDialog({ customerId, onClose, openInvs }: { customerId: string |
           <DialogTitle>Record money receipt</DialogTitle>
           <DialogDescription>Allocated to the selected invoices oldest first. A sequential MR number is issued.</DialogDescription>
         </DialogHeader>
-        <div className="grid grid-cols-2 gap-3">
-          <Fld label="Customer" className="col-span-2">
-            <NativeSelect className="w-full" value={c} onChange={(e) => { setCust(e.target.value); setSel([]) }}>
-              {customers.map((id) => <NativeSelectOption key={id} value={id}>{ix.party.get(id)?.name}</NativeSelectOption>)}
-            </NativeSelect>
-          </Fld>
-          <div className="col-span-2 rounded-lg border">
-            {mine.map((i) => (
-              <label key={i.id} className="flex cursor-pointer items-center gap-2 border-b px-3 py-2 text-sm last:border-0">
-                <Checkbox checked={sel.includes(i.id)} onCheckedChange={(v) => setSel((s) => (v ? [...s, i.id] : s.filter((x) => x !== i.id)))} />
+        {customerId !== null && <ReceiptForm initialCustomer={customerId} onClose={onClose} openInvs={openInvs} />}
+      </DialogContent>
+    </Dialog>
+  )
+}
+
+function ReceiptForm({ initialCustomer, onClose, openInvs }: { initialCustomer: string; onClose: () => void; openInvs: Invoice[] }) {
+  const ix = useIndex()
+  const run = useRun()
+  const customers = [...new Set(openInvs.map((i) => i.customer_id))]
+  const schema = useMemo(() => receiptSchema((id) => outstanding(openInvs.find((i) => i.id === id)!)), [openInvs])
+  const form = useZodForm(schema, { customerId: initialCustomer || customers[0] || "", invoiceIds: [], amount: Number.NaN, method: "PAY_ORDER", reference: "", vds: "", tds: "" })
+  const [c, sel] = form.watch(["customerId", "invoiceIds"]) as [string, string[]]
+  const mine = openInvs.filter((i) => i.customer_id === c)
+  const due = mine.filter((i) => sel.includes(i.id)).reduce((s, i) => s + outstanding(i), 0)
+  return (
+    <ZForm form={form} className="grid gap-4" onSubmit={async (v) => { if (await run((p) => recordReceipt(v, p), "Money receipt issued")) onClose() }}>
+      <div className="grid grid-cols-2 gap-3">
+        <ZSelect name="customerId" label="Customer" className="col-span-2" options={customers.map((id) => ({ value: id, label: ix.party.get(id)?.name ?? id }))} onValueChange={() => form.setValue("invoiceIds", [])} />
+        <ZCheckGroup
+          name="invoiceIds"
+          className="col-span-2 rounded-lg border p-3"
+          options={mine.map((i) => ({
+            value: i.id,
+            label: (
+              <span className="flex flex-1 flex-wrap items-center gap-2">
                 <Mono>{i.inv_no}</Mono>
                 <span className="text-xs text-muted-foreground">{i.mushak_serial} · due {fmtDate(i.due_date)}</span>
                 <span className="ml-auto"><Money value={outstanding(i)} decimals={0} /></span>
-              </label>
-            ))}
-          </div>
-          <Fld label="Amount (BDT)" hint={sel.length ? `Selected outstanding ৳${due.toLocaleString("en-IN")}` : "Select invoices"}>
-            <Input inputMode="decimal" value={amt} placeholder={due ? String(Math.round(due * 100) / 100) : ""} onChange={(e) => setAmt(e.target.value.replace(/[^\d.]/g, ""))} />
-          </Fld>
-          <Fld label="Method">
-            <NativeSelect className="w-full" value={method} onChange={(e) => setMethod(e.target.value)}>
-              {["PAY_ORDER", "CHEQUE", "BEFTN", "RTGS", "NPSB"].map((m) => <NativeSelectOption key={m} value={m}>{labelize(m)}</NativeSelectOption>)}
-            </NativeSelect>
-          </Fld>
-          <Fld label="Instrument reference" className="col-span-2">
-            <Input value={ref} onChange={(e) => setRef(e.target.value)} placeholder="Pay order / cheque / transfer no." />
-          </Fld>
-          <Fld label="VDS certificate (Mushak 6.6)" hint="Leave blank if not yet received">
-            <Input value={vds} onChange={(e) => setVds(e.target.value)} />
-          </Fld>
-          <Fld label="TDS certificate">
-            <Input value={tds} onChange={(e) => setTds(e.target.value)} />
-          </Fld>
+              </span>
+            ),
+          }))}
+        />
+        <div className="grid content-start gap-1">
+          <ZInput name="amount" label="Amount (BDT)" type="number" min={0} step="0.01" inputMode="decimal" />
+          {sel.length > 0 && (
+            <button type="button" className="justify-self-start text-xs text-primary underline" onClick={() => form.setValue("amount", Math.round(due * 100) / 100, { shouldValidate: true })}>
+              Use selected outstanding ৳{due.toLocaleString("en-IN")}
+            </button>
+          )}
         </div>
-        <DialogFooter>
-          <Button variant="outline" onClick={onClose}>Cancel</Button>
-          <Button
-            onClick={async () => {
-              const ok = await run((p) => recordReceipt({ customerId: c, amount: Number(amt || due), method, reference: ref, vds, tds, invoiceIds: sel }, p), "Money receipt issued")
-              if (ok) {
-                reset()
-                onClose()
-              }
-            }}
-          >
-            Issue receipt
-          </Button>
-        </DialogFooter>
-      </DialogContent>
-    </Dialog>
+        <ZSelect name="method" label="Method" options={METHODS.map((m) => ({ value: m, label: labelize(m) }))} />
+        <ZInput name="reference" label="Instrument reference" className="col-span-2" placeholder="Pay order / cheque / transfer no." />
+        <ZInput name="vds" label="VDS certificate (Mushak 6.6)" hint="Leave blank if not yet received" />
+        <ZInput name="tds" label="TDS certificate" />
+      </div>
+      <DialogFooter>
+        <Button type="button" variant="outline" onClick={onClose}>Cancel</Button>
+        <ZSubmit>Issue receipt</ZSubmit>
+      </DialogFooter>
+    </ZForm>
   )
 }

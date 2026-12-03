@@ -5,6 +5,7 @@ import { seedDB } from "@/lib/seed"
 import { homeFor, roleById } from "@/lib/rbac"
 import { clearSession, readSession, writeSession } from "@/lib/session.server"
 import { canSignIn } from "@/lib/access-mode"
+import { loginSchema, otp as otpSchema } from "@/lib/validation"
 
 export interface LoginState {
   error: string | null
@@ -14,9 +15,11 @@ export interface LoginState {
 
 /** Server Action login (BFF). Demo: any password is accepted; MFA code is 123456. */
 export async function login(_prev: LoginState, form: FormData): Promise<LoginState> {
-  const email = String(form.get("email") ?? "").trim().toLowerCase()
-  const password = String(form.get("password") ?? "")
-  const otp = String(form.get("otp") ?? "").trim()
+  // Same Zod schema as the form: never trust the client's validation alone.
+  const parsed = loginSchema.safeParse({ email: String(form.get("email") ?? ""), password: String(form.get("password") ?? ""), otp: String(form.get("otp") ?? "") })
+  if (!parsed.success) return { error: parsed.error.issues[0]?.message ?? "Check the form.", needsMfa: false, email: String(form.get("email") ?? "") }
+  const email = parsed.data.email.toLowerCase()
+  const { password, otp } = parsed.data
   const user = seedDB.users.find((u) => u.email.toLowerCase() === email)
 
   if (!user || password.length < 1) {
@@ -53,7 +56,9 @@ export async function switchPersona(userId: string) {
 export async function stepUpMfa(code: string): Promise<{ ok: boolean; verifiedAt?: string; error?: string }> {
   const s = await readSession()
   if (!s) return { ok: false, error: "Session expired." }
-  if (code.trim() !== "123456") return { ok: false, error: "Invalid authenticator code." }
+  const parsed = otpSchema.safeParse(code)
+  if (!parsed.success) return { ok: false, error: parsed.error.issues[0]?.message }
+  if (parsed.data !== "123456") return { ok: false, error: "Invalid authenticator code." }
   await writeSession(s.userId, true)
   return { ok: true, verifiedAt: new Date().toISOString() }
 }

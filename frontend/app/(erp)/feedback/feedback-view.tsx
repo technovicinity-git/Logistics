@@ -1,6 +1,6 @@
 "use client"
 
-import { useMemo, useState } from "react"
+import { useMemo } from "react"
 import { CheckIcon, StarIcon } from "lucide-react"
 import { useDB } from "@/lib/store"
 import { useIndex, useScopedJobIds } from "@/lib/lookups"
@@ -12,8 +12,8 @@ import { PageHeader, Section, StatusBadge, Mono, Stat, Bar, RowLink } from "@/co
 import { DataTable, opts, type Column } from "@/components/erp/data-table"
 import { useRun } from "@/components/erp/actions"
 import { Button } from "@/components/ui/button"
-import { Input } from "@/components/ui/input"
-import { NativeSelect, NativeSelectOption } from "@/components/ui/native-select"
+import { useZodForm, ZForm, ZInput, ZSelect, ZSubmit } from "@/components/erp/rhf"
+import { pick, text, z } from "@/lib/validation"
 
 export function FeedbackView() {
   return (
@@ -134,25 +134,24 @@ function CapaRow({ f }: { f: Feedback }) {
   )
 }
 
+const capaSchema = z.object({ action: text("Corrective action", 10, 300), owner: pick("Owner") })
+
 function AssignRow({ f }: { f: Feedback }) {
   const db = useDB()
   const ix = useIndex()
   const run = useRun()
   const { can } = useSession()
   const staff = db.users.filter((u) => ["operations", "branch_manager", "sales_cs", "transport_mgr", "accounts"].includes(u.role_id))
-  const [action, setAction] = useState("")
-  const [owner, setOwner] = useState(staff[0]?.id ?? "")
+  const form = useZodForm(capaSchema, { action: "", owner: staff[0]?.id ?? "" })
   return (
     <li className="space-y-2 py-2.5">
       <div className="flex items-center gap-2"><StatusBadge value="NEEDS_CAPA" tone="red" label="Needs CAPA" /><span>{ix.party.get(f.customer_id)?.name}</span><span className="text-xs text-muted-foreground">“{f.comment}”</span></div>
       {can("feedback.manage") && (
-        <div className="flex flex-wrap gap-1.5">
-          <Input className="h-7 min-w-64 flex-1 text-xs" placeholder="Corrective action" value={action} onChange={(e) => setAction(e.target.value)} aria-label="Corrective action" />
-          <NativeSelect className="h-7 text-xs" value={owner} onChange={(e) => setOwner(e.target.value)} aria-label="Owner">
-            {staff.map((u) => <NativeSelectOption key={u.id} value={u.id}>{u.name}</NativeSelectOption>)}
-          </NativeSelect>
-          <Button size="xs" disabled={!action.trim()} onClick={() => run((p) => assignCapa(f.id, action, owner, p), "CAPA assigned")}>Assign</Button>
-        </div>
+        <ZForm form={form} className="flex flex-wrap items-start gap-1.5" onSubmit={(v) => run((p) => assignCapa(f.id, v.action, v.owner, p), "CAPA assigned")}>
+          <ZInput name="action" className="min-w-64 flex-1" inputClassName="h-7 text-xs" placeholder="Corrective action" aria-label="Corrective action" />
+          <ZSelect name="owner" size="sm" options={staff.map((u) => ({ value: u.id, label: u.name }))} />
+          <ZSubmit size="xs">Assign</ZSubmit>
+        </ZForm>
       )}
     </li>
   )

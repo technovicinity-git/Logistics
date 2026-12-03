@@ -13,8 +13,8 @@ import { Section, StatusBadge, Mono, Callout, KV } from "../ui"
 import { Can } from "../session"
 import { useRun } from "../actions"
 import { Button } from "@/components/ui/button"
-import { Textarea } from "@/components/ui/textarea"
-import { Checkbox } from "@/components/ui/checkbox"
+import { useZodForm, ZCheckGroup, ZForm, ZSubmit, ZTextarea } from "../rhf"
+import { reason, text, z } from "@/lib/validation"
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table"
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog"
 
@@ -24,7 +24,6 @@ export function JobDocuments({ job }: { job: Job }) {
   const run = useRun()
   const r = jobReadiness(db, job)
   const [verifyOpen, setVerifyOpen] = useState(false)
-  const [waive, setWaive] = useState("")
   const gdBlock = job.direction === "IMPORT" ? canFileGD(db, job) : null
 
   return (
@@ -33,12 +32,7 @@ export function JobDocuments({ job }: { job: Job }) {
         <Callout tone="critical" title="DISCREPANCY_OPEN: Goods Declaration filing is blocked">
           {r.verification?.discrepancy_count} field(s) don’t agree across the LC, invoice, packing list and transport document. Get amended documents from the shipper, or a Compliance Officer can waive with a documented justification (FR-JOB-005).
           <Can cap="jobs.discrepancy.waive">
-            <div className="mt-3 flex flex-col gap-2 sm:flex-row">
-              <Textarea value={waive} onChange={(e) => setWaive(e.target.value)} placeholder="Justification, e.g. typo in packing-list marks confirmed by shipper email ref. …" className="min-h-9 bg-white text-foreground" />
-              <Button variant="destructive" onClick={async () => (await run((p) => waiveDiscrepancy(job.id, waive, p), "Discrepancy waived and logged")) && setWaive("")}>
-                Waive discrepancy
-              </Button>
-            </div>
+            <WaiveForm jobId={job.id} />
           </Can>
         </Callout>
       )}
@@ -159,9 +153,34 @@ export function JobDocuments({ job }: { job: Job }) {
   )
 }
 
+const waiveSchema = z.object({ reason: reason(10) })
+
+function WaiveForm({ jobId }: { jobId: string }) {
+  const run = useRun()
+  const form = useZodForm(waiveSchema, { reason: "" })
+  return (
+    <ZForm form={form} className="mt-3 flex flex-col gap-2 sm:flex-row sm:items-start" onSubmit={async (v) => { if (await run((p) => waiveDiscrepancy(jobId, v.reason, p), "Discrepancy waived and logged")) form.reset() }}>
+      <ZTextarea name="reason" aria-label="Justification" className="flex-1" inputClassName="min-h-9 bg-white text-foreground" placeholder="Justification, e.g. typo in packing-list marks confirmed by shipper email ref. …" />
+      <ZSubmit variant="destructive">Waive discrepancy</ZSubmit>
+    </ZForm>
+  )
+}
+
+const replySchema = z.object({ reply: text("Response", 5, 1000) })
+
+function PermitReply({ permitId }: { permitId: string }) {
+  const run = useRun()
+  const form = useZodForm(replySchema, { reply: "" })
+  return (
+    <ZForm form={form} className="flex flex-1 items-start gap-2" onSubmit={async (v) => { if (await run((p) => answerPermitQuery(permitId, v.reply, p), "Response submitted")) form.reset() }}>
+      <ZTextarea name="reply" aria-label="Response to the agency" className="flex-1" inputClassName="min-h-9" placeholder="Response to the agency…" />
+      <ZSubmit size="sm">Respond</ZSubmit>
+    </ZForm>
+  )
+}
+
 export function PermitCard({ permit: x, showJob }: { permit: BswPermit; showJob?: string }) {
   const run = useRun()
-  const [reply, setReply] = useState("")
   const notApplied = x.bsw_app_id.startsWith("(")
   return (
     <div className="rounded-lg border p-3">
@@ -203,12 +222,7 @@ export function PermitCard({ permit: x, showJob }: { permit: BswPermit; showJob?
             </Button>
           )}
           {x.status === "QUERY" && (
-            <>
-              <Textarea value={reply} onChange={(e) => setReply(e.target.value)} placeholder="Response to the agency…" className="min-h-9 flex-1" />
-              <Button size="sm" onClick={async () => (await run((p) => answerPermitQuery(x.id, reply, p), "Response submitted")) && setReply("")}>
-                Respond
-              </Button>
-            </>
+            <PermitReply permitId={x.id} />
           )}
           {x.status === "SUBMITTED" && !notApplied && (
             <Button size="sm" variant="outline" onClick={() => run((p) => simulatePermitApproval(x.id, p), `${x.agency} approved; transmitted to ASYCUDA`)}>
@@ -221,11 +235,14 @@ export function PermitCard({ permit: x, showJob }: { permit: BswPermit; showJob?
   )
 }
 
-const VERIFY_FIELDS = ["Consignee BIN", "Total FOB / CIF value", "HS code", "Quantity / packages", "Gross / net weight", "Marks & numbers"]
+const VERIFY_FIELDS = ["Consignee BIN", "Total FOB / CIF value", "HS code", "Quantity / packages", "Gross / net weight", "Marks & numbers"] as const
+
+const verifySchema = z.object({ bad: z.array(z.enum(VERIFY_FIELDS)) })
 
 function VerifyDialog({ open, onOpenChange, job }: { open: boolean; onOpenChange: (o: boolean) => void; job: Job }) {
   const run = useRun()
-  const [bad, setBad] = useState<string[]>([])
+  const form = useZodForm(verifySchema, { bad: [] })
+  const bad = form.watch("bad") ?? []
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="sm:max-w-md">
@@ -233,28 +250,22 @@ function VerifyDialog({ open, onOpenChange, job }: { open: boolean; onOpenChange
           <DialogTitle>Cross-verify {job.job_no}</DialogTitle>
           <DialogDescription>Compare LC ↔ commercial invoice ↔ packing list ↔ transport document. Tick any field that doesn’t agree; a single mismatch raises DISCREPANCY_OPEN and blocks GD filing.</DialogDescription>
         </DialogHeader>
-        <div className="space-y-2">
-          {VERIFY_FIELDS.map((f) => (
-            <label key={f} className="flex items-center gap-2 text-sm">
-              <Checkbox checked={bad.includes(f)} onCheckedChange={(c) => setBad((b) => (c ? [...b, f] : b.filter((x) => x !== f)))} />
-              {f} differs
-            </label>
-          ))}
-        </div>
-        <DialogFooter>
-          <Button variant="outline" onClick={() => onOpenChange(false)}>Cancel</Button>
-          <Button
-            variant={bad.length ? "destructive" : "default"}
-            onClick={async () => {
-              if (await run((p) => verifyDocuments(job.id, bad, p), bad.length ? "Discrepancy recorded" : "All documents verified")) {
-                onOpenChange(false)
-                setBad([])
-              }
-            }}
-          >
-            {bad.length ? `Record ${bad.length} discrepanc${bad.length > 1 ? "ies" : "y"}` : "All fields match"}
-          </Button>
-        </DialogFooter>
+        <ZForm
+          form={form}
+          className="grid gap-4"
+          onSubmit={async (v) => {
+            if (await run((p) => verifyDocuments(job.id, v.bad, p), v.bad.length ? "Discrepancy recorded" : "All documents verified")) {
+              onOpenChange(false)
+              form.reset()
+            }
+          }}
+        >
+          <ZCheckGroup name="bad" options={VERIFY_FIELDS.map((f) => ({ value: f, label: `${f} differs` }))} />
+          <DialogFooter>
+            <Button type="button" variant="outline" onClick={() => onOpenChange(false)}>Cancel</Button>
+            <ZSubmit variant={bad.length ? "destructive" : "default"}>{bad.length ? `Record ${bad.length} discrepanc${bad.length > 1 ? "ies" : "y"}` : "All fields match"}</ZSubmit>
+          </DialogFooter>
+        </ZForm>
       </DialogContent>
     </Dialog>
   )

@@ -12,11 +12,9 @@ import { Guard, Can, useSession } from "@/components/erp/session"
 import { PageHeader, StatusBadge, Mono, Stat, Money, Section, KV, RowLink } from "@/components/erp/ui"
 import { DataTable, opts, type Column } from "@/components/erp/data-table"
 import { useRun } from "@/components/erp/actions"
-import { Fld } from "@/components/erp/form"
+import { useZodForm, ZForm, ZInput, ZSelect, ZSubmit, ZTextarea } from "@/components/erp/rhf"
+import { money, optText, pick, positive, text, z } from "@/lib/validation"
 import { Button } from "@/components/ui/button"
-import { Input } from "@/components/ui/input"
-import { Textarea } from "@/components/ui/textarea"
-import { NativeSelect, NativeSelectOption } from "@/components/ui/native-select"
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog"
 
 export function ClaimsView() {
@@ -91,44 +89,51 @@ function Claims() {
 
 function ClaimPanel({ c }: { c: Claim }) {
   const ix = useIndex()
-  const run = useRun()
   const { can } = useSession()
-  const [status, setStatus] = useState(c.status)
-  const [rec, setRec] = useState(String(c.recovered_bdt))
-  const [note, setNote] = useState("")
   const job = ix.job.get(c.job_id)
   return (
     <Section title={`Claim file · ${c.claim_no}`} description={labelize(c.type)}>
       <KV cols={1} items={[["Job", job ? <RowLink key="j" href={`/jobs/${job.id}`}>{job.job_no}</RowLink> : "—"], ["Customer", ix.party.get(job?.customer_id ?? "")?.name], ["Against", c.counterparty], ["Opened", fmtDate(c.opened_at)], ["Limitation date", fmtDate(c.limitation_date)], ["Correspondence", `${c.correspondence} message(s)`]]} />
       <div className="mt-3 rounded-lg bg-muted/50 p-3 text-xs whitespace-pre-line">{c.survey_report || "No survey report yet."}</div>
       {can("finance.claim.manage") && !CLOSED.includes(c.status) && (
-        <div className="mt-3 grid gap-2">
-          <div className="grid grid-cols-2 gap-2">
-            <Fld label="Status">
-              <NativeSelect className="w-full" value={status} onChange={(e) => setStatus(e.target.value)}>
-                {CLAIM_FLOW.map((s) => <NativeSelectOption key={s} value={s}>{labelize(s)}</NativeSelectOption>)}
-              </NativeSelect>
-            </Fld>
-            <Fld label="Recovered (BDT)">
-              <Input inputMode="numeric" value={rec} onChange={(e) => setRec(e.target.value.replace(/\D/g, ""))} />
-            </Fld>
-          </div>
-          <Fld label="Correspondence / survey note">
-            <Textarea value={note} onChange={(e) => setNote(e.target.value)} placeholder="e.g. Insurer accepted 80 % liability" />
-          </Fld>
-          <Button size="sm" onClick={async () => { if (await run((p) => updateClaim(c.id, { status, recovered: Number(rec), note }, p), "Claim updated")) setNote("") }}>Save progress</Button>
-        </div>
+        <ClaimProgressForm key={c.id} c={c} />
       )}
     </Section>
   )
 }
 
-function NewClaimDialog({ open, onOpenChange }: { open: boolean; onOpenChange: (o: boolean) => void }) {
-  const jobs = useScopedJobs()
+function progressSchema(claimed: number) {
+  return z.object({
+    status: z.enum(CLAIM_FLOW),
+    recovered: money("Recovered").max(claimed, `Can’t recover more than the ৳${claimed.toLocaleString("en-IN")} claimed`),
+    note: optText("Note", 1000),
+  })
+}
+
+function ClaimProgressForm({ c }: { c: Claim }) {
   const run = useRun()
-  const [f, setF] = useState({ jobId: "", type: "CARGO_DAMAGE", counterparty: "", amount: "", note: "" })
-  const set = (k: keyof typeof f, v: string) => setF((x) => ({ ...x, [k]: v }))
-  const jobId = f.jobId || jobs[0]?.id || ""
+  const form = useZodForm(progressSchema(c.claimed_bdt), { status: c.status as (typeof CLAIM_FLOW)[number], recovered: c.recovered_bdt, note: "" })
+  return (
+    <ZForm form={form} className="mt-3 grid gap-2" onSubmit={async (v) => { if (await run((p) => updateClaim(c.id, v, p), "Claim updated")) form.reset({ ...v, note: "" }) }}>
+      <div className="grid grid-cols-2 gap-2">
+        <ZSelect name="status" label="Status" options={CLAIM_FLOW.map((s) => ({ value: s, label: labelize(s) }))} />
+        <ZInput name="recovered" label="Recovered (BDT)" type="number" min={0} inputMode="numeric" />
+      </div>
+      <ZTextarea name="note" label="Correspondence / survey note" placeholder="e.g. Insurer accepted 80 % liability" />
+      <ZSubmit size="sm">Save progress</ZSubmit>
+    </ZForm>
+  )
+}
+
+const claimSchema = z.object({
+  jobId: pick("Job"),
+  type: z.enum(CLAIM_TYPES),
+  amount: positive("Claimed amount"),
+  counterparty: text("Counterparty", 3, 120),
+  note: optText("Note", 1000),
+})
+
+function NewClaimDialog({ open, onOpenChange }: { open: boolean; onOpenChange: (o: boolean) => void }) {
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent>
@@ -136,32 +141,29 @@ function NewClaimDialog({ open, onOpenChange }: { open: boolean; onOpenChange: (
           <DialogTitle>Open a claim</DialogTitle>
           <DialogDescription>The limitation date is set three years out (detention/refund limitation); shorten it in the file if the contract says otherwise.</DialogDescription>
         </DialogHeader>
-        <div className="grid grid-cols-2 gap-3">
-          <Fld label="Job" className="col-span-2">
-            <NativeSelect className="w-full" value={jobId} onChange={(e) => set("jobId", e.target.value)}>
-              {jobs.map((j) => <NativeSelectOption key={j.id} value={j.id}>{j.job_no}</NativeSelectOption>)}
-            </NativeSelect>
-          </Fld>
-          <Fld label="Type">
-            <NativeSelect className="w-full" value={f.type} onChange={(e) => set("type", e.target.value)}>
-              {CLAIM_TYPES.map((t) => <NativeSelectOption key={t} value={t}>{labelize(t)}</NativeSelectOption>)}
-            </NativeSelect>
-          </Fld>
-          <Fld label="Claimed (BDT)">
-            <Input inputMode="numeric" value={f.amount} onChange={(e) => set("amount", e.target.value.replace(/\D/g, ""))} />
-          </Fld>
-          <Fld label="Against (carrier / insurer / vendor)" className="col-span-2">
-            <Input value={f.counterparty} onChange={(e) => set("counterparty", e.target.value)} />
-          </Fld>
-          <Fld label="Initial note" className="col-span-2">
-            <Textarea value={f.note} onChange={(e) => set("note", e.target.value)} />
-          </Fld>
-        </div>
-        <DialogFooter>
-          <Button variant="outline" onClick={() => onOpenChange(false)}>Cancel</Button>
-          <Button onClick={async () => { if (await run((p) => openClaim({ jobId, type: f.type, counterparty: f.counterparty, amount: Number(f.amount), note: f.note }, p), "Claim opened")) { onOpenChange(false); setF({ jobId: "", type: "CARGO_DAMAGE", counterparty: "", amount: "", note: "" }) } }}>Open claim</Button>
-        </DialogFooter>
+        {open && <NewClaimForm onClose={() => onOpenChange(false)} />}
       </DialogContent>
     </Dialog>
+  )
+}
+
+function NewClaimForm({ onClose }: { onClose: () => void }) {
+  const jobs = useScopedJobs()
+  const run = useRun()
+  const form = useZodForm(claimSchema, { jobId: jobs[0]?.id ?? "", type: "CARGO_DAMAGE", amount: Number.NaN, counterparty: "", note: "" })
+  return (
+    <ZForm form={form} className="grid gap-4" onSubmit={async (v) => { if (await run((p) => openClaim(v, p), "Claim opened")) onClose() }}>
+      <div className="grid grid-cols-2 gap-3">
+        <ZSelect name="jobId" label="Job" className="col-span-2" options={jobs.map((j) => ({ value: j.id, label: j.job_no }))} />
+        <ZSelect name="type" label="Type" options={CLAIM_TYPES.map((t) => ({ value: t, label: labelize(t) }))} />
+        <ZInput name="amount" label="Claimed (BDT)" type="number" min={0} inputMode="numeric" />
+        <ZInput name="counterparty" label="Against (carrier / insurer / vendor)" className="col-span-2" />
+        <ZTextarea name="note" label="Initial note" className="col-span-2" />
+      </div>
+      <DialogFooter>
+        <Button type="button" variant="outline" onClick={onClose}>Cancel</Button>
+        <ZSubmit>Open claim</ZSubmit>
+      </DialogFooter>
+    </ZForm>
   )
 }

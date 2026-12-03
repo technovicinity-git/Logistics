@@ -14,11 +14,9 @@ import { Guard, Can, useSession } from "@/components/erp/session"
 import { PageHeader, Section, StatusBadge, Mono, Money, EmptyState, Callout, KV } from "@/components/erp/ui"
 import { WithParams } from "@/components/erp/params"
 import { useRun } from "@/components/erp/actions"
-import { Fld } from "@/components/erp/form"
 import { Button } from "@/components/ui/button"
-import { Input } from "@/components/ui/input"
-import { Textarea } from "@/components/ui/textarea"
-import { NativeSelect, NativeSelectOption } from "@/components/ui/native-select"
+import { useZodForm, ZForm, ZInput, ZSelect, ZSubmit, ZTextarea } from "@/components/erp/rhf"
+import { positive, text, z } from "@/lib/validation"
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog"
 
 export function InvoiceDetail({ params }: { params: Promise<{ id: string }> }) {
@@ -301,23 +299,26 @@ function Row({ label, v, strong }: { label: React.ReactNode; v: number; strong?:
   )
 }
 
+const receiptRefSchema = z.object({ ref: text("Receipt no.", 3, 40) })
+
 function ReceiptInput({ invoiceId, index }: { invoiceId: string; index: number }) {
   const run = useRun()
-  const [v, setV] = useState("")
+  const form = useZodForm(receiptRefSchema, { ref: "" })
   return (
-    <span className="flex items-center gap-1">
-      <Input className="h-7 w-36 text-xs" placeholder="Link receipt no." value={v} onChange={(e) => setV(e.target.value)} aria-label="Receipt reference" />
-      <Button size="xs" variant="outline" disabled={!v.trim()} onClick={() => run((p) => setReceiptRef(invoiceId, index, v, p), "Receipt linked")}>Link</Button>
-    </span>
+    <ZForm form={form} className="flex items-start gap-1" onSubmit={(v) => run((p) => setReceiptRef(invoiceId, index, v.ref, p), "Receipt linked")}>
+      <ZInput name="ref" inputClassName="h-7 w-36 text-xs" placeholder="Link receipt no." aria-label="Receipt reference" />
+      <ZSubmit size="xs" variant="outline">Link</ZSubmit>
+    </ZForm>
   )
 }
 
+function noteSchema(max: number) {
+  return z
+    .object({ type: z.enum(["CREDIT", "DEBIT"]), amount: positive("Taxable value"), reason: text("Reason", 5, 500) })
+    .refine((v) => v.type === "DEBIT" || v.amount <= max, { path: ["amount"], message: `A credit note can’t exceed the invoice’s taxable services (৳${max.toLocaleString("en-IN")})` })
+}
+
 function NoteDialog({ open, onOpenChange, invoiceId, max }: { open: boolean; onOpenChange: (o: boolean) => void; invoiceId: string; max: number }) {
-  const run = useRun()
-  const [type, setType] = useState<"CREDIT" | "DEBIT">("CREDIT")
-  const [amt, setAmt] = useState("")
-  const [reason, setReason] = useState("")
-  const n = Number(amt) || 0
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent>
@@ -325,36 +326,36 @@ function NoteDialog({ open, onOpenChange, invoiceId, max }: { open: boolean; onO
           <DialogTitle>Request a credit or debit note</DialogTitle>
           <DialogDescription>The finalized invoice stays unchanged. The note is linked to it, approved by someone other than you (SOD-05) and reported in Mushak 9.1.</DialogDescription>
         </DialogHeader>
-        <div className="grid grid-cols-2 gap-3">
-          <Fld label="Type">
-            <NativeSelect className="w-full" value={type} onChange={(e) => setType(e.target.value as "CREDIT" | "DEBIT")}>
-              <NativeSelectOption value="CREDIT">Credit note (Mushak 6.7)</NativeSelectOption>
-              <NativeSelectOption value="DEBIT">Debit note (Mushak 6.8)</NativeSelectOption>
-            </NativeSelect>
-          </Fld>
-          <Fld label="Taxable value (BDT)" hint={`VAT 15 % = ৳${(n * 0.15).toLocaleString("en-IN", { maximumFractionDigits: 2 })}${type === "CREDIT" ? ` · max ৳${max.toLocaleString("en-IN")}` : ""}`}>
-            <Input inputMode="decimal" value={amt} onChange={(e) => setAmt(e.target.value.replace(/[^\d.]/g, ""))} />
-          </Fld>
-          <Fld label="Reason" className="col-span-2">
-            <Textarea value={reason} onChange={(e) => setReason(e.target.value)} placeholder="e.g. Agreed rebate on C&F commission" />
-          </Fld>
-        </div>
-        <DialogFooter>
-          <Button variant="outline" onClick={() => onOpenChange(false)}>Cancel</Button>
-          <Button
-            onClick={async () => {
-              const ok = await run((p) => requestNote(invoiceId, type, n, reason, p), "Note sent for approval")
-              if (ok) {
-                onOpenChange(false)
-                setAmt("")
-                setReason("")
-              }
-            }}
-          >
-            Submit for approval
-          </Button>
-        </DialogFooter>
+        {open && <NoteForm invoiceId={invoiceId} max={max} onClose={() => onOpenChange(false)} />}
       </DialogContent>
     </Dialog>
+  )
+}
+
+function NoteForm({ invoiceId, max, onClose }: { invoiceId: string; max: number; onClose: () => void }) {
+  const run = useRun()
+  const form = useZodForm(noteSchema(max), { type: "CREDIT", amount: Number.NaN, reason: "" })
+  const [type, amt] = form.watch(["type", "amount"])
+  const n = Number(amt) || 0
+  return (
+    <ZForm form={form} className="grid gap-4" onSubmit={async (v) => { if (await run((p) => requestNote(invoiceId, v.type, v.amount, v.reason, p), "Note sent for approval")) onClose() }}>
+      <div className="grid grid-cols-2 gap-3">
+        <ZSelect name="type" label="Type" options={[{ value: "CREDIT", label: "Credit note (Mushak 6.7)" }, { value: "DEBIT", label: "Debit note (Mushak 6.8)" }]} />
+        <ZInput
+          name="amount"
+          label="Taxable value (BDT)"
+          type="number"
+          min={0}
+          step="0.01"
+          inputMode="decimal"
+          hint={`VAT 15 % = ৳${(n * 0.15).toLocaleString("en-IN", { maximumFractionDigits: 2 })}${type === "CREDIT" ? ` · max ৳${max.toLocaleString("en-IN")}` : ""}`}
+        />
+        <ZTextarea name="reason" label="Reason" className="col-span-2" placeholder="e.g. Agreed rebate on C&F commission" />
+      </div>
+      <DialogFooter>
+        <Button type="button" variant="outline" onClick={onClose}>Cancel</Button>
+        <ZSubmit>Submit for approval</ZSubmit>
+      </DialogFooter>
+    </ZForm>
   )
 }
