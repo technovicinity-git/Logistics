@@ -1,6 +1,9 @@
 "use client"
 
+import Link from "next/link"
+import { ClipboardCheckIcon, SmartphoneIcon } from "lucide-react"
 import { useDB } from "@/lib/store"
+import { Button } from "@/components/ui/button"
 import { useIndex } from "@/lib/lookups"
 import { fmtDateTime, num, labelize } from "@/lib/format"
 import type { Job } from "@/lib/types"
@@ -32,6 +35,15 @@ export function JobTransport({ job }: { job: Job }) {
               <div className="mb-4 rounded-lg border border-dashed p-3">
                 <p className="text-sm font-medium">Dispatch · assign a vehicle and a driver</p>
                 <PlanRow trip={t} />
+              </div>
+            )}
+            {(t.status === "DISPATCHED" || t.status === "IN_TRANSIT") && !pod && (
+              <div className="mb-4 flex flex-wrap items-center gap-2 rounded-lg border border-dashed p-3 text-sm">
+                <span className="mr-auto text-muted-foreground">
+                  {t.status === "DISPATCHED" ? "Next: the driver starts the trip in the Field app." : "On the road. At the consignee, capture the e-POD (name, NID, photos, signature)."}
+                </span>
+                {t.status === "DISPATCHED" && <Button size="sm" variant="outline" nativeButton={false} render={<Link href="/field" />}><SmartphoneIcon /> Open Field app · Start trip</Button>}
+                <Button size="sm" nativeButton={false} render={<Link href={`/field/pod?trip=${t.id}`} />}><ClipboardCheckIcon /> Capture e-POD</Button>
               </div>
             )}
             <KV
