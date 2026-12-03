@@ -5,6 +5,8 @@ import { useIndex } from "@/lib/lookups"
 import { fmtDateTime, num, labelize } from "@/lib/format"
 import type { Job } from "@/lib/types"
 import { Section, KV, Mono, StatusBadge, Money, EmptyState } from "../ui"
+import { PlanTripForm } from "./plan-trip"
+import { PlanRow } from "@/app/(erp)/transport/trips/trips-view"
 
 export function JobTransport({ job }: { job: Job }) {
   const db = useDB()
@@ -12,9 +14,13 @@ export function JobTransport({ job }: { job: Job }) {
   const trips = db.trips.filter((t) => t.job_ids.includes(job.id))
   const pods = db.pods.filter((p) => p.job_id === job.id)
   const returns = db.empty_returns.filter((e) => e.job_id === job.id)
-  if (!trips.length) return <EmptyState title="No trips planned">Transport dispatches after release (Step 17).</EmptyState>
+  const busy = new Set(db.trips.filter((t) => t.status !== "CANCELLED").flatMap((t) => t.container_nos))
+  const freeContainers = db.containers.filter((c) => c.job_id === job.id && !busy.has(c.container_no)).length
+  const canPlan = (job.stage === "RELEASED" || job.stage === "IN_DELIVERY") && (freeContainers > 0 || !trips.length)
+  if (!trips.length && !canPlan) return <EmptyState title="No trips planned">Transport is planned after customs release (Step 17).</EmptyState>
   return (
     <div className="space-y-4">
+      {canPlan && <PlanTripForm key={trips.length} job={job} />}
       {trips.map((t) => {
         const v = ix.vehicle.get(t.vehicle_id ?? "")
         const drv = ix.employee.get(t.driver_id ?? "")
@@ -22,6 +28,12 @@ export function JobTransport({ job }: { job: Job }) {
         const exp = db.trip_expenses.filter((e) => e.trip_id === t.id)
         return (
           <Section key={t.id} title={<span className="flex items-center gap-2"><Mono>{t.trip_no}</Mono> <span className="text-sm font-normal text-muted-foreground">{t.from} → {t.to}</span></span>} action={<StatusBadge value={t.status} />}>
+            {t.status === "PLANNED" && (
+              <div className="mb-4 rounded-lg border border-dashed p-3">
+                <p className="text-sm font-medium">Dispatch · assign a vehicle and a driver</p>
+                <PlanRow trip={t} />
+              </div>
+            )}
             <KV
               cols={4}
               items={[

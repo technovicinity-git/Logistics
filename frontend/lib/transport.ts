@@ -186,3 +186,47 @@ export function startTrip(tripId: string, p: EffectivePermissions) {
   }, { actor_id: p.user.id, action: "TRANSPORT.TRIP.START", entity: "transport.trips", entity_ref: t.trip_no })
   return null
 }
+
+export interface PlanTripInput {
+  container_nos: string[]
+  from: string
+  to: string
+  load_type: Trip["load_type"]
+  scheduled_start: string
+  scheduled_end: string
+  agreed_eta: string
+  packages: number
+  gross_kg: number
+  driver_advance_bdt: number
+}
+
+/** Step 17: plan a delivery trip for a released job. Vehicle and driver are assigned when it is dispatched. */
+export function planTrip(jobId: string, f: PlanTripInput, p: EffectivePermissions) {
+  const err = needCap(p, "transport.trip.manage")
+  if (err) return err
+  const db = getDB()
+  const job = db.jobs.find((j) => j.id === jobId)
+  if (!job) return problem(404, "Job not found", "The job no longer exists.", "NOT_FOUND")
+  if (job.stage !== "RELEASED" && job.stage !== "IN_DELIVERY") return problem(409, "Not released", "Plan transport after customs release and the gate pass.", "STATE_INVALID")
+  const busy = new Set(db.trips.filter((t) => t.status !== "CANCELLED").flatMap((t) => t.container_nos))
+  const taken = f.container_nos.find((c) => busy.has(c))
+  if (taken) return problem(409, "Container already on a trip", `${taken} is already planned on another trip.`, "DUPLICATE")
+  const iso = (v: string) => new Date(v).toISOString()
+  const start = iso(f.scheduled_start), end = iso(f.scheduled_end), eta = iso(f.agreed_eta)
+  if (end <= start) return problem(422, "Check the schedule", "The trip must end after it starts.", "VALIDATION")
+  if (eta < start) return problem(422, "Check the ETA", "The agreed ETA can’t be before the start.", "VALIDATION")
+  const n = Math.max(0, ...db.trips.map((t) => Number(t.trip_no.slice(-4)) || 0)) + 1
+  const gp = db.gate_passes.find((g) => g.job_id === jobId && f.container_nos.some((c) => g.container_nos.includes(c))) ?? db.gate_passes.find((g) => g.job_id === jobId)
+  const seal = db.containers.find((c) => c.container_no === f.container_nos[0])?.seal_no ?? null
+  const trip_no = `TRP-2026-${String(n).padStart(4, "0")}`
+  mutate((d) => {
+    d.trips.unshift({
+      id: newId(), trip_no, job_ids: [jobId], container_nos: f.container_nos, vehicle_id: null, driver_id: null,
+      from: f.from, to: f.to, route: `${f.from} → ${f.to}`, load_type: f.load_type,
+      scheduled_start: start, scheduled_end: end, agreed_eta: eta, status: "PLANNED", challan_no: null, gate_pass_no: gp?.gp_no ?? null,
+      seal_no: seal, packages: f.packages, gross_kg: f.gross_kg, driver_advance_bdt: f.driver_advance_bdt, advance_settled: false,
+      alerts: [], checkins: [], delivered_at: null,
+    })
+  }, { actor_id: p.user.id, action: "TRANSPORT.TRIP.PLAN", entity: "transport.trips", entity_ref: trip_no, after: { job: job.job_no, containers: f.container_nos } })
+  return null
+}

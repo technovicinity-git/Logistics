@@ -118,7 +118,7 @@ function Trips() {
   )
 }
 
-function PlanRow({ trip }: { trip: Trip }) {
+export function PlanRow({ trip }: { trip: Trip }) {
   const db = useDB()
   const ix = useIndex()
   const run = useRun()

@@ -8,6 +8,7 @@ import { cn } from "@/lib/utils"
 import { Guard } from "@/components/erp/session"
 import { PageHeader, StatusBadge, Mono, Section, EmptyState, RowLink } from "@/components/erp/ui"
 import { TrackingTimeline } from "@/components/erp/job/freight"
+import { MilestoneForm } from "@/components/erp/job/freight-steps"
 import { Input } from "@/components/ui/input"
 
 export function TrackingView() {
@@ -26,14 +27,15 @@ function Tracking() {
   const list = useMemo(() => {
     const byJob = new Map<string, typeof db.tracking_events>()
     for (const e of db.tracking_events) byJob.set(e.job_id, [...(byJob.get(e.job_id) ?? []), e])
+    const booked = new Set(db.bookings.map((b) => b.job_id))
     return jobs
-      .filter((j) => byJob.has(j.id))
+      .filter((j) => byJob.has(j.id) || booked.has(j.id))
       .map((j) => {
-        const ev = byJob.get(j.id)!.sort((a, b) => b.event_time.localeCompare(a.event_time))
-        return { j, ev, last: ev[0] }
+        const ev = [...(byJob.get(j.id) ?? [])].sort((a, b) => b.event_time.localeCompare(a.event_time))
+        return { j, ev, last: ev[0] as (typeof ev)[number] | undefined }
       })
-      .sort((a, b) => b.last.event_time.localeCompare(a.last.event_time))
-  }, [db.tracking_events, jobs])
+      .sort((a, b) => (b.last?.event_time ?? "9999").localeCompare(a.last?.event_time ?? "9999"))
+  }, [db.tracking_events, db.bookings, jobs])
   const filtered = list.filter(({ j }) => !q || `${j.job_no} ${j.transport_doc_no} ${ix.party.get(j.customer_id)?.name} ${db.containers.filter((c) => c.job_id === j.id).map((c) => c.container_no).join(" ")}`.toLowerCase().includes(q.toLowerCase()))
   const [sel, setSel] = useState<string | null>(null)
   const current = filtered.find((x) => x.j.id === sel) ?? filtered[0]
@@ -63,7 +65,13 @@ function Tracking() {
                   </div>
                   <div className="mt-0.5 truncate text-xs text-muted-foreground">{ix.party.get(j.customer_id)?.name} · {MODE_LABEL[j.mode]} · {placeName(ix, j.origin)} → {placeName(ix, j.destination)}</div>
                   <div className="mt-1 text-xs">
-                    {last.description} · {placeName(ix, last.location)} <span className="text-muted-foreground">{relative(last.event_time)}</span>
+                    {last ? (
+                      <>
+                        {last.description} · {placeName(ix, last.location)} <span className="text-muted-foreground">{relative(last.event_time)}</span>
+                      </>
+                    ) : (
+                      <span className="text-muted-foreground">Booked · no milestones yet</span>
+                    )}
                   </div>
                 </button>
               </li>
@@ -75,7 +83,10 @@ function Tracking() {
             title={<span className="flex items-center gap-2"><RowLink href={`/jobs/${current.j.id}?tab=freight`}>{current.j.job_no}</RowLink></span>}
             description={`${current.j.transport_doc_type === "AWB" ? "AWB" : "B/L"} ${current.j.transport_doc_no ?? "—"} · ETA ${fmtDateTime(current.j.eta)}`}
           >
-            <TrackingTimeline events={current.ev} />
+            <div className="space-y-4">
+              {current.j.status === "ACTIVE" && <MilestoneForm key={current.j.id} job={current.j} />}
+              <TrackingTimeline events={current.ev} />
+            </div>
           </Section>
         ) : (
           <EmptyState title="No shipments match" />

@@ -29,7 +29,15 @@ export function JobCustoms({ job }: { job: Job }) {
   if (!gd)
     return (
       <div className="space-y-4">
-        {block && <Callout tone="warning" title="GD filing blocked">{block}</Callout>}
+        {block && (
+          <Callout
+            tone="warning"
+            title="GD filing blocked"
+            action={block.includes("BSW") ? <Button size="sm" variant="outline" nativeButton={false} render={<Link href={`/jobs/${job.id}?tab=documents`} />}>Open BSW permits</Button> : undefined}
+          >
+            {block}
+          </Callout>
+        )}
         <EmptyState title="No Goods Declaration yet">
           {job.direction === "IMPORT" ? "Lodge the GD within 5 working days of unloading (Customs Act 2023 s.82)." : "Lodge the export GD (EX-1) before the gate-in cut-off."}
           {arrived && (

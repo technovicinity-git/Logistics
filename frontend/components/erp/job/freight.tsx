@@ -11,6 +11,7 @@ import { cn } from "@/lib/utils"
 import { Section, KV, Mono, StatusBadge, Money, EmptyState, Callout } from "../ui"
 import { ClockCell } from "../clock-cell"
 import { BookFreight } from "./book-freight"
+import { FreightNextStep, MilestoneForm } from "./freight-steps"
 import { confirmBooking } from "@/lib/freight"
 import { useRun } from "@/components/erp/actions"
 import { Can } from "@/components/erp/session"
@@ -31,6 +32,7 @@ export function JobFreight({ job }: { job: Job }) {
 
   return (
     <div className="space-y-4">
+      <FreightNextStep job={job} />
       <div className="grid gap-4 lg:grid-cols-3">
         {booking && (
           <Section title="Booking" description="Step 7 · carrier space and cut-offs" action={
@@ -134,7 +136,10 @@ export function JobFreight({ job }: { job: Job }) {
       )}
 
       <Section title="Tracking" description="DCSA / IATA events, newest first" action={<ModeIcon className="size-4 text-muted-foreground" aria-hidden />}>
-        <TrackingTimeline events={events} />
+        <div className="space-y-4">
+          {booking && job.status === "ACTIVE" && <MilestoneForm job={job} />}
+          <TrackingTimeline events={events} />
+        </div>
       </Section>
     </div>
   )
