@@ -3,7 +3,7 @@
 import { useMemo } from "react"
 import { useDB, nowISO } from "@/lib/store"
 import { useIndex, useScopedJobIds } from "@/lib/lookups"
-import { recordEmptyReturn, settleDeposit } from "@/lib/transport"
+import { emptiesWithoutRecord, recordEmptyReturn, settleDeposit } from "@/lib/transport"
 import { lineClock } from "@/lib/demurrage"
 import { fmtDateTime, labelize } from "@/lib/format"
 import type { EmptyReturn } from "@/lib/types"
@@ -29,7 +29,7 @@ function Returns() {
   const db = useDB()
   const ix = useIndex()
   const ids = useScopedJobIds()
-  const rows = useMemo(() => db.empty_returns.filter((e) => ids.has(e.job_id)), [db.empty_returns, ids])
+  const rows = useMemo(() => [...db.empty_returns, ...emptiesWithoutRecord(db)].filter((e) => ids.has(e.job_id)), [db, ids])
   const now = new Date(nowISO())
   const held = rows.filter((r) => r.deposit_status === "HELD")
   const pending = rows.filter((r) => r.deposit_status === "REFUND_PENDING")

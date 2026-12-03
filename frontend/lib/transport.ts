@@ -6,7 +6,7 @@
 import { getDB, mutate, newId, nowISO } from "./store"
 import type { DB } from "./seed"
 import type { EffectivePermissions } from "./rbac"
-import type { Employee, Pod, Trip, Vehicle } from "./types"
+import type { Container, EmptyReturn, Employee, Pod, Trip, Vehicle } from "./types"
 import type { Problem } from "./workflow"
 
 const problem = (status: number, title: string, detail: string, code: string): Problem => ({ status, title, detail, code })
@@ -116,19 +116,38 @@ export function capturePod(
     const t = d.trips.find((x) => x.id === tripId)!
     t.status = "DELIVERED"
     t.delivered_at = now
+    // FCL: the empty now has to go back to the line's depot (Step 22).
+    for (const cn of t.container_nos) {
+      const c = d.containers.find((x) => x.container_no === cn)
+      if (c && !c.empty_returned_at && !d.empty_returns.some((r) => r.container_no === cn)) d.empty_returns.push(emptyReturnFor(c))
+    }
   }, { actor_id: p.user.id, action: "TRANSPORT.POD.CAPTURE", entity: "transport.pods", entity_ref: trip.trip_no, after: { condition: input.condition, offline: !!input.offline }, correlation_id: input.clientId })
   return null
 }
 
 /** FR-TRN-007: EIR at the depot stops the line detention clock and starts the deposit refund. */
+/** A HELD empty-return record for a delivered container. */
+export const emptyReturnFor = (c: Container): EmptyReturn => ({ id: newId(), job_id: c.job_id, container_no: c.container_no, depot: null, eir_no: null, returned_at: null, deposit_bdt: c.deposit_bdt, deposit_status: "HELD", deduction_bdt: 0 })
+
+/** Containers delivered to the consignee whose empty is still out but has no return record yet (older data). */
+export function emptiesWithoutRecord(db: DB) {
+  const delivered = new Set(db.trips.filter((t) => t.status === "DELIVERED").flatMap((t) => t.container_nos))
+  return db.containers.filter((c) => delivered.has(c.container_no) && !c.empty_returned_at && !db.empty_returns.some((r) => r.container_no === c.container_no)).map((c) => ({ ...emptyReturnFor(c), id: `new:${c.container_no}` }))
+}
+
+/** `id` is an empty-return id, or `new:<container_no>` for a delivered container that has no record yet. */
 export function recordEmptyReturn(id: string, depot: string, eir: string, p: EffectivePermissions) {
   const err = needCap(p, "transport.empty_return.manage")
   if (err) return err
   if (!eir.trim()) return problem(422, "EIR number required", "Enter the Equipment Interchange Receipt number.", "VALIDATION")
-  const r = getDB().empty_returns.find((x) => x.id === id)!
+  const db = getDB()
+  const fresh = id.startsWith("new:") ? db.containers.find((c) => c.container_no === id.slice(4)) : null
+  const r = fresh ? emptyReturnFor(fresh) : db.empty_returns.find((x) => x.id === id)
+  if (!r) return problem(404, "Not found", "That container return no longer exists.", "NOT_FOUND")
   const now = nowISO()
   mutate((d) => {
-    const x = d.empty_returns.find((y) => y.id === id)!
+    if (fresh) d.empty_returns.push(r)
+    const x = d.empty_returns.find((y) => y.id === r.id)!
     x.returned_at = now
     x.depot = depot
     x.eir_no = eir
