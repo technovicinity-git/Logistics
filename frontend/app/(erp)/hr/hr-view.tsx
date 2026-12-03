@@ -1,7 +1,8 @@
 "use client"
 
-import { useMemo, useState } from "react"
-import { BanknoteIcon, CheckIcon, DownloadIcon, FingerprintIcon, UserXIcon } from "lucide-react"
+import { Suspense, useMemo, useState } from "react"
+import { BanknoteIcon, CheckIcon, DownloadIcon, FingerprintIcon, PlusIcon, UserXIcon } from "lucide-react"
+import { useSearchParams } from "next/navigation"
 import { useDB, nowISO } from "@/lib/store"
 import { useIndex } from "@/lib/lookups"
 import { approvePayroll } from "@/lib/workflow"
@@ -13,6 +14,7 @@ import { PageHeader, Section, StatusBadge, Mono, Stat, Money, Masked, Callout } 
 import { DataTable, opts, type Column } from "@/components/erp/data-table"
 import { useRun } from "@/components/erp/actions"
 import { Button } from "@/components/ui/button"
+import { EmployeeDialog } from "@/components/erp/register-dialogs"
 import { useZodForm, ZForm, ZInput, ZSubmit } from "@/components/erp/rhf"
 import { reason, z } from "@/lib/validation"
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog"
@@ -21,7 +23,9 @@ import { Table, TableBody, TableCell, TableFooter, TableHead, TableHeader, Table
 export function HrView() {
   return (
     <Guard cap={["hr.view", "finance.vendor_bill.approve"]} module="M8">
-      <Hr />
+      <Suspense>
+        <Hr />
+      </Suspense>
     </Guard>
   )
 }
@@ -39,6 +43,7 @@ function Hr() {
   const seesSalary = can("hr.salary.view")
   const approver = actsAs("finance_controller", "management")
   const [term, setTerm] = useState<Employee | null>(null)
+  const [adding, setAdding] = useState(useSearchParams().get("new") === "driver")
   const [period, setPeriod] = useState<string | null>(null)
   const emps = db.employees
   const runs = useMemo(() => [...db.payroll_runs].sort((a, b) => b.period.localeCompare(a.period)), [db.payroll_runs])
@@ -79,6 +84,7 @@ function Hr() {
         eyebrow="M8 · Management"
         steps="Step 33"
         title="HR & payroll"
+        actions={<Can cap="hr.manage"><Button onClick={() => setAdding(true)}><PlusIcon /> Add employee / driver</Button></Can>}
         description="Staff, driver and warehouse labour records with attendance and leave; monthly payroll that ingests approved trip allowances and incentives, withholds TDS and produces the bank disbursement file. Individual salaries are visible only with hr.salary.view, and terminating an employee purges their biometric template (FR-MIS-003, PDPA 2026)."
       />
       <div className="mb-4 grid grid-cols-2 gap-3 md:grid-cols-4">
@@ -169,6 +175,7 @@ function Hr() {
         />
       </Can>
       <TerminateDialog e={term} onClose={() => setTerm(null)} />
+      <EmployeeDialog open={adding} onOpenChange={setAdding} />
     </>
   )
 }

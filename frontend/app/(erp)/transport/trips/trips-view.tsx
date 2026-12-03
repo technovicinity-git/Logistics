@@ -1,5 +1,7 @@
 "use client"
 
+import Link from "next/link"
+
 import { useMemo } from "react"
 import { SendIcon, TriangleAlertIcon, MapPinIcon } from "lucide-react"
 import { useDB, nowISO } from "@/lib/store"
@@ -178,6 +180,9 @@ export function PlanRow({ trip }: { trip: Trip }) {
           </ZSubmit>
         </Can>
       </ZForm>
+      <p className="mt-1.5 text-xs text-muted-foreground">
+        Not in the list? <Link className="text-primary underline-offset-2 hover:underline" href="/fleet?new=1">Add a vehicle</Link> · <Link className="text-primary underline-offset-2 hover:underline" href="/hr?new=driver">Add a driver</Link>
+      </p>
       {(vb.length > 0 || dbk.length > 0 || clash.length > 0) && (
         <ul className="mt-2 space-y-0.5 text-xs text-red-700">
           {vb.map((b) => <li key={b}>Vehicle: {b}</li>)}

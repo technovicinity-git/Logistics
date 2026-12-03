@@ -194,3 +194,51 @@ export function submitFeedback(input: { jobId: string; csat: number; nps: number
   }, { actor_id: p.user.id, action: "PORTAL.FEEDBACK.SUBMIT", entity: "crm.feedback", entity_ref: job.job_no, after: { csat: input.csat, nps: input.nps } })
   return null
 }
+
+/* ---------------- fleet & staff registers: create ---------------- */
+
+export type VehicleInput = Pick<Vehicle, "reg_no" | "type" | "ownership" | "vendor_id" | "capacity_ton" | "brta_fitness_expiry" | "tax_token_expiry" | "route_permit_expiry" | "insurance_expiry" | "linked_bin" | "odometer_km" | "next_service_km" | "gps_device">
+
+export function createVehicle(f: VehicleInput, p: EffectivePermissions) {
+  const err = needCap(p, "fleet.manage")
+  if (err) return { id: null, error: err }
+  const db = getDB()
+  const norm = (s: string) => s.replace(/\s+/g, " ").trim().toLowerCase()
+  if (db.vehicles.some((v) => norm(v.reg_no) === norm(f.reg_no))) return { id: null, error: problem(409, "Already registered", `${f.reg_no} is already in the fleet register.`, "DUPLICATE") }
+  if (f.ownership === "HIRED" && !f.vendor_id) return { id: null, error: problem(422, "Vendor required", "A hired vehicle needs its truck vendor.", "VALIDATION") }
+  const today = nowISO().slice(0, 10)
+  const expired = VEHICLE_DOCS.some(([k]) => f[k] < today)
+  const id = newId()
+  mutate((d) => {
+    d.vehicles.push({ ...f, id, vendor_id: f.ownership === "HIRED" ? f.vendor_id : null, last_service_km: f.odometer_km, fuel_kmpl: null, fuel_anomaly: false, status: expired ? "BLOCKED" : "AVAILABLE" })
+  }, { actor_id: p.user.id, action: "FLEET.VEHICLE.CREATE", entity: "fleet.vehicles", entity_ref: f.reg_no })
+  return { id, error: null }
+}
+
+export interface EmployeeInput {
+  name: string
+  designation: string
+  department: string
+  branch_id: string
+  type: "STAFF" | "DRIVER" | "WAREHOUSE_LABOR"
+  join_date: string
+  gross_salary_bdt: number
+  bank_account: string
+  licence_no: string | null
+  licence_expiry: string | null
+}
+
+export function createEmployee(f: EmployeeInput, p: EffectivePermissions) {
+  const err = needCap(p, "hr.manage")
+  if (err) return { id: null, error: err }
+  const db = getDB()
+  if (f.type === "DRIVER" && (!f.licence_no || !f.licence_expiry)) return { id: null, error: problem(422, "Licence required", "A driver needs a driving licence number and expiry.", "VALIDATION") }
+  if (f.licence_no && db.employees.some((e) => e.licence_no?.toUpperCase() === f.licence_no!.toUpperCase())) return { id: null, error: problem(409, "Licence already on file", `Licence ${f.licence_no} belongs to another employee.`, "DUPLICATE") }
+  const n = Math.max(0, ...db.employees.map((e) => Number(e.emp_no.replace(/\D/g, "")) || 0)) + 1
+  const emp_no = `EMP-${String(n).padStart(4, "0")}`
+  const id = newId()
+  mutate((d) => {
+    d.employees.push({ ...f, id, emp_no, user_id: null, status: "ACTIVE", attendance: { present: 0, leave: 0, absent: 0 }, biometric_enrolled: false, biometric_purge_at: null })
+  }, { actor_id: p.user.id, action: "HR.EMPLOYEE.CREATE", entity: "hr.employees", entity_ref: emp_no })
+  return { id, error: null }
+}

@@ -2,14 +2,15 @@
 
 import { Suspense, useMemo, useState } from "react"
 import { useSearchParams } from "next/navigation"
-import { FuelIcon, WrenchIcon, RotateCwIcon } from "lucide-react"
+import { FuelIcon, WrenchIcon, RotateCwIcon, PlusIcon } from "lucide-react"
+import { VehicleDialog } from "@/components/erp/register-dialogs"
 import { useDB, nowISO } from "@/lib/store"
 import { useIndex } from "@/lib/lookups"
 import { VEHICLE_DOCS, vehicleBlocks } from "@/lib/transport"
 import { fuelBaseline, logFuel, logMaintenance, renewVehicleDoc, vehicleDocsDue } from "@/lib/mgmt"
 import { fmtDate, labelize, num } from "@/lib/format"
 import type { Vehicle } from "@/lib/types"
-import { Guard, useSession } from "@/components/erp/session"
+import { Can, Guard, useSession } from "@/components/erp/session"
 import { PageHeader, Section, StatusBadge, Mono, Stat, Money, Bar, KV } from "@/components/erp/ui"
 import { DataTable, opts, type Column } from "@/components/erp/data-table"
 import { useRun } from "@/components/erp/actions"
@@ -34,7 +35,9 @@ const TIER_LABEL = { EXPIRED: "Expired", D7: "≤ 7 days", D15: "≤ 15 days", D
 function Fleet() {
   const db = useDB()
   const ix = useIndex()
-  const sel = useSearchParams().get("v")
+  const params = useSearchParams()
+  const sel = params.get("v")
+  const [adding, setAdding] = useState(params.get("new") === "1")
   const today = nowISO().slice(0, 10)
   const rows = db.vehicles
   const due = useMemo(() => rows.flatMap((v) => vehicleDocsDue(v, today).filter((d) => d.tier).map((d) => ({ v, ...d }))).sort((a, b) => a.days - b.days), [rows, today])
@@ -73,6 +76,7 @@ function Fleet() {
         eyebrow="M8 · Management"
         steps="Step 32"
         title="Fleet register"
+        actions={<Can cap="fleet.manage"><Button onClick={() => setAdding(true)}><PlusIcon /> Add vehicle</Button></Can>}
         description="Owned and hired trucks, covered vans, reefers and prime movers: BRTA registration with linked BIN, fitness, tax token, route permit and insurance alerts at 30/15/7 days, preventive maintenance by kilometre, parts spend and fuel-efficiency anomalies. Any expired document blocks dispatch (FR-MIS-002)."
       />
       <div className="mb-4 grid grid-cols-2 gap-3 md:grid-cols-4">
@@ -113,6 +117,7 @@ function Fleet() {
         </div>
         {current ? <VehiclePanel key={current.id} v={current} /> : <Section title="Vehicle file"><p className="text-sm text-muted-foreground">Select a vehicle to see its maintenance and fuel history.</p></Section>}
       </div>
+      <VehicleDialog open={adding} onOpenChange={setAdding} />
     </>
   )
 }
