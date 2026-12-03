@@ -229,7 +229,7 @@ function Quote({ id }: { id: string }) {
             <DialogTitle>Mark {q.qt_no} as won</DialogTitle>
             <DialogDescription>Record the signed Service Agreement / Work Order. Winning freezes cost sheet {cs?.cs_no} as the Job Cost Baseline.</DialogDescription>
           </DialogHeader>
-          {wonOpen && <WonForm onClose={() => setWonOpen(false)} onSubmit={(wo) => run((p) => markQuotation(q.id, "WON", wo, p), "Quotation won and baseline frozen")} />}
+          {wonOpen && <WonForm suggestion={`WO-${cust?.code ?? "CUS"}-${q.qt_no.split("-")[2] ?? q.version}`} onClose={() => setWonOpen(false)} onSubmit={(wo) => run((p) => markQuotation(q.id, "WON", wo, p), "Quotation won and baseline frozen")} />}
         </DialogContent>
       </Dialog>
     </>
@@ -240,11 +240,23 @@ const wonSchema = z.object({
   wo: z.string().trim().min(1, "Work order number is required").regex(/^[A-Za-z0-9/-]{3,40}$/, "Work order no.: 3–40 letters, digits, - or /"),
 })
 
-function WonForm({ onClose, onSubmit }: { onClose: () => void; onSubmit: (wo: string) => Promise<boolean> }) {
+function WonForm({ suggestion, onClose, onSubmit }: { suggestion: string; onClose: () => void; onSubmit: (wo: string) => Promise<boolean> }) {
   const form = useZodForm(wonSchema, { wo: "" })
   return (
     <ZForm form={form} className="grid gap-4" onSubmit={async (v) => { if (await onSubmit(v.wo)) onClose() }}>
-      <ZInput name="wo" label="Work order number" placeholder="WO-2026-…" inputClassName="font-mono" autoFocus />
+      <div className="grid gap-1.5">
+        <ZInput
+          name="wo"
+          label="Work order number"
+          placeholder={suggestion}
+          inputClassName="font-mono"
+          autoFocus
+          hint="Copy it from the customer’s signed Service Agreement / Work Order (their PO or WO reference). It is printed on the job and on every invoice."
+        />
+        <Button type="button" variant="link" size="xs" className="justify-self-start px-0" onClick={() => form.setValue("wo", suggestion, { shouldValidate: true })}>
+          No customer reference? Use {suggestion}
+        </Button>
+      </div>
       <DialogFooter>
         <Button type="button" variant="outline" onClick={onClose}>Cancel</Button>
         <ZSubmit>Confirm won</ZSubmit>
