@@ -1,7 +1,7 @@
 "use client"
 
 import { useMemo } from "react"
-import { AnchorIcon, PlaneIcon, ShipIcon, TruckIcon, BoxIcon } from "lucide-react"
+import { AnchorIcon, CheckIcon, PlaneIcon, ShipIcon, TruckIcon, BoxIcon } from "lucide-react"
 import { useDB } from "@/lib/store"
 import { useIndex, placeName } from "@/lib/lookups"
 import { lineClock, portClock } from "@/lib/demurrage"
@@ -10,15 +10,22 @@ import type { Job, TrackingEvent } from "@/lib/types"
 import { cn } from "@/lib/utils"
 import { Section, KV, Mono, StatusBadge, Money, EmptyState, Callout } from "../ui"
 import { ClockCell } from "../clock-cell"
+import { BookFreight } from "./book-freight"
+import { confirmBooking } from "@/lib/freight"
+import { useRun } from "@/components/erp/actions"
+import { Can } from "@/components/erp/session"
+import { Button } from "@/components/ui/button"
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table"
 
 export function JobFreight({ job }: { job: Job }) {
   const db = useDB()
+  const run = useRun()
   const ix = useIndex()
   const booking = db.bookings.find((b) => b.job_id === job.id)
   const containers = db.containers.filter((c) => c.job_id === job.id)
   const events = useMemo(() => db.tracking_events.filter((e) => e.job_id === job.id).sort((a, b) => b.event_time.localeCompare(a.event_time)), [db.tracking_events, job.id])
   const arrival = db.arrival_notices.find((a) => a.job_id === job.id)
+  if (!booking && job.stage === "DOCS_VERIFIED") return <BookFreight job={job} />
   if (!booking && !containers.length) return <EmptyState title="No booking yet">Freight is booked after documents are verified (Step 7).</EmptyState>
   const ModeIcon = job.mode === "AIR" ? PlaneIcon : job.mode === "LAND" ? TruckIcon : ShipIcon
 
@@ -26,7 +33,16 @@ export function JobFreight({ job }: { job: Job }) {
     <div className="space-y-4">
       <div className="grid gap-4 lg:grid-cols-3">
         {booking && (
-          <Section title="Booking" description="Step 7 · carrier space and cut-offs" action={<StatusBadge value={booking.status} />} className="lg:col-span-2">
+          <Section title="Booking" description="Step 7 · carrier space and cut-offs" action={
+              <div className="flex items-center gap-2">
+                <StatusBadge value={booking.status} />
+                {booking.status === "REQUESTED" && (
+                  <Can cap="freight.booking.manage">
+                    <Button size="sm" onClick={() => run((p) => confirmBooking(booking.id, p), "Booking confirmed · job moved to Booked")}><CheckIcon /> Confirm booking</Button>
+                  </Can>
+                )}
+              </div>
+            } className="lg:col-span-2">
             <KV
               cols={3}
               items={[

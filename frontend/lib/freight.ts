@@ -54,3 +54,45 @@ export function confirmBooking(bookingId: string, p: EffectivePermissions) {
   }, { actor_id: p.user.id, action: "FREIGHT.BOOKING.CONFIRM", entity: "freight.bookings", entity_ref: b.booking_ref ?? b.id })
   return null
 }
+
+export interface BookingInput {
+  carrier_id: string
+  vessel: string
+  voyage: string
+  flight_no: string
+  pol: string
+  pod: string
+  etd: string
+  eta: string
+  /** Sea only: shipping instruction, VGM and gate-in (CY) cut-offs. */
+  cutoffs: { si: string; vgm: string; gate_in: string } | null
+  freight_terms: "PREPAID" | "COLLECT"
+  free_days: number | null
+}
+
+/** Step 7: request space with the carrier. The booking starts as REQUESTED; confirming it moves the job to BOOKED. */
+export function requestBooking(jobId: string, f: BookingInput, p: EffectivePermissions) {
+  const err = needCap(p, "freight.booking.manage")
+  if (err) return err
+  const db = getDB()
+  const job = db.jobs.find((j) => j.id === jobId)
+  if (!job) return problem(404, "Job not found", "The job no longer exists.", "NOT_FOUND")
+  if (job.stage !== "DOCS_VERIFIED") return problem(409, "Documents not verified", "Freight can be booked only after the job’s documents are verified.", "STATE_INVALID")
+  if (db.bookings.some((b) => b.job_id === jobId)) return problem(409, "Already booked", "This job already has a booking.", "DUPLICATE")
+  if (f.eta <= f.etd) return problem(422, "Check dates", "ETA must be after ETD.", "VALIDATION")
+  if (f.cutoffs && Object.values(f.cutoffs).some((c) => c >= f.etd)) return problem(422, "Check cut-offs", "Every cut-off must be before ETD.", "VALIDATION")
+  const iso = (v: string) => new Date(v).toISOString()
+  const id = crypto.randomUUID()
+  mutate((d) => {
+    d.bookings.unshift({
+      id, job_id: jobId, carrier_id: f.carrier_id, booking_ref: null,
+      vessel: f.vessel || null, voyage: f.voyage || null, flight_no: f.flight_no || null,
+      pol: f.pol, pod: f.pod, etd: iso(f.etd), eta: iso(f.eta),
+      cutoffs: f.cutoffs ? { si: iso(f.cutoffs.si), vgm: iso(f.cutoffs.vgm), gate_in: iso(f.cutoffs.gate_in) } : null,
+      freight_terms: f.freight_terms, free_days: f.free_days, status: "REQUESTED",
+      mbl_no: null, hbl_no: null, mawb_no: null, hawb_no: null, consolidation: null,
+    })
+    d.jobs.find((j) => j.id === jobId)!.carrier_id = f.carrier_id
+  }, { actor_id: p.user.id, action: "FREIGHT.BOOKING.REQUEST", entity: "freight.bookings", entity_ref: job.job_no })
+  return null
+}
