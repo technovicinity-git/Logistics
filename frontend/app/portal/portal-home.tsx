@@ -14,7 +14,7 @@ import { fmtDate, labelize, MODE_LABEL } from "@/lib/format"
 import type { Direction, Job, Mode } from "@/lib/types"
 import { useSession } from "@/components/erp/session"
 import { Section, Stat, StatusBadge, Mono, Money, EmptyState } from "@/components/erp/ui"
-import { useRun } from "@/components/erp/actions"
+import { usePortalAs, usePortalRun } from "./portal-as"
 import { Fld } from "@/components/erp/form"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
@@ -24,8 +24,7 @@ import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, D
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table"
 
 export function PortalHome() {
-  const { perms } = useSession()
-  const role = perms?.role.id
+  const { kind: role } = usePortalAs()
   if (role === "portal_customer") return <CustomerHome />
   if (role === "portal_agent") return <AgentHome />
   if (role === "portal_vendor") return <VendorHome />
@@ -69,9 +68,9 @@ function ShipmentTable({ jobs }: { jobs: Job[] }) {
 
 function CustomerHome() {
   const db = useDB()
-  const { perms, can } = useSession()
+  const { can } = useSession()
   const [inq, setInq] = useState(false)
-  const party = perms?.user.party_id
+  const party = usePortalAs().partyId
   const jobs = db.jobs.filter((j) => j.customer_id === party).sort((a, b) => b.opened_at.localeCompare(a.opened_at))
   const invoices = db.invoices.filter((i) => i.customer_id === party && i.status === "FINALIZED")
   const receipts = db.money_receipts.filter((m) => m.customer_id === party)
@@ -130,7 +129,7 @@ function CustomerHome() {
 }
 
 function Survey({ job }: { job: Job }) {
-  const run = useRun()
+  const run = usePortalRun()
   const [csat, setCsat] = useState(0)
   const [nps, setNps] = useState(9)
   const [rc, setRc] = useState("")
@@ -165,9 +164,9 @@ function Survey({ job }: { job: Job }) {
 
 function QuoteDialog({ open, onOpenChange }: { open: boolean; onOpenChange: (o: boolean) => void }) {
   const db = useDB()
-  const run = useRun()
-  const { perms } = useSession()
-  const party = db.parties.find((p) => p.id === perms?.user.party_id)
+  const run = usePortalRun()
+  const { partyId } = usePortalAs()
+  const party = db.parties.find((p) => p.id === partyId)
   const [f, setF] = useState({ direction: "IMPORT" as Direction, mode: "SEA_FCL" as Mode, origin: "CNSHA", destination: "BDCGP", commodity: "", hs_code: "", packages: 100, gross_weight_kg: 5000, volume_cbm: 20, cargo_value_usd: 20000, containers: 1, incoterm: "FOB" })
   const set = <K extends keyof typeof f>(k: K, v: (typeof f)[K]) => setF((x) => ({ ...x, [k]: v }))
   const places = [...reference.ports.map((p) => p.code), ...reference.locations.map((l) => l.locode)]
@@ -212,7 +211,7 @@ function QuoteDialog({ open, onOpenChange }: { open: boolean; onOpenChange: (o: 
 
 function AgentHome() {
   const db = useDB()
-  const run = useRun()
+  const run = usePortalRun()
   const jobs = useMemo(() => db.jobs.filter((j) => j.direction === "IMPORT" && j.origin.startsWith("CN") && j.status === "ACTIVE"), [db.jobs])
   const [msg, setMsg] = useState<Record<string, string>>({})
   return (
@@ -242,9 +241,8 @@ function AgentHome() {
 function VendorHome() {
   const db = useDB()
   const ix = useIndex()
-  const run = useRun()
-  const { perms } = useSession()
-  const party = perms?.user.party_id
+  const run = usePortalRun()
+  const party = usePortalAs().partyId
   const bills = db.vendor_bills.filter((b) => b.vendor_id === party)
   const billed = new Set(bills.flatMap((b) => b.trip_ids))
   const trips = db.trips.filter((t) => billed.has(t.id) || ix.vehicle.get(t.vehicle_id ?? "")?.vendor_id === party)

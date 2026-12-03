@@ -33,7 +33,7 @@ function Sheet({ id }: { id: string }) {
   const ix = useIndex()
   const run = useRun()
   const router = useRouter()
-  const { can, perms } = useSession()
+  const { can, ownWork } = useSession()
   const seesCost = useSeesCost()
   const m = useMoney()
   const [reason, setReason] = useState("")
@@ -47,7 +47,7 @@ function Sheet({ id }: { id: string }) {
   const reimb = cs.lines.filter((l) => l.is_reimbursable)
   const taxable = cs.lines.filter((l) => !l.is_reimbursable)
   const sum = (ls: CostLine[], k: "buy_bdt" | "sell_bdt") => ls.reduce((s, l) => s + l[k], 0)
-  const isMaker = perms?.user.id === cs.created_by
+  const isMaker = ownWork(cs.created_by)
 
   const quoteIt = async () => {
     let qid: string | null = null

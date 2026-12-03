@@ -10,6 +10,7 @@ import { StatusBadge, Mono, Money, EmptyState } from "@/components/erp/ui"
 import { useRun } from "@/components/erp/actions"
 import { Button } from "@/components/ui/button"
 import { useMyTrips } from "./use-my-trips"
+import { ROLES_ENFORCED } from "@/lib/access-mode"
 
 export function FieldHome() {
   const db = useDB()
@@ -27,7 +28,7 @@ export function FieldHome() {
   const done = trips.filter((t) => t.status === "DELIVERED").slice(0, 5)
   return (
     <div className="space-y-4">
-      <h1 className="text-lg font-semibold">My trips</h1>
+      <h1 className="text-lg font-semibold">{ROLES_ENFORCED ? "My trips" : "Trips (all drivers)"}</h1>
       {live.length === 0 && <EmptyState title="No active trip">The dispatcher will assign your next trip here.</EmptyState>}
       {live.map((t) => {
         const exp = db.trip_expenses.filter((e) => e.trip_id === t.id)

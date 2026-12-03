@@ -7,9 +7,10 @@
 import { getDB, mutate, nowISO } from "./store"
 import type { DB } from "./seed"
 import { reference } from "./seed"
-import { approvalLimitViolation, sodViolation, STEP_UP_THRESHOLD_BDT, type EffectivePermissions } from "./rbac"
+import { actsAs, approvalLimitViolation, sodViolation, STEP_UP_THRESHOLD_BDT, type EffectivePermissions } from "./rbac"
+import { ROLES_ENFORCED } from "./access-mode"
 import { closingChecks } from "./closing"
-import type { Job, JobStage } from "./types"
+import type { CycleCount, Job, JobStage } from "./types"
 
 export interface Problem {
   status: number
@@ -305,12 +306,18 @@ export function closeJob(jobId: string, p: EffectivePermissions) {
   return null
 }
 
+/** Which of the three write-off sign-offs this user gives. With roles off, Super Admin fills them in order. */
+export function writeoffSlot(cc: Pick<CycleCount, "approvals">, p: EffectivePermissions): keyof CycleCount["approvals"] {
+  if (!ROLES_ENFORCED) return (["warehouse_mgr", "compliance", "management"] as const).find((k) => !cc.approvals[k]) ?? "management"
+  return p.role.id === "management" ? "management" : p.role.id === "doc_compliance" ? "compliance" : "warehouse_mgr"
+}
+
 export function approveWriteoff(id: string, p: EffectivePermissions) {
   const cc = getDB().cycle_counts.find((c) => c.id === id)!
   const err = needCap(p, "wms.writeoff.approve")
   if (err) return err
   // SOD-07: Warehouse Manager + Compliance + Management, each a different person from the counter
-  const slot = p.role.id === "management" ? "management" : p.role.id === "doc_compliance" ? "compliance" : "warehouse_mgr"
+  const slot = writeoffSlot(cc, p)
   if (cc.approvals[slot]) return problem(409, "Already approved", `The ${slot.replace("_", " ")} approval is already recorded; the remaining approvers must sign off (SOD-07).`, "SOD_PENDING_OTHERS")
   if (slot !== "warehouse_mgr") {
     const v = sod("SOD-07", p, cc.counted_by)
@@ -332,7 +339,7 @@ export function approveWriteoff(id: string, p: EffectivePermissions) {
 
 export function approvePayroll(id: string, p: EffectivePermissions) {
   const pr = getDB().payroll_runs.find((r) => r.id === id)!
-  if (p.role.id !== "finance_controller" && p.role.id !== "management") return problem(403, "Forbidden", "Payroll disbursement is approved by the Finance Controller.", "RBAC_CAPABILITY_MISSING")
+  if (!actsAs(p, "finance_controller", "management")) return problem(403, "Forbidden", "Payroll disbursement is approved by the Finance Controller.", "RBAC_CAPABILITY_MISSING")
   const err = sod("SOD-04", p, pr.prepared_by)
   if (err) return err
   mutate((d) => {

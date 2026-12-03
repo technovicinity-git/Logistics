@@ -44,7 +44,7 @@ function Inv({ id }: { id: string }) {
   const ix = useIndex()
   const ids = useScopedJobIds()
   const run = useRun()
-  const { perms, can } = useSession()
+  const { can, ownWork } = useSession()
   const [noteOpen, setNoteOpen] = useState(false)
   const inv = db.invoices.find((i) => i.id === id)
   if (!inv || !ids.has(inv.job_id)) return <EmptyState title="Invoice not found">It doesn’t exist or is outside your branch scope.</EmptyState>
@@ -55,7 +55,7 @@ function Inv({ id }: { id: string }) {
   const notes = db.credit_notes.filter((c) => c.invoice_id === id)
   const receipts = db.money_receipts.filter((m) => m.invoice_ids.includes(id) || (m.type === "JOB_ADVANCE" && m.job_id === inv.job_id))
   const posting = journals(db).filter((j) => j.id === `inv-${inv.id}`)[0]
-  const isMaker = perms?.user.id === inv.created_by
+  const isMaker = ownWork(inv.created_by)
   const checks = [
     { ok: inv.totals.grand <= 25000 || !!inv.buyer_bin, label: "Buyer BIN present (supply > Tk 25,000)", detail: inv.buyer_bin || "missing" },
     { ok: inv.section_a.every((l) => !!l.receipt_ref), label: "Every Section A line linked to a verified receipt", detail: `${inv.section_a.filter((l) => l.receipt_ref).length}/${inv.section_a.length} linked` },

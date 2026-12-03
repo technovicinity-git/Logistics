@@ -35,9 +35,9 @@ function Hr() {
   const db = useDB()
   const ix = useIndex()
   const run = useRun()
-  const { perms, can } = useSession()
+  const { can, actsAs, ownWork } = useSession()
   const seesSalary = can("hr.salary.view")
-  const approver = perms?.role.id === "finance_controller" || perms?.role.id === "management"
+  const approver = actsAs("finance_controller", "management")
   const [term, setTerm] = useState<Employee | null>(null)
   const [period, setPeriod] = useState<string | null>(null)
   const emps = db.employees
@@ -100,7 +100,7 @@ function Hr() {
                 <div className="mt-1 text-xs text-muted-foreground">Prepared by {ix.user.get(r.prepared_by)?.name}{r.approved_by ? ` · approved by ${ix.user.get(r.approved_by)?.name}` : ""}{r.disbursed_at ? ` · paid ${fmtDate(r.disbursed_at)}` : ""}</div>
                 {current?.id === r.id && (
                   <div className="mt-2 flex flex-wrap gap-1.5">
-                    {r.status === "PENDING_APPROVAL" && approver && <Button size="xs" disabled={perms?.user.id === r.prepared_by} onClick={() => run((p) => approvePayroll(r.id, p), "Payroll approved")}><CheckIcon /> Approve</Button>}
+                    {r.status === "PENDING_APPROVAL" && approver && <Button size="xs" disabled={ownWork(r.prepared_by)} onClick={() => run((p) => approvePayroll(r.id, p), "Payroll approved")}><CheckIcon /> Approve</Button>}
                     {r.status === "APPROVED" && approver && <Button size="xs" onClick={() => run((p) => disbursePayroll(r.id, p), "Salaries released to bank")}><BanknoteIcon /> Release to bank</Button>}
                     {r.status !== "PENDING_APPROVAL" && (approver || seesSalary) && <Button size="xs" variant="outline" onClick={() => bankFile(r)}><DownloadIcon /> Bank file</Button>}
                     {r.status === "PENDING_APPROVAL" && !approver && <span className="text-xs text-muted-foreground">Waiting for Finance Controller</span>}

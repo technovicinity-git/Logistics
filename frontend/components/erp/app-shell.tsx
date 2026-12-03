@@ -25,6 +25,7 @@ import { DropdownMenu, DropdownMenuContent, DropdownMenuGroup, DropdownMenuItem,
 import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet"
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog"
 import { ThemeToggle } from "@/components/erp/theme-toggle"
+import { ROLES_ENFORCED } from "@/lib/access-mode"
 
 function isActive(pathname: string, href: string) {
   if (href === "/") return pathname === "/"
@@ -204,9 +205,11 @@ export function UserMenu({ compact = false }: { compact?: boolean }) {
             </DropdownMenuLabel>
           </DropdownMenuGroup>
           <DropdownMenuSeparator />
-          <DropdownMenuItem onClick={() => setOpen(true)}>
-            <UserRoundCogIcon /> Switch demo persona…
-          </DropdownMenuItem>
+          {ROLES_ENFORCED && (
+            <DropdownMenuItem onClick={() => setOpen(true)}>
+              <UserRoundCogIcon /> Switch demo persona…
+            </DropdownMenuItem>
+          )}
           <DropdownMenuItem
             onClick={() => {
               if (window.confirm("Reset all demo data to the generated JSON? Your changes in this browser will be discarded.")) resetDemoData()

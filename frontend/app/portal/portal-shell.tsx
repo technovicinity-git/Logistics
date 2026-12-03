@@ -9,17 +9,27 @@ import { useDB } from "@/lib/store"
 import { useSession } from "@/components/erp/session"
 import { Skeleton } from "@/components/ui/skeleton"
 import { Button } from "@/components/ui/button"
+import { PortalAsPicker, PortalAsProvider, usePortalAs } from "./portal-as"
 
 export function PortalShell({ children }: { children: ReactNode }) {
+  return (
+    <PortalAsProvider>
+      <Shell>{children}</Shell>
+    </PortalAsProvider>
+  )
+}
+
+function Shell({ children }: { children: ReactNode }) {
   const db = useDB()
   const { perms, loading } = useSession()
-  const party = db.parties.find((p) => p.id === perms?.user.party_id)
+  const { partyId, preview } = usePortalAs()
+  const party = db.parties.find((p) => p.id === partyId)
   return (
     <div className="min-h-dvh bg-muted/40">
       <header className="border-b bg-card">
         <div className="mx-auto flex max-w-6xl items-center gap-3 px-4 py-3">
           <Link href="/portal" className="flex items-center gap-2 font-semibold"><BoxesIcon className="size-5 text-primary" /> Partner Portal</Link>
-          <span className="text-sm text-muted-foreground">{party?.name}</span>
+          {preview ? <PortalAsPicker /> : <span className="text-sm text-muted-foreground">{party?.name}</span>}
           <span className="ml-auto text-right text-xs leading-tight">{perms?.user.name}<span className="block text-muted-foreground">{perms?.role.name}</span></span>
           <ThemeToggle />
           <Button size="sm" variant="ghost" onClick={() => logout()}><LogOutIcon /> Sign out</Button>

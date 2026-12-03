@@ -1,6 +1,7 @@
 "use client"
 
 import Link from "next/link"
+import { ROLES_ENFORCED } from "@/lib/access-mode"
 import { useMemo, useState } from "react"
 import { CheckIcon, ExternalLinkIcon, ShieldAlertIcon, XIcon } from "lucide-react"
 import { useDB } from "@/lib/store"
@@ -25,13 +26,13 @@ export function ApprovalsView() {
 function Inbox() {
   const db = useDB()
   const ids = useScopedJobIds()
-  const { perms, can } = useSession()
+  const { can, ownWork, actsAs } = useSession()
   const [kind, setKind] = useState("")
   const all = useMemo(() => pendingApprovals(db, ids), [db, ids])
-  const isPayrollApprover = perms?.role.id === "finance_controller" || perms?.role.id === "management"
+  const isPayrollApprover = actsAs("finance_controller", "management")
   const mayAct = (a: ApprovalItem) => (a.kind === "Payroll disbursement" ? isPayrollApprover : can(a.cap))
   const mine = all.filter(mayAct)
-  const raised = all.filter((a) => a.maker === perms?.user.id && !mine.includes(a))
+  const raised = all.filter((a) => ownWork(a.maker) && !mine.includes(a))
   const kinds = [...new Set(mine.map((a) => a.kind))]
   const shown = mine.filter((a) => !kind || a.kind === kind)
   const total = mine.reduce((s, a) => s + (a.amount ?? 0), 0)
@@ -40,7 +41,11 @@ function Inbox() {
     <>
       <PageHeader
         title="Approvals inbox"
-        description="Everything waiting on a checker you can act for, across all modules. Items you raised yourself are shown but locked: segregation-of-duties rules SOD-01 to SOD-08 stop makers approving their own work, and amounts above ৳5,00,000 need step-up MFA."
+        description={
+          ROLES_ENFORCED
+            ? "Everything waiting on a checker you can act for, across all modules. Items you raised yourself are shown but locked: segregation-of-duties rules SOD-01 to SOD-08 stop makers approving their own work, and amounts above ৳5,00,000 need step-up MFA."
+            : "Everything waiting for approval, across all modules. As Super Admin you can approve all of it; amounts above ৳5,00,000 still need step-up MFA. Maker-checker rules (SOD-01 to SOD-08) will be enforced by the backend."
+        }
       />
       <div className="mb-4 grid grid-cols-2 gap-3 md:grid-cols-4">
         <Stat label="Waiting for you" value={mine.length} tone={mine.length ? "warning" : "good"} />
@@ -82,8 +87,8 @@ function Inbox() {
 function Item({ a }: { a: ApprovalItem }) {
   const ix = useIndex()
   const run = useRun()
-  const { perms } = useSession()
-  const own = a.maker === perms?.user.id
+  const { ownWork } = useSession()
+  const own = ownWork(a.maker)
   const big = (a.amount ?? 0) > STEP_UP_THRESHOLD_BDT
   return (
     <li className={cn("rounded-xl border bg-card p-4 shadow-xs", own && "opacity-75")}>

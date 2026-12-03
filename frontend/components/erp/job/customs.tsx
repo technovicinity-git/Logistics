@@ -18,7 +18,7 @@ export function JobCustoms({ job }: { job: Job }) {
   const db = useDB()
   const ix = useIndex()
   const run = useRun()
-  const { perms } = useSession()
+  const { ownWork } = useSession()
   const gd = db.declarations.find((d) => d.job_id === job.id)
   const payments = db.duty_payments.filter((x) => x.job_id === job.id)
   const passes = db.gate_passes.filter((g) => g.job_id === job.id)
@@ -156,13 +156,13 @@ export function JobCustoms({ job }: { job: Job }) {
                 {x.status === "REQUESTED" && (
                   <Can cap="customs.duty_payment.approve">
                     <div className="mt-3 flex items-center gap-2">
-                      <Button size="sm" onClick={() => run((p) => approveDutyPayment(x.id, p), "Duty paid via RTGS")} disabled={perms?.user.id === x.requested_by}>
+                      <Button size="sm" onClick={() => run((p) => approveDutyPayment(x.id, p), "Duty paid via RTGS")} disabled={ownWork(x.requested_by)}>
                         <CheckIcon /> Approve & remit
                       </Button>
                       <Button size="sm" variant="outline" onClick={() => run((p) => rejectDutyPayment(x.id, p), "Duty payment rejected")}>
                         <XIcon /> Reject
                       </Button>
-                      {perms?.user.id === x.requested_by && <span className="text-xs text-muted-foreground">You raised this request, so you can’t approve it (SOD-03).</span>}
+                      {ownWork(x.requested_by) && <span className="text-xs text-muted-foreground">You raised this request, so you can’t approve it (SOD-03).</span>}
                     </div>
                   </Can>
                 )}

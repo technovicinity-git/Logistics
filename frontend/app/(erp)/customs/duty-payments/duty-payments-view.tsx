@@ -28,7 +28,7 @@ function Payments() {
   const ix = useIndex()
   const ids = useScopedJobIds()
   const run = useRun()
-  const { perms } = useSession()
+  const { perms, ownWork } = useSession()
   const rows = useMemo(() => db.duty_payments.filter((d) => ids.has(d.job_id)), [db.duty_payments, ids])
   const pending = rows.filter((r) => r.status === "REQUESTED")
   const w = rtgsWindow(new Date(nowISO()))
@@ -62,7 +62,7 @@ function Payments() {
         <Section title="Approval queue" description="Maker-checker · the requester can never approve their own payment" className="mb-4">
           <div className="space-y-3">
             {pending.map((x) => {
-              const own = perms?.user.id === x.requested_by
+              const own = ownWork(x.requested_by)
               const over = x.amount_bdt > (perms?.user.max_approval_amount_bdt ?? 0)
               return (
                 <div key={x.id} className="rounded-lg border p-3">

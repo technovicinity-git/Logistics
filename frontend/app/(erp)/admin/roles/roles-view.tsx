@@ -5,7 +5,8 @@ import { ShieldCheckIcon } from "lucide-react"
 import { reference } from "@/lib/seed"
 import { MODULES } from "@/lib/rbac"
 import { Guard } from "@/components/erp/session"
-import { PageHeader, Section, StatusBadge, Mono } from "@/components/erp/ui"
+import { PageHeader, Section, StatusBadge, Mono, Callout } from "@/components/erp/ui"
+import { ROLES_ENFORCED } from "@/lib/access-mode"
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table"
 import { cn } from "@/lib/utils"
 
@@ -29,6 +30,13 @@ function Roles() {
         title="Roles & SoD matrix"
         description="Twenty roles (17 internal, 3 portal) with module-level access as given in SRS §3, the capability list behind each, field-level margin visibility (BOPLA), and the eight segregation-of-duties rules enforced server-side on every approval."
       />
+      {!ROLES_ENFORCED && (
+        <div className="mb-4">
+          <Callout title="Reference only: not enforced in this frontend">
+            The frontend runs with a single role, Super Admin, who can do everything. This matrix is the design for the backend, which will enforce it. To enforce it here instead, set ROLES_ENFORCED to true in lib/access-mode.ts.
+          </Callout>
+        </div>
+      )}
       <Section title="Role × module access" contentClassName="px-0">
         <div className="overflow-x-auto">
           <Table>

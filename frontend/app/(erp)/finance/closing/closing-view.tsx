@@ -97,13 +97,13 @@ function Gate({ job }: { job: Job }) {
   const db = useDB()
   const ix = useIndex()
   const run = useRun()
-  const { perms, can, margin } = useSession()
+  const { can, margin, ownWork } = useSession()
   const checks = closingChecks(db, job).filter((c) => c.applies)
   const jc = db.job_costs.find((c) => c.job_id === job.id)
   const m = jobMargin(db, job)
   const failing = checks.filter((c) => !c.ok)
   const closed = job.status === "CLOSED"
-  const requestedByMe = jc?.close_requested_by === perms?.user.id
+  const requestedByMe = ownWork(jc?.close_requested_by)
   return (
     <Section
       title={<span className="flex items-center gap-2"><Mono>{job.job_no}</Mono>{closed && <StatusBadge value="CLOSED" />}</span>}

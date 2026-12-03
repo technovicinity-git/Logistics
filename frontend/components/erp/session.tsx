@@ -3,7 +3,7 @@
 import { createContext, use, useEffect, useState, type ReactNode } from "react"
 import { ShieldXIcon } from "lucide-react"
 import type { EffectivePermissions } from "@/lib/rbac"
-import { canSeeMargin, hasCap, moduleVisible } from "@/lib/rbac"
+import { actsAs, canSeeMargin, hasCap, moduleVisible, sodLocked } from "@/lib/rbac"
 import type { ModuleKey } from "@/lib/types"
 import { Skeleton } from "@/components/ui/skeleton"
 
@@ -14,6 +14,10 @@ interface SessionCtx {
   sees: (m: ModuleKey) => boolean
   margin: boolean
   setMfaVerified: (iso: string) => void
+  /** True when the signed-in user prepared this record and so can't check it (maker-checker). */
+  ownWork: (makerId: string | null | undefined) => boolean
+  /** Role-specific duty (always true while roles are not enforced). */
+  actsAs: (...roles: string[]) => boolean
 }
 
 const Ctx = createContext<SessionCtx | null>(null)
@@ -48,6 +52,8 @@ export function SessionProvider({ children }: { children: ReactNode }) {
     can: (cap) => hasCap(perms, cap),
     sees: (m) => moduleVisible(perms, m),
     margin: canSeeMargin(perms),
+    ownWork: (makerId) => sodLocked(perms, makerId),
+    actsAs: (...roles) => actsAs(perms, ...roles),
     setMfaVerified: (iso) => setPerms((p) => (p ? { ...p, mfa_verified_at: iso } : p)),
   }
   return <Ctx value={value}>{children}</Ctx>

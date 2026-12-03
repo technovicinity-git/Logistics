@@ -27,7 +27,7 @@ function Expenses() {
   const ix = useIndex()
   const ids = useScopedJobIds()
   const run = useRun()
-  const { perms } = useSession()
+  const { ownWork } = useSession()
   const trips = useMemo(() => db.trips.filter((t) => t.job_ids.some((j) => ids.has(j))), [db.trips, ids])
   const tripIds = useMemo(() => new Set(trips.map((t) => t.id)), [trips])
   const rows = useMemo(() => db.trip_expenses.filter((e) => tripIds.has(e.trip_id)), [db.trip_expenses, tripIds])
@@ -64,7 +64,7 @@ function Expenses() {
               const ex = rows.filter((e) => e.trip_id === t.id)
               const spent = ex.filter((e) => e.status !== "REJECTED").reduce((s, e) => s + e.amount_bdt, 0)
               const bal = t.driver_advance_bdt - spent
-              const own = ex.some((e) => e.submitted_by === perms?.user.id)
+              const own = ex.some((e) => ownWork(e.submitted_by))
               return (
                 <div key={t.id} className="rounded-lg border p-3 text-sm">
                   <div className="flex items-center gap-2">

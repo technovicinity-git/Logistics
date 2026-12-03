@@ -6,18 +6,19 @@ import { login, type LoginState } from "@/app/actions/auth"
 import usersJson from "@/data/users.json"
 import rolesJson from "@/data/roles.json"
 import { initials } from "@/lib/format"
+import { canSignIn, ROLES_ENFORCED } from "@/lib/access-mode"
 import { cn } from "@/lib/utils"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 
-const seedDB = { users: usersJson }
+const seedDB = { users: usersJson.filter((u) => canSignIn(u.role_id)) }
 const reference = { roles: rolesJson }
 const initial: LoginState = { error: null, needsMfa: false, email: "" }
 
 export function LoginForm() {
   const [state, action, pending] = useActionState(login, initial)
-  const [email, setEmail] = useState(state.email || seedDB.users[1].email)
+  const [email, setEmail] = useState(state.email || (seedDB.users[1] ?? seedDB.users[0]).email)
   const selected = seedDB.users.find((u) => u.email === email)
   const role = reference.roles.find((r) => r.id === selected?.role_id)
 
@@ -25,7 +26,9 @@ export function LoginForm() {
     <div className="w-full max-w-lg space-y-6">
       <div>
         <h2 className="text-2xl font-semibold tracking-tight">Sign in</h2>
-        <p className="text-sm text-muted-foreground">Pick a demo persona or type an email. Any password works; MFA code is <span className="font-mono font-medium text-foreground">123456</span>.</p>
+        <p className="text-sm text-muted-foreground">
+          {ROLES_ENFORCED ? "Pick a demo persona or type an email." : "One account, Super Admin, can do everything. Roles will be enforced by the backend."} Any password works; MFA code is <span className="font-mono font-medium text-foreground">123456</span>.
+        </p>
       </div>
 
       <form action={action} className="space-y-4">
@@ -56,8 +59,8 @@ export function LoginForm() {
         </Button>
       </form>
 
-      <div>
-        <div className="mb-2 text-xs font-medium text-muted-foreground uppercase">Demo personas (17 internal · 3 portal)</div>
+      {ROLES_ENFORCED && <div>
+        <div className="mb-2 text-xs font-medium text-muted-foreground uppercase">Demo personas</div>
         <div className="grid max-h-72 grid-cols-2 gap-1.5 overflow-y-auto pr-1">
           {seedDB.users.map((u) => {
             const r = reference.roles.find((x) => x.id === u.role_id)!
@@ -77,7 +80,7 @@ export function LoginForm() {
             )
           })}
         </div>
-      </div>
+      </div>}
     </div>
   )
 }

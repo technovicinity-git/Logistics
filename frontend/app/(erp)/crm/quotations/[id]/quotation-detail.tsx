@@ -33,7 +33,7 @@ function Quote({ id }: { id: string }) {
   const ix = useIndex()
   const run = useRun()
   const router = useRouter()
-  const { perms } = useSession()
+  const { ownWork } = useSession()
   const [wonOpen, setWonOpen] = useState(false)
   const [wo, setWo] = useState("")
   const q = db.quotations.find((x) => x.id === id)
@@ -207,7 +207,7 @@ function Quote({ id }: { id: string }) {
               action={
                 status === "BLOCKED" ? (
                   <Can cap="crm.credit.approve_override" fallback={<p className="text-xs text-muted-foreground">Needs a Finance Controller override (SOD-02).</p>}>
-                    <Button size="sm" disabled={perms?.user.id === q.created_by} onClick={() => run((p) => overrideCredit(q.id, p), "Credit override approved (SOD-02)")}>
+                    <Button size="sm" disabled={ownWork(q.created_by)} onClick={() => run((p) => overrideCredit(q.id, p), "Credit override approved (SOD-02)")}>
                       <ShieldCheckIcon /> Approve credit override
                     </Button>
                   </Can>

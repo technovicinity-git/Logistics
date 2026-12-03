@@ -4,6 +4,7 @@ import { redirect } from "next/navigation"
 import { seedDB } from "@/lib/seed"
 import { homeFor, roleById } from "@/lib/rbac"
 import { clearSession, readSession, writeSession } from "@/lib/session.server"
+import { canSignIn } from "@/lib/access-mode"
 
 export interface LoginState {
   error: string | null
@@ -20,6 +21,9 @@ export async function login(_prev: LoginState, form: FormData): Promise<LoginSta
 
   if (!user || password.length < 1) {
     return { error: "Invalid email or password.", needsMfa: false, email }
+  }
+  if (!canSignIn(user.role_id)) {
+    return { error: "Only the Super Admin can sign in to this demo. Roles will be enforced by the backend.", needsMfa: false, email }
   }
   const role = roleById(user.role_id)
   if (role?.mfa_required) {
@@ -40,7 +44,7 @@ export async function switchPersona(userId: string) {
   const current = await readSession()
   if (!current) redirect("/login")
   const user = seedDB.users.find((u) => u.id === userId)
-  if (!user) return
+  if (!user || !canSignIn(user.role_id)) return
   await writeSession(user.id, !!roleById(user.role_id)?.mfa_required)
   redirect(homeFor(user.role_id))
 }

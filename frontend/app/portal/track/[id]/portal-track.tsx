@@ -12,7 +12,7 @@ import { WithParams } from "@/components/erp/params"
 import { useSession } from "@/components/erp/session"
 import { Section, KV, StatusBadge, Mono, EmptyState } from "@/components/erp/ui"
 import { TrackingTimeline } from "@/components/erp/job/freight"
-import { useRun } from "@/components/erp/actions"
+import { usePortalAs, usePortalRun } from "../../portal-as"
 import { Button } from "@/components/ui/button"
 
 export function PortalTrack({ params }: { params: Promise<{ id: string }> }) {
@@ -22,11 +22,11 @@ export function PortalTrack({ params }: { params: Promise<{ id: string }> }) {
 function Track({ id }: { id: string }) {
   const db = useDB()
   const ix = useIndex()
-  const { perms, can } = useSession()
+  const { can } = useSession()
+  const { kind: role, partyId } = usePortalAs()
   const job = db.jobs.find((j) => j.id === id)
-  const role = perms?.role.id
   // Object-level check (BOLA): a customer sees only their own jobs; an origin agent only CN-origin imports.
-  const allowed = !!job && (role === "portal_customer" ? job.customer_id === perms?.user.party_id : role === "portal_agent" ? job.direction === "IMPORT" && job.origin.startsWith("CN") : false)
+  const allowed = !!job && (role === "portal_customer" ? job.customer_id === partyId : role === "portal_agent" ? job.direction === "IMPORT" && job.origin.startsWith("CN") : false)
   if (!job || !allowed) return <EmptyState title="Shipment not found"><Link className="text-primary underline" href="/portal">Back to your shipments</Link></EmptyState>
   const events = db.tracking_events.filter((e) => e.job_id === id).sort((a, b) => b.event_time.localeCompare(a.event_time))
   const docs = db.job_documents.filter((d) => d.job_id === id)
@@ -64,7 +64,7 @@ function Track({ id }: { id: string }) {
 }
 
 function DocRow({ d, canUpload }: { d: JobDocument; canUpload: boolean }) {
-  const run = useRun()
+  const run = usePortalRun()
   const input = useRef<HTMLInputElement>(null)
   return (
     <li className="flex items-center gap-2 py-2">

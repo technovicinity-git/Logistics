@@ -5,7 +5,7 @@ import {
   FolderOpenIcon, FileCheck2Icon, BadgeCheckIcon, ShipIcon, RadarIcon, AnchorIcon, LandmarkIcon, ScrollTextIcon, BanknoteIcon,
   TimerIcon, DoorOpenIcon, TruckIcon, ReceiptIcon, PackageCheckIcon, ContainerIcon, WarehouseIcon, PackagePlusIcon, BoxesIcon,
   BookLockIcon, ListChecksIcon, CoinsIcon, FileSpreadsheetIcon, HandCoinsIcon, WalletIcon, ShieldAlertIcon, LockKeyholeIcon,
-  BarChart3Icon, CarFrontIcon, IdCardIcon, ShieldCheckIcon, SmileIcon, KeyRoundIcon, UserCogIcon, SlidersHorizontalIcon, HistoryIcon,
+  BarChart3Icon, CarFrontIcon, SmartphoneIcon, HandshakeIcon, IdCardIcon, ShieldCheckIcon, SmileIcon, KeyRoundIcon, UserCogIcon, SlidersHorizontalIcon, HistoryIcon,
 } from "lucide-react"
 import type { ModuleKey } from "@/lib/types"
 
@@ -114,6 +114,13 @@ export const NAV: NavGroup[] = [
       { title: "HR & payroll", href: "/hr", icon: IdCardIcon, cap: "hr.view", steps: "Step 33" },
       { title: "Compliance vault", href: "/compliance", icon: ShieldCheckIcon, cap: "compliance.view", steps: "Step 34" },
       { title: "Customer feedback", href: "/feedback", icon: SmileIcon, cap: "feedback.view", steps: "Step 35" },
+    ],
+  },
+  {
+    label: "Field & partner apps",
+    items: [
+      { title: "Field app (drivers)", href: "/field", icon: SmartphoneIcon, cap: "field.pod" },
+      { title: "Partner portal (view as)", href: "/portal", icon: HandshakeIcon, cap: "portal.home" },
     ],
   },
   {

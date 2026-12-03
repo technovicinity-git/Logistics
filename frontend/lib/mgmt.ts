@@ -5,7 +5,7 @@
  * (FR-MIS-004) and feedback CAPA (FR-MIS-005). */
 import { getDB, mutate, newId, nowISO } from "./store"
 import type { DB } from "./seed"
-import type { EffectivePermissions } from "./rbac"
+import { actsAs, type EffectivePermissions } from "./rbac"
 import type { Vehicle } from "./types"
 import type { Problem } from "./workflow"
 import { VEHICLE_DOCS } from "./transport"
@@ -82,7 +82,7 @@ export const vehicleDocsDue = (v: Vehicle, today: string) => VEHICLE_DOCS.map(([
 /* ---------------- HR & payroll ---------------- */
 
 export function disbursePayroll(id: string, p: EffectivePermissions) {
-  if (p.role.id !== "finance_controller" && p.role.id !== "management") return problem(403, "Forbidden", "Disbursement is released by the Finance Controller.", "RBAC_CAPABILITY_MISSING")
+  if (!actsAs(p, "finance_controller", "management")) return problem(403, "Forbidden", "Disbursement is released by the Finance Controller.", "RBAC_CAPABILITY_MISSING")
   const pr = getDB().payroll_runs.find((r) => r.id === id)!
   if (pr.status !== "APPROVED") return problem(409, "Not approved", "Approve the run first (maker-checker).", "STATE_INVALID")
   mutate((d) => {

@@ -36,7 +36,7 @@ function Payables() {
   const ix = useIndex()
   const ids = useScopedJobIds()
   const run = useRun()
-  const { perms, can } = useSession()
+  const { can, ownWork } = useSession()
   const rows = useMemo(() => db.vendor_bills.filter((b) => ids.has(b.job_id)).sort((a, b) => b.bill_no.localeCompare(a.bill_no)), [db.vendor_bills, ids])
   const approved = rows.filter((b) => b.status === "APPROVED")
   const openAp = rows.filter((b) => b.status !== "PAID" && b.status !== "REJECTED")
@@ -72,7 +72,7 @@ function Payables() {
             <Button size="xs" variant="outline" onClick={() => run((p) => verifyVendorBill(r.id, p), "Bill verified against execution")}><ShieldCheckIcon /> Verify</Button>
           )}
           {r.status === "VERIFIED" && can("finance.vendor_bill.approve") && (
-            <Button size="xs" disabled={perms?.user.id === r.prepared_by} title={perms?.user.id === r.prepared_by ? "You prepared this bill (SOD-04)" : undefined} onClick={() => run((p) => approveVendorBill(r.id, p), "Payment approved")}><CheckIcon /> Approve</Button>
+            <Button size="xs" disabled={ownWork(r.prepared_by)} title={ownWork(r.prepared_by) ? "You prepared this bill (SOD-04)" : undefined} onClick={() => run((p) => approveVendorBill(r.id, p), "Payment approved")}><CheckIcon /> Approve</Button>
           )}
           {r.status === "APPROVED" && can("finance.vendor_bill.approve") && (
             <Button size="xs" variant="outline" onClick={() => run((p) => payVendorBill(r.id, p), "Payment voucher issued")}><BanknoteIcon /> Pay</Button>

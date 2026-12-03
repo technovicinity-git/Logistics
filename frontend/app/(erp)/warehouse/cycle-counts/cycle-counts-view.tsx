@@ -5,7 +5,7 @@ import { CheckIcon, CircleDashedIcon, EyeOffIcon } from "lucide-react"
 import { useDB } from "@/lib/store"
 import { useIndex } from "@/lib/lookups"
 import { submitCount } from "@/lib/wms"
-import { approveWriteoff } from "@/lib/workflow"
+import { approveWriteoff, writeoffSlot } from "@/lib/workflow"
 import { fmtDate, num } from "@/lib/format"
 import type { CycleCount } from "@/lib/types"
 import { Guard, Can, useSession } from "@/components/erp/session"
@@ -93,8 +93,8 @@ function CountEntry({ cc }: { cc: CycleCount }) {
 function CountResult({ cc }: { cc: CycleCount }) {
   const ix = useIndex()
   const run = useRun()
-  const { perms } = useSession()
-  const mySlot: keyof CycleCount["approvals"] = perms?.role.id === "management" ? "management" : perms?.role.id === "doc_compliance" ? "compliance" : "warehouse_mgr"
+  const { perms, ownWork } = useSession()
+  const mySlot = perms ? writeoffSlot(cc, perms) : "warehouse_mgr"
   const slots: [keyof CycleCount["approvals"], string][] = [["warehouse_mgr", "Warehouse Manager"], ["compliance", "Compliance"], ["management", "Management"]]
   return (
     <Section
@@ -139,8 +139,8 @@ function CountResult({ cc }: { cc: CycleCount }) {
           ))}
           {cc.status === "WRITE_OFF_PENDING" && !cc.approvals[mySlot] && (
             <Can cap="wms.writeoff.approve">
-              <Button size="sm" className="ml-auto" disabled={perms?.user.id === cc.counted_by && mySlot !== "warehouse_mgr"} onClick={() => run((p) => approveWriteoff(cc.id, p), "Write-off approval recorded")}>
-                <CheckIcon /> Sign off as {perms?.role.id === "management" ? "Management" : perms?.role.id === "doc_compliance" ? "Compliance" : "Warehouse Manager"}
+              <Button size="sm" className="ml-auto" disabled={ownWork(cc.counted_by) && mySlot !== "warehouse_mgr"} onClick={() => run((p) => approveWriteoff(cc.id, p), "Write-off approval recorded")}>
+                <CheckIcon /> Sign off as {slots.find(([k]) => k === mySlot)?.[1]}
               </Button>
             </Can>
           )}
