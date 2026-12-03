@@ -10,7 +10,7 @@ import { reference } from "./seed"
 import { actsAs, approvalLimitViolation, sodViolation, STEP_UP_THRESHOLD_BDT, type EffectivePermissions } from "./rbac"
 import { ROLES_ENFORCED } from "./access-mode"
 import { closingChecks } from "./closing"
-import type { CycleCount, Job, JobStage } from "./types"
+import type { CycleCount, Job, JobStage, VendorBill } from "./types"
 
 export interface Problem {
   status: number
@@ -194,7 +194,7 @@ export function approveVendorBill(id: string, p: EffectivePermissions) {
   if (err) return err
   if (needsStepUp(p, b.net_payable_bdt)) return problem(401, "Step-up MFA required", "Re-verify your authenticator to approve payments above BDT 500,000 (RBAC-008).", "MFA_STEP_UP_REQUIRED")
   const jc = getDB().job_costs.find((c) => c.job_id === b.job_id)
-  if (jc?.lines.some((l) => l.status === "OVERRUN_PENDING_APPROVAL")) return problem(409, "Cost overrun pending", "This job has a cost line above tolerance awaiting Branch Manager / Finance Controller approval; vendor settlement is held (FR-FIN-002).", "OVERRUN_PENDING")
+  if (jc?.lines.some((l) => l.status === "OVERRUN_PENDING_APPROVAL")) return problem(409, "Cost overrun pending", "A cost line on this job is above tolerance. Approve the overrun first (Approve overrun on this row, or the job’s cost sheet); vendor settlement is held until then (FR-FIN-002).", "OVERRUN_PENDING")
   if (!(b.match.rate_card && b.match.execution && b.match.bill)) return problem(422, "Three-way match incomplete", "Rate card ↔ execution (trip/POD/gate pass) ↔ vendor bill must all match (FR-FIN-007).", "THREE_WAY_MATCH")
   mutate((d) => {
     const x = d.vendor_bills.find((y) => y.id === id)!
@@ -203,6 +203,29 @@ export function approveVendorBill(id: string, p: EffectivePermissions) {
   }, { actor_id: p.user.id, action: "FINANCE.VENDOR_BILL.APPROVE", entity: "finance.vendor_bills", entity_ref: b.bill_no, reason_code: "SOD-04" })
   return null
 }
+/** Why a vendor bill can't move on yet, so the screen can say so before the click. */
+export function vendorBillBlocker(db: DB, b: VendorBill): { kind: "TRIPS"; text: string } | { kind: "OVERRUN"; text: string; categories: string[] } | null {
+  if (b.status === "RECEIVED") {
+    const open = b.trip_ids.map((t) => db.trips.find((x) => x.id === t)).filter((t) => t && t.status !== "DELIVERED" && t.status !== "CANCELLED")
+    if (open.length) return { kind: "TRIPS", text: `Waiting for POD: ${open.map((t) => `${t!.trip_no} (${t!.status.toLowerCase().replace("_", " ")})`).join(", ")}` }
+  }
+  if (b.status === "VERIFIED") {
+    const lines = db.job_costs.find((c) => c.job_id === b.job_id)?.lines.filter((l) => l.status === "OVERRUN_PENDING_APPROVAL") ?? []
+    if (lines.length) return { kind: "OVERRUN", text: `Cost overrun on ${lines.map((l) => l.category.replace(/_/g, " ").toLowerCase()).join(", ")}`, categories: lines.map((l) => l.category) }
+  }
+  return null
+}
+
+/** Approve every pending overrun line on a job (one click from Payables). */
+export function approveJobOverruns(jobId: string, p: EffectivePermissions) {
+  const jc = getDB().job_costs.find((c) => c.job_id === jobId)
+  for (const l of jc?.lines.filter((x) => x.status === "OVERRUN_PENDING_APPROVAL") ?? []) {
+    const e = approveOverrun(jobId, l.category, p)
+    if (e) return e
+  }
+  return null
+}
+
 export function verifyVendorBill(id: string, p: EffectivePermissions) {
   const b = getDB().vendor_bills.find((x) => x.id === id)!
   const err = needCap(p, "finance.vendor_bill.prepare")

@@ -45,7 +45,7 @@ export function recordActualCost(jobId: string, category: string, amount: number
     l.actual_bdt = actual
     if (over && l.status !== "APPROVED") l.status = "OVERRUN_PENDING_APPROVAL"
   }, { actor_id: p.user.id, action: "FINANCE.COST.ACCRUE", entity: "finance.job_cost_sheets", entity_ref: `${job.job_no}:${category}`, before: { actual: line.actual_bdt }, after: { actual, ref: note, overrun: over } })
-  return over && line.status !== "APPROVED" ? ({ status: 202, title: "Overrun flagged", detail: "Line exceeds tolerance and now needs Branch Manager / Finance Controller approval.", code: "OVERRUN_PENDING" } as Problem) : null
+  return over && line.status !== "APPROVED" ? ({ status: 202, title: "Overrun flagged", detail: "Line exceeds tolerance and needs overrun approval (Approvals inbox or the job’s cost sheet) before vendors are paid.", code: "OVERRUN_PENDING" } as Problem) : null
 }
 
 const SERVICE_LABEL: Record<string, string> = {

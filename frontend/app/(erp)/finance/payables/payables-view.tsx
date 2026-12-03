@@ -4,7 +4,8 @@ import { useMemo } from "react"
 import { BanknoteIcon, CheckIcon, CircleCheckIcon, CircleDashedIcon, DownloadIcon, ShieldCheckIcon } from "lucide-react"
 import { useDB } from "@/lib/store"
 import { useIndex, useScopedJobIds } from "@/lib/lookups"
-import { approveVendorBill, payVendorBill, verifyVendorBill } from "@/lib/workflow"
+import Link from "next/link"
+import { approveJobOverruns, approveVendorBill, payVendorBill, vendorBillBlocker, verifyVendorBill } from "@/lib/workflow"
 import { fmtDate, labelize } from "@/lib/format"
 import type { VendorBill } from "@/lib/types"
 import { Guard, Can, useSession } from "@/components/erp/session"
@@ -66,7 +67,20 @@ function Payables() {
       key: "act",
       header: "",
       noExport: true,
-      cell: (r) => (
+      cell: (r) => {
+        const block = vendorBillBlocker(db, r)
+        if (block)
+          return (
+            <span className="flex max-w-64 flex-col items-end gap-1 text-right" onClick={(e) => e.stopPropagation()}>
+              <span className="text-[11px] text-amber-700 dark:text-amber-400">{block.text}</span>
+              {block.kind === "OVERRUN" ? (
+                can("finance.overrun.approve") && <Button size="xs" variant="outline" onClick={() => run((p) => approveJobOverruns(r.job_id, p), "Overrun approved · you can approve the payment now")}><CheckIcon /> Approve overrun</Button>
+              ) : (
+                <Button size="xs" variant="ghost" nativeButton={false} render={<Link href="/transport/trips" />}>Open dispatch board</Button>
+              )}
+            </span>
+          )
+        return (
         <span className="flex justify-end gap-1.5" onClick={(e) => e.stopPropagation()}>
           {r.status === "RECEIVED" && can("finance.vendor_bill.prepare") && (
             <Button size="xs" variant="outline" onClick={() => run((p) => verifyVendorBill(r.id, p), "Bill verified against execution")}><ShieldCheckIcon /> Verify</Button>
@@ -78,7 +92,8 @@ function Payables() {
             <Button size="xs" variant="outline" onClick={() => run((p) => payVendorBill(r.id, p), "Payment voucher issued")}><BanknoteIcon /> Pay</Button>
           )}
         </span>
-      ),
+        )
+      },
     },
   ]
 
