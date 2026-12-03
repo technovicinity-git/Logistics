@@ -207,7 +207,7 @@ function QuoteForm({ onClose }: { onClose: () => void }) {
   const run = usePortalRun()
   const { partyId } = usePortalAs()
   const party = db.parties.find((p) => p.id === partyId)
-  const places = [...reference.ports.map((p) => p.code), ...reference.locations.map((l) => l.locode)]
+  const places = [...new Set([...reference.ports.map((p) => p.code), ...reference.locations.map((l) => l.locode)])]
   const form = useZodForm(quoteSchema, { direction: "IMPORT", mode: "SEA_FCL", origin: "CNSHA", destination: "BDCGP", commodity: "", hs_code: "", packages: 100, gross_weight_kg: 5000, volume_cbm: 20, cargo_value_usd: 20000 })
   const upper = (v: string) => v.toUpperCase()
   return (
