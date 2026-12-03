@@ -3,11 +3,12 @@
 /* "Add vehicle" (Fleet register) and "Add employee / driver" (HR) dialogs. */
 import { useDB } from "@/lib/store"
 import { reference } from "@/lib/seed"
-import { createEmployee, createVehicle } from "@/lib/mgmt"
+import { createEmployee, createVehicle, terminateEmployee } from "@/lib/mgmt"
+import type { Employee } from "@/lib/types"
 import { labelize } from "@/lib/format"
 import { useRun } from "@/components/erp/actions"
 import { useZodForm, ZForm, ZInput, ZSelect, ZSubmit } from "@/components/erp/rhf"
-import { bin, count, futureDate, isoDate, money, optText, orEmpty, pastDate, pick, positive, text, z } from "@/lib/validation"
+import { bin, count, futureDate, isoDate, money, optText, orEmpty, pastDate, pick, positive, reason, text, z } from "@/lib/validation"
 import { Button } from "@/components/ui/button"
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog"
 
@@ -123,15 +124,20 @@ const employeeSchema = z
     if (!r.success) ctx.addIssue({ code: "custom", path: ["licence_expiry"], message: r.error.issues[0].message })
   })
 
-export function EmployeeDialog({ open, onOpenChange, defaultType = "DRIVER" }: { open: boolean; onOpenChange: (o: boolean) => void; defaultType?: "DRIVER" | "STAFF" | "WAREHOUSE_LABOR" }) {
+type EmpType = "DRIVER" | "STAFF" | "WAREHOUSE_LABOR"
+const EMP_TYPES: { value: EmpType; label: string }[] = [{ value: "DRIVER", label: "Driver" }, { value: "STAFF", label: "Staff" }, { value: "WAREHOUSE_LABOR", label: "Warehouse labour" }]
+
+/** `types` limits the choice (Drivers page: only DRIVER; Employees page: STAFF + WAREHOUSE_LABOR). */
+export function EmployeeDialog({ open, onOpenChange, types = ["DRIVER", "STAFF", "WAREHOUSE_LABOR"] }: { open: boolean; onOpenChange: (o: boolean) => void; types?: EmpType[] }) {
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="max-h-[90vh] overflow-y-auto sm:max-w-2xl">{open && <EmployeeForm defaultType={defaultType} onClose={() => onOpenChange(false)} />}</DialogContent>
+      <DialogContent className="max-h-[90vh] overflow-y-auto sm:max-w-2xl">{open && <EmployeeForm types={types} onClose={() => onOpenChange(false)} />}</DialogContent>
     </Dialog>
   )
 }
 
-function EmployeeForm({ defaultType, onClose }: { defaultType: "DRIVER" | "STAFF" | "WAREHOUSE_LABOR"; onClose: () => void }) {
+function EmployeeForm({ types, onClose }: { types: EmpType[]; onClose: () => void }) {
+  const defaultType = types[0]
   const run = useRun()
   const form = useZodForm(employeeSchema, {
     type: defaultType, name: "", designation: defaultType === "DRIVER" ? "Driver — Truck" : "", department: defaultType === "DRIVER" ? "Transport" : "",
@@ -153,12 +159,19 @@ function EmployeeForm({ defaultType, onClose }: { defaultType: "DRIVER" | "STAFF
           if (ok) onClose()
         }}
       >
-        <ZSelect
-          name="type"
-          label="Employee type"
-          options={[{ value: "DRIVER", label: "Driver" }, { value: "STAFF", label: "Staff" }, { value: "WAREHOUSE_LABOR", label: "Warehouse labour" }]}
-          onValueChange={(t) => { if (t === "DRIVER" && !form.getValues("department")) form.setValue("department", "Transport") }}
-        />
+        {types.length > 1 ? (
+          <ZSelect
+            name="type"
+            label="Employee type"
+            options={EMP_TYPES.filter((t) => types.includes(t.value))}
+            onValueChange={(t) => { if (t === "DRIVER" && !form.getValues("department")) form.setValue("department", "Transport") }}
+          />
+        ) : (
+          <div className="grid content-start gap-1.5">
+            <span className="text-xs font-medium">Employee type</span>
+            <span className="flex h-8 items-center rounded-lg border bg-muted/40 px-2.5 text-sm">{EMP_TYPES.find((t) => t.value === types[0])?.label}</span>
+          </div>
+        )}
         <ZInput name="name" label="Full name" autoFocus />
         <ZInput name="designation" label="Designation" placeholder={type === "DRIVER" ? "Driver — Prime Mover" : "Freight Coordinator"} />
         <ZSelect name="department" label="Department" placeholder="Choose…" options={DEPARTMENTS.map((d) => ({ value: d, label: d }))} />
@@ -175,6 +188,38 @@ function EmployeeForm({ defaultType, onClose }: { defaultType: "DRIVER" | "STAFF
         <DialogFooter className="sm:col-span-2">
           <Button type="button" variant="outline" onClick={onClose}>Cancel</Button>
           <ZSubmit>Add {type === "DRIVER" ? "driver" : "employee"}</ZSubmit>
+        </DialogFooter>
+      </ZForm>
+    </>
+  )
+}
+
+/* ---------------- terminate ---------------- */
+
+const terminateSchema = z.object({ reason: reason(10) })
+
+export function TerminateDialog({ e, onClose }: { e: Employee | null; onClose: () => void }) {
+  return (
+    <Dialog open={!!e} onOpenChange={(o) => !o && onClose()}>
+      <DialogContent>{e && <TerminateForm key={e.id} e={e} onClose={onClose} />}</DialogContent>
+    </Dialog>
+  )
+}
+
+function TerminateForm({ e, onClose }: { e: Employee; onClose: () => void }) {
+  const run = useRun()
+  const form = useZodForm(terminateSchema, { reason: "" })
+  return (
+    <>
+      <DialogHeader>
+        <DialogTitle>Terminate {e.name}</DialogTitle>
+        <DialogDescription>Their login is disabled and, under PDPA 2026, the biometric template is deleted. The deletion is logged in the audit trail. This can’t be undone.</DialogDescription>
+      </DialogHeader>
+      <ZForm form={form} className="grid gap-4" onSubmit={async (v) => { if (await run((p) => terminateEmployee(e.id, v.reason, p), "Employee terminated · biometric template purged")) onClose() }}>
+        <ZInput name="reason" label="Reason" placeholder="e.g. Resignation accepted, last day 30 Nov" autoFocus />
+        <DialogFooter>
+          <Button type="button" variant="outline" onClick={onClose}>Cancel</Button>
+          <ZSubmit variant="destructive">Terminate &amp; purge</ZSubmit>
         </DialogFooter>
       </ZForm>
     </>

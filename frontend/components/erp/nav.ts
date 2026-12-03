@@ -5,7 +5,7 @@ import {
   FolderOpenIcon, FileCheck2Icon, BadgeCheckIcon, ShipIcon, RadarIcon, AnchorIcon, LandmarkIcon, ScrollTextIcon, BanknoteIcon,
   TimerIcon, DoorOpenIcon, TruckIcon, ReceiptIcon, PackageCheckIcon, ContainerIcon, WarehouseIcon, PackagePlusIcon, BoxesIcon,
   BookLockIcon, ListChecksIcon, CoinsIcon, FileSpreadsheetIcon, HandCoinsIcon, WalletIcon, ShieldAlertIcon, LockKeyholeIcon,
-  BarChart3Icon, CarFrontIcon, SmartphoneIcon, HandshakeIcon, IdCardIcon, ShieldCheckIcon, SmileIcon, KeyRoundIcon, UserCogIcon, SlidersHorizontalIcon, HistoryIcon,
+  BarChart3Icon, CarFrontIcon, SmartphoneIcon, HandshakeIcon, IdCardIcon, SteeringWheelIcon, ShieldCheckIcon, SmileIcon, KeyRoundIcon, UserCogIcon, SlidersHorizontalIcon, HistoryIcon,
 } from "lucide-react"
 import type { ModuleKey } from "@/lib/types"
 
@@ -112,6 +112,8 @@ export const NAV: NavGroup[] = [
       { title: "MIS & KPIs", href: "/mis", icon: BarChart3Icon, cap: "mis.dashboard.view", steps: "Step 31" },
       { title: "Fleet register", href: "/fleet", icon: CarFrontIcon, cap: "fleet.view", steps: "Step 32" },
       { title: "HR & payroll", href: "/hr", icon: IdCardIcon, cap: "hr.view", steps: "Step 33" },
+      { title: "Employees", href: "/hr/employees", icon: UsersIcon, cap: "hr.view" },
+      { title: "Drivers", href: "/hr/drivers", icon: SteeringWheelIcon, cap: "hr.view" },
       { title: "Compliance vault", href: "/compliance", icon: ShieldCheckIcon, cap: "compliance.view", steps: "Step 34" },
       { title: "Customer feedback", href: "/feedback", icon: SmileIcon, cap: "feedback.view", steps: "Step 35" },
     ],

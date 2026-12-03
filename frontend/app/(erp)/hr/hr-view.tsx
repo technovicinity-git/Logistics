@@ -1,31 +1,24 @@
 "use client"
 
-import { Suspense, useMemo, useState } from "react"
-import { BanknoteIcon, CheckIcon, DownloadIcon, FingerprintIcon, PlusIcon, UserXIcon } from "lucide-react"
-import { useSearchParams } from "next/navigation"
-import { useDB, nowISO } from "@/lib/store"
+import { useMemo, useState } from "react"
+import { BanknoteIcon, CheckIcon, DownloadIcon, UsersIcon, SteeringWheelIcon } from "lucide-react"
+import Link from "next/link"
+import { useDB } from "@/lib/store"
 import { useIndex } from "@/lib/lookups"
 import { approvePayroll } from "@/lib/workflow"
-import { disbursePayroll, terminateEmployee } from "@/lib/mgmt"
+import { disbursePayroll } from "@/lib/mgmt"
 import { fmtDate, labelize } from "@/lib/format"
-import type { Employee, PayrollRun } from "@/lib/types"
-import { Guard, Can, useSession } from "@/components/erp/session"
+import type { PayrollRun } from "@/lib/types"
+import { Guard, useSession } from "@/components/erp/session"
 import { PageHeader, Section, StatusBadge, Mono, Stat, Money, Masked, Callout } from "@/components/erp/ui"
-import { DataTable, opts, type Column } from "@/components/erp/data-table"
 import { useRun } from "@/components/erp/actions"
 import { Button } from "@/components/ui/button"
-import { EmployeeDialog } from "@/components/erp/register-dialogs"
-import { useZodForm, ZForm, ZInput, ZSubmit } from "@/components/erp/rhf"
-import { reason, z } from "@/lib/validation"
-import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog"
 import { Table, TableBody, TableCell, TableFooter, TableHead, TableHeader, TableRow } from "@/components/ui/table"
 
 export function HrView() {
   return (
     <Guard cap={["hr.view", "finance.vendor_bill.approve"]} module="M8">
-      <Suspense>
-        <Hr />
-      </Suspense>
+      <Hr />
     </Guard>
   )
 }
@@ -42,31 +35,12 @@ function Hr() {
   const { can, actsAs, ownWork } = useSession()
   const seesSalary = can("hr.salary.view")
   const approver = actsAs("finance_controller", "management")
-  const [term, setTerm] = useState<Employee | null>(null)
-  const [adding, setAdding] = useState(useSearchParams().get("new") === "driver")
   const [period, setPeriod] = useState<string | null>(null)
   const emps = db.employees
   const runs = useMemo(() => [...db.payroll_runs].sort((a, b) => b.period.localeCompare(a.period)), [db.payroll_runs])
   const current = runs.find((r) => r.period === period) ?? runs[0]
   const active = emps.filter((e) => e.status === "ACTIVE")
-  const today = nowISO().slice(0, 10)
 
-  const columns: Column<Employee>[] = [
-    { key: "no", header: "Employee", cell: (r) => <><span className="font-medium">{r.name}</span><Mono className="block text-[11px] text-muted-foreground">{r.emp_no}</Mono></>, value: (r) => r.name },
-    { key: "des", header: "Designation", cell: (r) => <><span className="block max-w-48 truncate">{r.designation}</span><span className="text-[11px] text-muted-foreground">{r.department} · {ix.branch.get(r.branch_id)?.code}</span></>, value: (r) => r.designation },
-    { key: "type", header: "Type", cell: (r) => labelize(r.type), value: (r) => r.type },
-    { key: "att", header: "Attendance (Nov)", cell: (r) => <span className="text-xs tabular">{r.attendance.present} P · {r.attendance.leave} L · <span className={r.attendance.absent ? "text-red-700" : ""}>{r.attendance.absent} A</span></span>, value: (r) => r.attendance.present },
-    { key: "lic", header: "Driving licence", cell: (r) => (r.type !== "DRIVER" ? <span className="text-muted-foreground">—</span> : <span className={`text-xs ${r.licence_expiry && r.licence_expiry < today ? "font-medium text-red-700" : ""}`}>{r.licence_no} · {fmtDate(r.licence_expiry)}</span>), value: (r) => r.licence_expiry },
-    { key: "sal", header: "Gross salary", align: "right", cell: (r) => <Sal v={r.gross_salary_bdt} show={seesSalary} />, value: (r) => (seesSalary ? r.gross_salary_bdt : null), noExport: !seesSalary },
-    { key: "bio", header: "Biometric", cell: (r) => (r.biometric_purge_at ? <span className="text-xs text-muted-foreground">Purged {fmtDate(r.biometric_purge_at)}</span> : r.biometric_enrolled ? <FingerprintIcon className="size-4 text-emerald-600" aria-label="Enrolled" /> : "—"), value: (r) => (r.biometric_purge_at ? "PURGED" : r.biometric_enrolled ? "ENROLLED" : "NONE") },
-    { key: "st", header: "Status", cell: (r) => <StatusBadge value={r.status} />, value: (r) => r.status },
-    {
-      key: "act",
-      header: "",
-      noExport: true,
-      cell: (r) => (r.status === "ACTIVE" && can("hr.manage") ? <Button size="xs" variant="ghost" onClick={(e) => { e.stopPropagation(); setTerm(r) }}><UserXIcon /> Terminate</Button> : null),
-    },
-  ]
 
   const bankFile = (pr: PayrollRun) => {
     const lines = pr.lines.map((l) => { const e = ix.employee.get(l.employee_id); return [e?.emp_no, e?.name, e?.bank_account, l.net.toFixed(2)].map((v) => `"${v ?? ""}"`).join(",") })
@@ -84,7 +58,12 @@ function Hr() {
         eyebrow="M8 · Management"
         steps="Step 33"
         title="HR & payroll"
-        actions={<Can cap="hr.manage"><Button onClick={() => setAdding(true)}><PlusIcon /> Add employee / driver</Button></Can>}
+        actions={
+          <div className="flex flex-wrap gap-2">
+            <Button variant="outline" nativeButton={false} render={<Link href="/hr/employees" />}><UsersIcon /> Employees</Button>
+            <Button variant="outline" nativeButton={false} render={<Link href="/hr/drivers" />}><SteeringWheelIcon /> Drivers</Button>
+          </div>
+        }
         description="Staff, driver and warehouse labour records with attendance and leave; monthly payroll that ingests approved trip allowances and incentives, withholds TDS and produces the bank disbursement file. Individual salaries are visible only with hr.salary.view, and terminating an employee purges their biometric template (FR-MIS-003, PDPA 2026)."
       />
       <div className="mb-4 grid grid-cols-2 gap-3 md:grid-cols-4">
@@ -159,53 +138,6 @@ function Hr() {
           </Section>
         )}
       </div>
-      <Can cap="hr.view">
-        <h2 className="mt-6 mb-2 text-sm font-semibold">Employees</h2>
-        <DataTable
-          rows={emps}
-          columns={columns}
-          rowKey={(r) => r.id}
-          search={(r) => `${r.name} ${r.emp_no} ${r.designation}`}
-          filters={[
-            { key: "t", label: "Type", options: opts(emps.map((e) => e.type), labelize), get: (r) => r.type },
-            { key: "s", label: "Status", options: opts(emps.map((e) => e.status), labelize), get: (r) => r.status },
-            { key: "b", label: "Branch", options: opts(emps.map((e) => e.branch_id), (v) => ix.branch.get(v)?.name ?? v), get: (r) => r.branch_id },
-          ]}
-          exportName="employees"
-        />
-      </Can>
-      <TerminateDialog e={term} onClose={() => setTerm(null)} />
-      <EmployeeDialog open={adding} onOpenChange={setAdding} />
-    </>
-  )
-}
-
-const terminateSchema = z.object({ reason: reason(10) })
-
-function TerminateDialog({ e, onClose }: { e: Employee | null; onClose: () => void }) {
-  return (
-    <Dialog open={!!e} onOpenChange={(o) => !o && onClose()}>
-      <DialogContent>{e && <TerminateForm key={e.id} e={e} onClose={onClose} />}</DialogContent>
-    </Dialog>
-  )
-}
-
-function TerminateForm({ e, onClose }: { e: Employee; onClose: () => void }) {
-  const run = useRun()
-  const form = useZodForm(terminateSchema, { reason: "" })
-  return (
-    <>
-      <DialogHeader>
-        <DialogTitle>Terminate {e.name}</DialogTitle>
-        <DialogDescription>Their login is disabled and, under PDPA 2026, the biometric template is deleted. The deletion is logged in the audit trail. This can’t be undone.</DialogDescription>
-      </DialogHeader>
-      <ZForm form={form} className="grid gap-4" onSubmit={async (v) => { if (await run((p) => terminateEmployee(e.id, v.reason, p), "Employee terminated · biometric template purged")) onClose() }}>
-        <ZInput name="reason" label="Reason" placeholder="e.g. Resignation accepted, last day 30 Nov" autoFocus />
-        <DialogFooter>
-          <Button type="button" variant="outline" onClick={onClose}>Cancel</Button>
-          <ZSubmit variant="destructive">Terminate &amp; purge</ZSubmit>
-        </DialogFooter>
-      </ZForm>
     </>
   )
 }
