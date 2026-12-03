@@ -2,11 +2,11 @@
 
 import Link from "next/link"
 import { useState } from "react"
-import { ArrowLeftIcon, CheckIcon, PlusIcon } from "lucide-react"
+import { ArrowLeftIcon, CheckIcon, PlusIcon, PencilIcon } from "lucide-react"
 import { useDB } from "@/lib/store"
 import { useIndex, useScopedJobIds } from "@/lib/lookups"
 import { jobMargin } from "@/lib/kpi"
-import { BUCKET_LABEL, isOverrun, recordActualCost, TOLERANCE } from "@/lib/finance"
+import { BUCKET_LABEL, correctActualCost, isOverrun, recordActualCost, TOLERANCE } from "@/lib/finance"
 import { approveOverrun } from "@/lib/workflow"
 import { labelize, pct } from "@/lib/format"
 import type { JobCostLine } from "@/lib/types"
@@ -16,7 +16,7 @@ import { WithParams } from "@/components/erp/params"
 import { useRun } from "@/components/erp/actions"
 import { Button } from "@/components/ui/button"
 import { useZodForm, ZForm, ZInput, ZSubmit } from "@/components/erp/rhf"
-import { positive, text, z } from "@/lib/validation"
+import { money, positive, text, z } from "@/lib/validation"
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog"
 import { Table, TableBody, TableCell, TableFooter, TableHead, TableHeader, TableRow } from "@/components/ui/table"
 
@@ -35,6 +35,7 @@ function Detail({ id }: { id: string }) {
   const run = useRun()
   const { margin, can } = useSession()
   const [accrue, setAccrue] = useState<JobCostLine | null>(null)
+  const [correct, setCorrect] = useState<JobCostLine | null>(null)
   const job = db.jobs.find((j) => j.id === id)
   const jc = db.job_costs.find((c) => c.job_id === id)
   if (!job || !ids.has(id) || !jc) return <EmptyState title="Job not found">It doesn’t exist or is outside your branch scope.</EmptyState>
@@ -106,6 +107,11 @@ function Detail({ id }: { id: string }) {
                       {!locked && (can("finance.vendor_bill.prepare") || can("finance.invoice.create")) && (
                         <Button size="xs" variant="outline" onClick={() => setAccrue(l)}>
                           <PlusIcon /> Accrue
+                        </Button>
+                      )}
+                      {!locked && l.actual_bdt > 0 && (can("finance.vendor_bill.prepare") || can("finance.invoice.create")) && (
+                        <Button size="xs" variant="ghost" onClick={() => setCorrect(l)}>
+                          <PencilIcon /> Correct
                         </Button>
                       )}
                     </span>
@@ -186,6 +192,7 @@ function Detail({ id }: { id: string }) {
         </div>
       </div>
       <AccrueDialog jobId={job.id} line={accrue} onClose={() => setAccrue(null)} />
+      <CorrectDialog jobId={job.id} line={correct} onClose={() => setCorrect(null)} />
     </>
   )
 }
@@ -231,6 +238,56 @@ function AccrueForm({ jobId, line, onClose }: { jobId: string; line: JobCostLine
         <DialogFooter>
           <Button type="button" variant="outline" onClick={onClose}>Cancel</Button>
           <ZSubmit>Post accrual</ZSubmit>
+        </DialogFooter>
+      </ZForm>
+    </>
+  )
+}
+
+function CorrectDialog({ jobId, line, onClose }: { jobId: string; line: JobCostLine | null; onClose: () => void }) {
+  return (
+    <Dialog open={!!line} onOpenChange={(o) => !o && onClose()}>
+      <DialogContent>{line && <CorrectForm key={line.category} jobId={jobId} line={line} onClose={onClose} />}</DialogContent>
+    </Dialog>
+  )
+}
+
+/** Fix an amount accrued by mistake: enter what the actual should be; the change and reason go to the audit trail. */
+function CorrectForm({ jobId, line, onClose }: { jobId: string; line: JobCostLine; onClose: () => void }) {
+  const run = useRun()
+  const schema = z
+    .object({ actual: money("Correct actual"), reason: text("Reason", 10, 300) })
+    .refine((v) => Math.round(v.actual * 100) !== Math.round(line.actual_bdt * 100), { path: ["actual"], message: "That’s the current amount — enter the corrected figure" })
+  const form = useZodForm(schema, { actual: line.actual_bdt, reason: "" }, "onChange")
+  const v = form.watch("actual")
+  const diff = Number.isFinite(v) ? v - line.actual_bdt : 0
+  const flag = Number.isFinite(v) && isOverrun(line.category, line.estimated_bdt, v) && line.status !== "APPROVED"
+  return (
+    <>
+      <DialogHeader>
+        <DialogTitle>Correct actual cost — {BUCKET_LABEL[line.category] ?? labelize(line.category)}</DialogTitle>
+        <DialogDescription>Use this when an amount was accrued by mistake. Enter what the actual should be. The old and new amounts and your reason are kept in the audit trail.</DialogDescription>
+      </DialogHeader>
+      <ZForm
+        form={form}
+        className="grid gap-3"
+        onSubmit={async (x) => {
+          if (await run((p) => {
+            const r = correctActualCost(jobId, line.category, x.actual, x.reason, p)
+            return r && r.status === 202 ? null : r
+          }, "Actual cost corrected")) onClose()
+        }}
+      >
+        <div className="grid grid-cols-2 gap-3 text-sm">
+          <div><span className="text-xs text-muted-foreground">Estimate</span><div className="tabular">৳{line.estimated_bdt.toLocaleString("en-IN")}</div></div>
+          <div><span className="text-xs text-muted-foreground">Current actual</span><div className="tabular">৳{line.actual_bdt.toLocaleString("en-IN")}</div></div>
+        </div>
+        <ZInput name="actual" label="Correct actual (BDT)" type="number" min={0} step="any" inputMode="decimal" inputClassName="tabular" autoFocus hint={diff ? `${diff < 0 ? "Reduces" : "Adds"} ৳${Math.abs(diff).toLocaleString("en-IN")}` : undefined} />
+        <ZInput name="reason" label="Reason" placeholder="e.g. Freight accrued twice for bill BOL-LC-4557" />
+        {flag && <Callout tone="warning" title="Still above tolerance">The line will stay in Overrun and needs approval.</Callout>}
+        <DialogFooter>
+          <Button type="button" variant="outline" onClick={onClose}>Cancel</Button>
+          <ZSubmit>Save correction</ZSubmit>
         </DialogFooter>
       </ZForm>
     </>

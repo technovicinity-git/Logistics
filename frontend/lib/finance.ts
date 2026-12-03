@@ -48,6 +48,28 @@ export function recordActualCost(jobId: string, category: string, amount: number
   return over && line.status !== "APPROVED" ? ({ status: 202, title: "Overrun flagged", detail: "Line exceeds tolerance and needs overrun approval (Approvals inbox or the job’s cost sheet) before vendors are paid.", code: "OVERRUN_PENDING" } as Problem) : null
 }
 
+/** Correct a bucket's actual cost (e.g. an amount accrued by mistake). Audited with before/after and the reason. */
+export function correctActualCost(jobId: string, category: string, newActual: number, reason: string, p: EffectivePermissions) {
+  const err = needCap(p, "finance.vendor_bill.prepare", "finance.invoice.create")
+  if (err) return err
+  if (!(newActual >= 0)) return problem(422, "Amount required", "The corrected actual can’t be negative.", "VALIDATION")
+  if (reason.trim().length < 10) return problem(422, "Reason required", "Explain the correction (at least 10 characters).", "VALIDATION")
+  const db = getDB()
+  const job = db.jobs.find((j) => j.id === jobId)!
+  if (job.status === "CLOSED") return problem(409, "Job is closed", "Closed jobs are financially locked.", "JOB_LOCKED")
+  const line = db.job_costs.find((c) => c.job_id === jobId)!.lines.find((l) => l.category === category)!
+  const actual = r2(newActual)
+  if (actual === line.actual_bdt) return problem(422, "Nothing to change", "The corrected amount equals the current actual.", "VALIDATION")
+  const over = isOverrun(category, line.estimated_bdt, actual)
+  mutate((d) => {
+    const l = d.job_costs.find((c) => c.job_id === jobId)!.lines.find((x) => x.category === category)!
+    l.actual_bdt = actual
+    if (over && l.status !== "APPROVED") l.status = "OVERRUN_PENDING_APPROVAL"
+    if (!over && l.status === "OVERRUN_PENDING_APPROVAL") l.status = "OK"
+  }, { actor_id: p.user.id, action: "FINANCE.COST.CORRECT", entity: "finance.job_cost_sheets", entity_ref: `${job.job_no}:${category}`, before: { actual: line.actual_bdt }, after: { actual, reason } })
+  return over && line.status !== "APPROVED" ? ({ status: 202, title: "Overrun flagged", detail: "The corrected amount is still above tolerance and needs overrun approval.", code: "OVERRUN_PENDING" } as Problem) : null
+}
+
 const SERVICE_LABEL: Record<string, string> = {
   "S015.10": "Freight forwarding service",
   "S015.20": "C&F agency commission",
