@@ -35,7 +35,7 @@ const MAX_KB = 25 * 1024
 
 /** FR-JOB-004: upload with type/size validation, SHA-256 fingerprint and malware scan before the file is accepted. */
 export function uploadDocument(docId: string, fileName: string, sizeKb: number, p: EffectivePermissions) {
-  const err = needCap(p, "jobs.document.upload")
+  const err = ["jobs.document.upload", "portal.docs.upload", "portal.origin_docs.upload"].some((c) => p.capabilities.includes(c)) ? null : needCap(p, "jobs.document.upload")
   if (err) return err
   if (!/\.(pdf|jpe?g|png|tiff?)$/i.test(fileName)) return problem(415, "Unsupported file type", "Accepted: PDF, JPG, PNG, TIFF.", "VALIDATION")
   if (sizeKb > MAX_KB) return problem(413, "File too large", "Maximum 25 MB per document.", "VALIDATION")

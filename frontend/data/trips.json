@@ -199,21 +199,21 @@
       {
         "at": "2026-12-01T23:12:00.000Z",
         "type": "UNPLANNED_STOP",
-        "text": "Stopped 42 min at Sitakunda bypass (threshold 30 min)"
+        "text": "Stopped 42 min at Navaron bazar (threshold 30 min)"
       }
     ],
     "checkins": [
       {
         "at": "2026-12-01T21:18:00.000Z",
         "location": "Departed origin",
-        "lat": 22.31,
-        "lng": 91.8
+        "lat": 23.04,
+        "lng": 88.89
       },
       {
         "at": "2026-12-02T00:48:00.000Z",
-        "location": "Mid-route check-in (Feni)",
-        "lat": 23.01,
-        "lng": 91.39
+        "location": "Mid-route check-in (Jhikargacha)",
+        "lat": 23.1,
+        "lng": 89.1
       }
     ],
     "delivered_at": null
@@ -247,8 +247,8 @@
       {
         "at": "2026-12-01T22:30:00.000Z",
         "location": "Departed origin",
-        "lat": 22.31,
-        "lng": 91.8
+        "lat": 23.04,
+        "lng": 88.89
       }
     ],
     "delivered_at": null
@@ -282,8 +282,8 @@
       {
         "at": "2026-12-01T23:42:00.000Z",
         "location": "Departed origin",
-        "lat": 22.31,
-        "lng": 91.8
+        "lat": 23.04,
+        "lng": 88.89
       }
     ],
     "delivered_at": null
@@ -659,14 +659,14 @@
       {
         "at": "2026-09-10T16:30:00.000Z",
         "location": "Departed origin",
-        "lat": 22.31,
-        "lng": 91.8
+        "lat": 23.04,
+        "lng": 88.89
       },
       {
         "at": "2026-09-10T20:00:00.000Z",
-        "location": "Mid-route check-in (Feni)",
-        "lat": 23.01,
-        "lng": 91.39
+        "location": "Mid-route check-in (Jhikargacha)",
+        "lat": 23.1,
+        "lng": 89.1
       }
     ],
     "delivered_at": "2026-09-11T01:00:00.000Z"
@@ -700,14 +700,14 @@
       {
         "at": "2026-09-10T16:30:00.000Z",
         "location": "Departed origin",
-        "lat": 22.31,
-        "lng": 91.8
+        "lat": 23.04,
+        "lng": 88.89
       },
       {
         "at": "2026-09-10T20:00:00.000Z",
-        "location": "Mid-route check-in (Feni)",
-        "lat": 23.01,
-        "lng": 91.39
+        "location": "Mid-route check-in (Jhikargacha)",
+        "lat": 23.1,
+        "lng": 89.1
       }
     ],
     "delivered_at": "2026-09-11T01:00:00.000Z"

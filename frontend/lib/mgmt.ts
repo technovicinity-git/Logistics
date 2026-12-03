@@ -178,3 +178,19 @@ export function closeCapa(feedbackId: string, p: EffectivePermissions) {
   }, { actor_id: p.user.id, action: "FEEDBACK.CAPA.CLOSE", entity: "crm.feedback", entity_ref: feedbackId.slice(0, 8) })
   return null
 }
+
+/** Portal: customer answers the post-delivery survey (FR-MIS-005). Low scores need a root cause. */
+export function submitFeedback(input: { jobId: string; csat: number; nps: number; rootCause: string | null; comment: string }, p: EffectivePermissions) {
+  const err = needCap(p, "portal.feedback.submit", "feedback.manage")
+  if (err) return err
+  const db = getDB()
+  const job = db.jobs.find((j) => j.id === input.jobId)!
+  if (p.user.party_id && job.customer_id !== p.user.party_id) return problem(404, "Not found", "", "BOLA_DENIED")
+  if (db.feedback.some((f) => f.job_id === input.jobId)) return problem(409, "Already submitted", "Thank you — feedback for this shipment is on file.", "IDEMPOTENCY_CONFLICT")
+  if (input.csat < 1 || input.csat > 5) return problem(422, "Rate 1–5 stars", "", "VALIDATION")
+  if (input.csat <= 2 && !input.rootCause) return problem(422, "Tell us what went wrong", "Pick the main reason so we can fix it.", "VALIDATION")
+  mutate((d) => {
+    d.feedback.unshift({ id: newId(), job_id: input.jobId, customer_id: job.customer_id, csat: input.csat, nps: input.nps, root_cause: input.rootCause, comment: input.comment.trim(), submitted_at: nowISO(), channel: "PORTAL", capa: null })
+  }, { actor_id: p.user.id, action: "PORTAL.FEEDBACK.SUBMIT", entity: "crm.feedback", entity_ref: job.job_no, after: { csat: input.csat, nps: input.nps } })
+  return null
+}

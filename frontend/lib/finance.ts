@@ -321,3 +321,32 @@ export const balanced = (j: Journal) => Math.abs(j.lines.reduce((s, l) => s + l.
 
 /** Small amount → Bangla numerals for the Mushak print (digits only). */
 export const bn = (s: string) => s.replace(/[0-9]/g, (d) => "০১২৩৪৫৬৭৮৯"[Number(d)])
+
+/** Hired-transport vendor submits a trip bill through the portal; it enters AP as RECEIVED for 3-way match. */
+export function submitVendorBill(input: { tripIds: string[]; vendorRef: string; amount: number }, p: EffectivePermissions) {
+  const err = needCap(p, "portal.trip_bill.submit")
+  if (err) return err
+  if (!input.tripIds.length || !(input.amount > 0) || !input.vendorRef.trim()) return problem(422, "Trips, reference and amount required", "", "VALIDATION")
+  const db = getDB()
+  const trips = db.trips.filter((t) => input.tripIds.includes(t.id))
+  const n = Math.max(0, ...db.vendor_bills.map((b) => Number(b.bill_no.split("-").pop())))
+  const no = `VB-2026-${String(n + 1).padStart(4, "0")}`
+  const tds = r2(input.amount * 0.05)
+  const vds = r2(input.amount * 0.1)
+  mutate((d) => {
+    d.vendor_bills.unshift({ id: newId(), bill_no: no, vendor_id: p.user.party_id!, vendor_ref: input.vendorRef.trim(), job_id: trips[0].job_ids[0], trip_ids: input.tripIds, description: "Trip hire charges (portal)", amount_bdt: input.amount, tds_bdt: tds, vds_bdt: vds, net_payable_bdt: r2(input.amount - tds - vds), match: { rate_card: true, execution: trips.every((t) => t.status === "DELIVERED"), bill: true }, status: "RECEIVED", prepared_by: p.user.id, prepared_at: nowISO(), approved_by: null, voucher_no: null, received_at: nowISO() })
+  }, { actor_id: p.user.id, action: "PORTAL.VENDOR_BILL.SUBMIT", entity: "finance.vendor_bills", entity_ref: no, after: { amount: input.amount } })
+  return null
+}
+
+/** Overseas agent posts a pre-alert (ETD, vessel, docs couriered) onto the shipment timeline. */
+export function postPreAlert(jobId: string, text: string, p: EffectivePermissions) {
+  const err = needCap(p, "portal.prealert")
+  if (err) return err
+  if (text.trim().length < 5) return problem(422, "Message required", "", "VALIDATION")
+  const job = getDB().jobs.find((j) => j.id === jobId)!
+  mutate((d) => {
+    d.tracking_events.unshift({ id: newId(), job_id: jobId, container_no: null, event_type: "SHIPMENT", code: "PREALERT", description: `Agent pre-alert: ${text.trim()}`, location: job.origin, event_time: nowISO(), source: "MANUAL" })
+  }, { actor_id: p.user.id, action: "PORTAL.PREALERT", entity: "freight.tracking_events", entity_ref: job.job_no })
+  return null
+}

@@ -38,12 +38,11 @@ function Receivables() {
   const db = useDB()
   const ix = useIndex()
   const ids = useScopedJobIds()
-  const run = useRun()
   const { can } = useSession()
   const [open, setOpen] = useState<string | null>(null)
   const invs = useMemo(() => db.invoices.filter((i) => ids.has(i.job_id) && i.status === "FINALIZED"), [db.invoices, ids])
   const openInvs = invs.filter((i) => outstanding(i) > 0.5)
-  const custIds = new Set(invs.map((i) => i.customer_id))
+  const custIds = useMemo(() => new Set(invs.map((i) => i.customer_id)), [invs])
   const receipts = useMemo(() => db.money_receipts.filter((m) => custIds.has(m.customer_id)), [db.money_receipts, custIds])
   const ageing = [...custIds].map((c) => {
     const mine = openInvs.filter((i) => i.customer_id === c)

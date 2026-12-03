@@ -53,7 +53,7 @@ export function FieldShell({ children }: { children: ReactNode }) {
           {!offline && <button type="button" onClick={sync} className="inline-flex items-center gap-1 font-medium underline"><RefreshCwIcon className="size-3.5" /> Sync now</button>}
         </div>
       )}
-      <main className="flex-1 p-4 pb-24">{loading ? <Skeleton className="h-48 w-full" /> : children}</main>
+      <main className="flex-1 p-4 pb-24">{loading && <Skeleton className="h-48 w-full" />}<div hidden={loading}>{children}</div></main>
       <Suspense fallback={null}>
         <BottomNav tabs={tabs} />
       </Suspense>

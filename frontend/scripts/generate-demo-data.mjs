@@ -449,7 +449,7 @@ const jobs = [], containers = [], inquiries = [], costSheets = [], quotations = 
 const bookings = [], events = [], arrivals = [], declarations = [], dutyPayments = [], gatePasses = [], trips = [], expenses = [], pods = [], emptyReturns = [];
 const jobCosts = [], invoices = [], receipts = [], vendorBills = [], claims = [], feedback = [], creditNotes = [];
 
-let jobSeq = 400, inqSeq = 300, qtSeq = 210, gdSeq = 0, dpSeq = 400, gpSeq = 0, trpSeq = 100, invSeq = 80, mrSeq = 50, vbSeq = 60, clmSeq = 10;
+let jobSeq = 400, inqSeq = 300, qtSeq = 210, dpSeq = 400, gpSeq = 0, trpSeq = 100, invSeq = 80, mrSeq = 50, vbSeq = 60, clmSeq = 10;
 const mushakSeq = { DHK: 140, CTG: 212, BNP: 37 };
 const staff = { ops: U.operations.id, docs: U.doc_compliance.id, cnf: U.cnf_agent.id, transport: U.transport_mgr.id, accounts: U.accounts.id, sales: U.sales_cs.id };
 
@@ -665,7 +665,6 @@ jobSeeds.forEach(([direction, mode, branchCode, custKey, hs, origin, dest, stage
     arrivals.push({ id: uuid(), job_id: jobId, received_at: null, igm_no: null, igm_line: null, igm_packages: null, bl_packages: inquiries.at(-1).packages, consignee_bin_match: null, igm_amendment_needed: false, do_checklist: [], prearrival_fund: { duty_est_bdt: est.total, do_charges_bdt: nCont * 13800, terminal_charges_bdt: nCont * 16500, total_bdt: r2(est.total + nCont * 30300), status: "NOT_REQUESTED", requested_at: null } });
   }
   if (reached(job, "GD_FILED") || (direction === "EXPORT" && reached(job, "GD_FILED"))) {
-    gdSeq++;
     const port = ports.find((p) => p.code === job.port_code);
     const dd = direction === "IMPORT" ? duty({ fob, freight: freightUsd, insurance: insUsd || r2(fob * 0.01), fx: FX, rates: { ...tariff, at: atFor(importerClass) } }) : null;
     const lodged = direction === "IMPORT" ? at((x.landing ?? -3) + 1.2) : at((x.etd ?? 0) - 3);
@@ -727,8 +726,8 @@ jobSeeds.forEach(([direction, mode, branchCode, custKey, hs, origin, dest, stage
         load_type: "FTL", scheduled_start: at(startDay), scheduled_end: at(startDay, durH), agreed_eta: at(startDay, durH + 2), status: delivered ? "DELIVERED" : i === 0 ? "IN_TRANSIT" : "DISPATCHED",
         challan_no: `CH-${year}-${pad(trpSeq + 2000)}`, gate_pass_no: gatePasses.at(-1)?.job_id === jobId ? gatePasses.at(-1).gp_no : null, seal_no: jobContainers[i]?.seal_no ?? null,
         packages: Math.round(inquiries.at(-1).packages / legs), gross_kg: Math.round(gross / legs), driver_advance_bdt: 6000, advance_settled: delivered && stage !== "DELIVERED",
-        alerts: !delivered && i === 0 ? [{ at: at(-0.2), type: "UNPLANNED_STOP", text: "Stopped 42 min at Sitakunda bypass (threshold 30 min)" }] : [],
-        checkins: [{ at: at(startDay, 0.5), location: "Departed origin", lat: 22.31, lng: 91.8 }, ...(delivered || i === 0 ? [{ at: at(startDay, durH / 2), location: "Mid-route check-in (Feni)", lat: 23.01, lng: 91.39 }] : [])],
+        alerts: !delivered && i === 0 ? [{ at: at(-0.2), type: "UNPLANNED_STOP", text: `Stopped 42 min at ${branchCode === "BNP" ? "Navaron bazar" : "Sitakunda bypass"} (threshold 30 min)` }] : [],
+        checkins: [{ at: at(startDay, 0.5), location: "Departed origin", ...(branchCode === "BNP" ? { lat: 23.04, lng: 88.89 } : { lat: 22.31, lng: 91.8 }) }, ...(delivered || i === 0 ? [{ at: at(startDay, durH / 2), ...(branchCode === "BNP" ? { location: "Mid-route check-in (Jhikargacha)", lat: 23.1, lng: 89.1 } : { location: "Mid-route check-in (Feni)", lat: 23.01, lng: 91.39 }) }] : [])],
         delivered_at: delivered ? at(startDay, durH + (x.podDamage ? 3 : 1)) : null,
       });
       if (delivered || i === 0) {
