@@ -211,6 +211,7 @@ export function MilestoneForm({ job }: { job: Job }) {
         <ZSelect name="container_no" label="Container (optional)" placeholder="Whole shipment" options={containers.map((c) => ({ value: c.container_no, label: c.container_no }))} />
       ) : <span />}
       <ZInput name="new_eta" label={code === "DELAY" ? "Revised ETA" : "Revised ETA (optional)"} type="datetime-local" hint="Updates the job and the customer portal" />
+      <br />
       <div className="flex items-end sm:col-span-2 lg:col-span-2">
         <Can cap="freight.booking.manage">
           <ZSubmit size="sm"><PlusIcon /> Add milestone</ZSubmit>
