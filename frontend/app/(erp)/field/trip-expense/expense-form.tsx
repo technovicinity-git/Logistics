@@ -9,7 +9,7 @@ import { fmtDateTime, labelize } from "@/lib/format"
 import { EmptyState, Money, PageHeader, StatusBadge } from "@/components/erp/ui"
 import { OfflineToggle, SyncBanner } from "@/components/erp/offline-controls"
 import { useRun } from "@/components/erp/actions"
-import { useZodForm, ZForm, ZInput, ZSelect, ZSubmit } from "@/components/erp/rhf"
+import { RequiredMark, useZodForm, ZForm, ZInput, ZSelect, ZSubmit } from "@/components/erp/rhf"
 import { optText, positive, z } from "@/lib/validation"
 import { Controller } from "react-hook-form"
 import { Button } from "@/components/ui/button"
@@ -62,7 +62,7 @@ export function ExpenseForm() {
             name="category"
             render={({ field }) => (
               <div className="grid gap-1.5" role="radiogroup" aria-label="Category">
-                <span className="text-xs font-medium">Category</span>
+                <span className="text-xs font-medium">Category<RequiredMark /></span>
                 <div className="grid grid-cols-4 gap-1.5">
                   {EXPENSE_CATEGORIES.map((c) => <Button key={c} type="button" role="radio" aria-checked={field.value === c} variant={field.value === c ? "default" : "outline"} onClick={() => field.onChange(c)}>{labelize(c)}</Button>)}
                 </div>
@@ -75,7 +75,7 @@ export function ExpenseForm() {
             name="photo"
             render={({ field, fieldState }) => (
               <div className="grid gap-1.5">
-                <span className="text-xs font-medium">{cat === "MISC" ? "Voucher photo (optional for misc.)" : "Voucher photo (required)"}</span>
+                <span className="text-xs font-medium">{cat === "MISC" ? "Voucher photo (optional for misc.)" : <>Voucher photo<RequiredMark /></>}</span>
                 <label className={`flex h-10 cursor-pointer items-center justify-center gap-2 rounded-lg border border-dashed text-sm ${fieldState.error ? "border-destructive" : ""}`}>
                   <CameraIcon className="size-4" /> {field.value ? "Voucher attached ✓" : "Photograph the receipt"}
                   <input type="file" accept="image/*" capture="environment" className="sr-only" onChange={(e) => field.onChange(!!e.target.files?.length)} />

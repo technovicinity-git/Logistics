@@ -15,13 +15,6 @@ import { Section } from "../ui"
 
 const CONTAINER_TYPES = ["20GP", "40GP", "40HC", "40RF"]
 
-/** ISO time → value for <input type="datetime-local"> (local time). */
-const toLocalInput = (iso: string) => {
-  const d = new Date(iso)
-  const p = (n: number) => String(n).padStart(2, "0")
-  return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}T${p(d.getHours())}:${p(d.getMinutes())}`
-}
-const hoursAgo = (h: number) => toLocalInput(new Date(new Date(nowISO()).getTime() - h * 3600e3).toISOString())
 const notFuture = (v: string) => new Date(v).getTime() <= new Date(nowISO()).getTime() + 60e3
 
 /** Which step form to show for the job's current stage (null when none applies). */
@@ -101,11 +94,8 @@ const departureSchema = (air: boolean) =>
 
 function DepartureForm({ job }: { job: Job }) {
   const run = useRun()
-  const db = useDB()
   const air = job.mode === "AIR"
-  const b = db.bookings.find((x) => x.job_id === job.id)
-  const etd = b?.etd && b.etd <= nowISO() ? toLocalInput(b.etd) : hoursAgo(1)
-  const form = useZodForm(departureSchema(air), { master_no: "", house_no: "", departed_at: etd })
+  const form = useZodForm(departureSchema(air), { master_no: "", house_no: "", departed_at: "" })
   return (
     <Section title={air ? "Flight departed · AWB" : "Vessel sailed · B/L"} description={`Step 9 · record the actual departure and the ${air ? "air waybill" : "bill of lading"} numbers. Pre-arrival funds can be requested next.`}>
       <ZForm form={form} className="grid gap-3 sm:grid-cols-3" onSubmit={(v) => run((p) => confirmDeparture(job.id, v, p), "Departure confirmed · job is In transit")}>
@@ -134,15 +124,15 @@ function ArrivalForm({ job }: { job: Job }) {
       igm_packages: count("Packages on IGM", 1, 10_000_000),
     })
     .refine((v) => !job.etd || new Date(v.arrived_at).toISOString() > job.etd, { path: ["arrived_at"], message: "Arrival must be after departure" })
-  const form = useZodForm(schema, { arrived_at: toLocalInput(nowISO()), igm_no: "", igm_line: Number.NaN, igm_packages: job.packages })
+  const form = useZodForm(schema, { arrived_at: "", igm_no: "", igm_line: Number.NaN, igm_packages: Number.NaN })
   const pk = form.watch("igm_packages")
   return (
     <Section title={job.mode === "AIR" ? "Flight landed · IGM" : "Vessel berthed · IGM"} description="Step 10 · record the arrival and the import general manifest. This starts the 5-day GD clock and the free-time clocks.">
       <ZForm form={form} className="grid gap-3 sm:grid-cols-4" onSubmit={(v) => run((p) => recordArrival(job.id, v, p), "Arrival recorded · go to Customs to lodge the GD")}>
         <ZInput name="arrived_at" label="Actual arrival (ATA)" type="datetime-local" />
         <ZInput name="igm_no" label="IGM no." placeholder="IGM-2026-5125" inputClassName="font-mono uppercase" />
-        <ZInput name="igm_line" label="IGM line" type="number" min={1} inputClassName="tabular" />
-        <ZInput name="igm_packages" label="Packages on IGM" type="number" min={1} inputClassName="tabular" hint={`B/L says ${job.packages.toLocaleString("en-IN")}`} />
+        <ZInput name="igm_line" label="IGM line" type="number" min={1} inputClassName="tabular" placeholder="e.g. 12" />
+        <ZInput name="igm_packages" label="Packages on IGM" type="number" min={1} inputClassName="tabular" placeholder={`e.g. ${job.packages}`} hint={`B/L says ${job.packages.toLocaleString("en-IN")}`} />
         {Number.isFinite(pk) && pk !== job.packages && (
           <p className="text-xs text-amber-700 sm:col-span-4 dark:text-amber-400">IGM and B/L packages differ — the GD will be blocked until the shipping line amends the IGM.</p>
         )}
@@ -191,7 +181,7 @@ export function MilestoneForm({ job }: { job: Job }) {
       if (v.new_eta && !/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}/.test(v.new_eta)) ctx.addIssue({ code: "custom", path: ["new_eta"], message: "Pick the revised ETA" })
       if (v.new_eta && v.event_time && v.new_eta <= v.event_time) ctx.addIssue({ code: "custom", path: ["new_eta"], message: "Revised ETA must be after the event" })
     })
-  const form = useZodForm(schema, { code: "", description: "", location: booking?.pol ?? job.origin, event_time: toLocalInput(nowISO()), container_no: "", new_eta: "" })
+  const form = useZodForm(schema, { code: "", description: "", location: "", event_time: "", container_no: "", new_eta: "" })
   const code = form.watch("code")
   if (!booking) return null
   return (
@@ -201,7 +191,7 @@ export function MilestoneForm({ job }: { job: Job }) {
       onSubmit={async (v) => {
         const m = MILESTONES.find((x) => x.code === v.code)!
         if (await run((p) => addMilestone(job.id, { ...v, event_type: m.type }, p), v.new_eta ? "Milestone added · new ETA pushed to the customer portal" : "Milestone added"))
-          form.reset({ code: "", description: "", location: v.location, event_time: toLocalInput(nowISO()), container_no: "", new_eta: "" })
+          form.reset({ code: "", description: "", location: "", event_time: "", container_no: "", new_eta: "" })
       }}
     >
       <ZSelect
@@ -215,7 +205,7 @@ export function MilestoneForm({ job }: { job: Job }) {
         }}
       />
       <ZInput name="description" label="Description" placeholder="e.g. Departed Singapore — ETA revised +18h" className="lg:col-span-2" />
-      <ZInput name="location" label="Location (UN/LOCODE)" inputClassName="font-mono uppercase" />
+      <ZInput name="location" label="Location (UN/LOCODE)" inputClassName="font-mono uppercase" placeholder={`e.g. ${booking?.pol ?? job.origin}`} />
       <ZInput name="event_time" label="Event time" type="datetime-local" />
       {containers.length > 0 ? (
         <ZSelect name="container_no" label="Container (optional)" placeholder="Whole shipment" options={containers.map((c) => ({ value: c.container_no, label: c.container_no }))} />

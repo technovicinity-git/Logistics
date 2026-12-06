@@ -58,7 +58,7 @@ function VehicleForm({ onClose }: { onClose: () => void }) {
   const form = useZodForm(vehicleSchema, {
     reg_no: "", type: "TRUCK", ownership: "OWNED", vendor_id: "", capacity_ton: Number.NaN,
     brta_fitness_expiry: "", tax_token_expiry: "", route_permit_expiry: "", insurance_expiry: "",
-    linked_bin: companyBin, odometer_km: 0, next_service_km: 10_000, gps_device: "",
+    linked_bin: "", odometer_km: Number.NaN, next_service_km: Number.NaN, gps_device: "",
   })
   const ownership = form.watch("ownership")
   return (
@@ -81,16 +81,16 @@ function VehicleForm({ onClose }: { onClose: () => void }) {
         {ownership === "HIRED" ? (
           <ZSelect name="vendor_id" label="Truck vendor" placeholder="Choose…" options={vendors.map((x) => ({ value: x.id, label: x.name }))} />
         ) : (
-          <ZInput name="linked_bin" label="Linked BIN" hint="000123456-0101" inputClassName="font-mono" />
+          <ZInput name="linked_bin" label="Linked BIN" placeholder={companyBin || "000123456-0101"} inputClassName="font-mono" />
         )}
-        <ZInput name="capacity_ton" label="Capacity (tonnes)" type="number" min={0} step="any" inputClassName="tabular" />
+        <ZInput name="capacity_ton" label="Capacity (tonnes)" type="number" min={0} step="any" inputClassName="tabular" placeholder="e.g. 15" />
         <ZInput name="gps_device" label="GPS device ID (optional)" inputClassName="font-mono" />
         <ZInput name="brta_fitness_expiry" label="BRTA fitness valid until" type="date" />
         <ZInput name="tax_token_expiry" label="Tax token valid until" type="date" />
         <ZInput name="route_permit_expiry" label="Route permit valid until" type="date" />
         <ZInput name="insurance_expiry" label="Insurance valid until" type="date" />
-        <ZInput name="odometer_km" label="Odometer (km)" type="number" min={0} inputClassName="tabular" />
-        <ZInput name="next_service_km" label="Next service at (km)" type="number" min={0} inputClassName="tabular" />
+        <ZInput name="odometer_km" label="Odometer (km)" type="number" min={0} inputClassName="tabular" placeholder="e.g. 45000" />
+        <ZInput name="next_service_km" label="Next service at (km)" type="number" min={0} inputClassName="tabular" placeholder="e.g. 50000" />
         <DialogFooter className="sm:col-span-2">
           <Button type="button" variant="outline" onClick={onClose}>Cancel</Button>
           <ZSubmit>Add vehicle</ZSubmit>
@@ -154,7 +154,7 @@ function EmployeeForm({ types, employee, onClose }: { types: EmpType[]; employee
           email: linked?.email ?? "", role_id: linked?.role_id ?? defaultRoleFor(employee.type),
         }
       : {
-          type: defaultType, name: "", designation: defaultType === "DRIVER" ? "Driver — Truck" : "", department: defaultType === "DRIVER" ? "Transport" : "",
+          type: defaultType, name: "", designation: "", department: defaultType === "DRIVER" ? "Transport" : "",
           branch_id: reference.branches[0]?.id ?? "", join_date: "", gross_salary_bdt: Number.NaN, bank_account: "", licence_no: "", licence_expiry: "",
           email: "", role_id: defaultRoleFor(defaultType),
         },

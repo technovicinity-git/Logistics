@@ -208,7 +208,7 @@ function QuoteForm({ onClose }: { onClose: () => void }) {
   const { partyId } = usePortalAs()
   const party = db.parties.find((p) => p.id === partyId)
   const places = [...new Set([...reference.ports.map((p) => p.code), ...reference.locations.map((l) => l.locode)])]
-  const form = useZodForm(quoteSchema, { direction: "IMPORT", mode: "SEA_FCL", origin: "CNSHA", destination: "BDCGP", commodity: "", hs_code: "", packages: 100, gross_weight_kg: 5000, volume_cbm: 20, cargo_value_usd: 20000 })
+  const form = useZodForm(quoteSchema, { direction: "IMPORT", mode: "SEA_FCL", origin: "", destination: "", commodity: "", hs_code: "", packages: Number.NaN, gross_weight_kg: Number.NaN, volume_cbm: Number.NaN, cargo_value_usd: Number.NaN })
   const upper = (v: string) => v.toUpperCase()
   return (
     <ZForm
@@ -223,14 +223,14 @@ function QuoteForm({ onClose }: { onClose: () => void }) {
       <div className="grid grid-cols-2 gap-3">
         <ZSelect name="direction" label="Direction" options={[{ value: "IMPORT", label: "Import" }, { value: "EXPORT", label: "Export" }]} />
         <ZSelect name="mode" label="Mode" options={Object.entries(MODE_LABEL).map(([v, l]) => ({ value: v, label: l }))} />
-        <ZInput name="origin" label="From (UN/LOCODE)" list="portal-places" transform={upper} />
-        <ZInput name="destination" label="To (UN/LOCODE)" list="portal-places" transform={upper} />
+        <ZInput name="origin" label="From (UN/LOCODE)" list="portal-places" transform={upper} placeholder="e.g. CNSHA" />
+        <ZInput name="destination" label="To (UN/LOCODE)" list="portal-places" transform={upper} placeholder="e.g. BDCGP" />
         <ZInput name="commodity" label="Commodity" />
         <ZInput name="hs_code" label="HS code (if known)" inputMode="numeric" transform={(v) => v.replace(/\D/g, "").slice(0, 8)} />
-        <ZInput name="packages" label="Packages" type="number" min={1} />
-        <ZInput name="gross_weight_kg" label="Gross weight (kg)" type="number" min={0} />
-        <ZInput name="volume_cbm" label="Volume (CBM)" type="number" min={0} step="0.01" />
-        <ZInput name="cargo_value_usd" label="Cargo value (USD)" type="number" min={0} />
+        <ZInput name="packages" label="Packages" type="number" min={1} placeholder="e.g. 100" />
+        <ZInput name="gross_weight_kg" label="Gross weight (kg)" type="number" min={0} placeholder="e.g. 5000" />
+        <ZInput name="volume_cbm" label="Volume (CBM)" type="number" min={0} step="0.01" placeholder="e.g. 20" />
+        <ZInput name="cargo_value_usd" label="Cargo value (USD)" type="number" min={0} placeholder="e.g. 20000" />
       </div>
       <DialogFooter>
         <Button type="button" variant="outline" onClick={onClose}>Cancel</Button>

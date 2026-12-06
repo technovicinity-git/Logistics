@@ -9,7 +9,7 @@ import type { Pod } from "@/lib/types"
 import { EmptyState, Mono, PageHeader } from "@/components/erp/ui"
 import { OfflineToggle, SyncBanner } from "@/components/erp/offline-controls"
 import { useRun } from "@/components/erp/actions"
-import { useZodForm, ZForm, ZInput, ZSelect, ZSubmit, ZTextarea } from "@/components/erp/rhf"
+import { RequiredMark, useZodForm, ZForm, ZInput, ZSelect, ZSubmit, ZTextarea } from "@/components/erp/rhf"
 import { optText, text, z } from "@/lib/validation"
 import { Controller } from "react-hook-form"
 import { toast } from "@/components/ui/toast"
@@ -121,7 +121,7 @@ export function PodForm() {
           name="photo_count"
           render={({ field, fieldState }) => (
             <div className="grid gap-1.5">
-              <span className="text-xs font-medium">Photos of cargo</span>
+              <span className="text-xs font-medium">Photos of cargo<RequiredMark /></span>
               <label className={`flex h-10 cursor-pointer items-center justify-center gap-2 rounded-lg border border-dashed text-sm ${fieldState.error ? "border-destructive" : ""}`}>
                 <CameraIcon className="size-4" /> {field.value ? `${field.value} photo(s) attached` : "Take or attach photos"}
                 <input type="file" accept="image/*" capture="environment" multiple className="sr-only" onChange={(e) => field.onChange(e.target.files?.length ?? 0)} onBlur={field.onBlur} />
@@ -135,7 +135,7 @@ export function PodForm() {
           name="signed"
           render={({ field, fieldState }) => (
             <div className="grid gap-1.5">
-              <span className="text-xs font-medium">Consignee signature</span>
+              <span className="text-xs font-medium">Consignee signature<RequiredMark /></span>
               <SignaturePad onChange={(v) => field.onChange(v)} />
               {fieldState.error && <p role="alert" className="text-xs text-destructive">{fieldState.error.message}</p>}
             </div>

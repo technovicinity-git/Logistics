@@ -14,9 +14,17 @@ import { PageHeader, StatusBadge, Mono, Stat } from "@/components/erp/ui"
 import { DataTable, opts, type Column } from "@/components/erp/data-table"
 import { useRun } from "@/components/erp/actions"
 import { Button } from "@/components/ui/button"
-import { useZodForm, ZForm, ZInput, ZSelect, ZSubmit, ZSwitch } from "@/components/erp/rhf"
+import { useZodForm, ZForm, ZInput, ZSelect, ZSubmit, ZSwitch, ZCombobox } from "@/components/erp/rhf"
 import { count, hsCode, optText, pick, positive, text, z } from "@/lib/validation"
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog"
+
+const WEIGHT_UNITS = [
+  { value: "kg", label: "kg" },
+  { value: "g", label: "gram" },
+  { value: "lb", label: "pound" },
+]
+/** Weights are stored in kg; grams and pounds are converted on entry. */
+const toKg = (v: number, unit: string) => Math.round((unit === "g" ? v / 1000 : unit === "lb" ? v * 0.45359237 : v) * 100) / 100
 
 export function InquiriesView() {
   return (
@@ -107,7 +115,8 @@ const inquirySchema = z
     commodity: text("Commodity", 3, 120),
     hs_code: hsCode,
     packages: count("Packages", 1),
-    gross_weight_kg: positive("Gross weight"),
+    gross_weight: positive("Gross weight"),
+    weight_unit: z.enum(["kg", "g", "lb"]),
     volume_cbm: positive("Volume"),
     cargo_value_usd: positive("Cargo value"),
     container_type: z.enum(CONTAINER_TYPES),
@@ -151,17 +160,19 @@ function NewInquiryForm({ onClose }: { onClose: () => void }) {
     destination: "BDCGP",
     commodity: "",
     hs_code: "",
-    packages: 100,
-    gross_weight_kg: 5000,
-    volume_cbm: 20,
-    cargo_value_usd: 25000,
+    packages: Number.NaN,
+    gross_weight: Number.NaN,
+    weight_unit: "kg",
+    volume_cbm: Number.NaN,
+    cargo_value_usd: Number.NaN,
     container_type: "40HC",
-    container_count: 1,
+    container_count: Number.NaN,
     warehousing: false,
     bonded: false,
   })
-  const [customerId, direction, mode, gross, cbm] = form.watch(["customer_id", "direction", "mode", "gross_weight_kg", "volume_cbm"])
-  const ch = chargeable(mode as Mode, Number(gross) || 0, Number(cbm) || 0)
+  const [customerId, direction, mode, grossIn, unit, cbm] = form.watch(["customer_id", "direction", "mode", "gross_weight", "weight_unit", "volume_cbm"])
+  const gross = toKg(Number(grossIn) || 0, unit)
+  const ch = chargeable(mode as Mode, gross, Number(cbm) || 0)
   const ports = reference.ports.filter((p) => (mode === "AIR" ? p.type === "AIR" : mode === "LAND" ? p.type === "LAND" : p.type === "SEA" || p.type === "ICD"))
   const tariffs = db.hs_tariffs.filter((t, i, a) => a.findIndex((x) => x.hs_code === t.hs_code) === i)
 
@@ -182,8 +193,8 @@ function NewInquiryForm({ onClose }: { onClose: () => void }) {
           commodity: f.commodity,
           hs_code: f.hs_code,
           packages: f.packages,
-          gross_weight_kg: f.gross_weight_kg,
-          net_weight_kg: Math.round(f.gross_weight_kg * 0.93),
+          gross_weight_kg: toKg(f.gross_weight, f.weight_unit),
+          net_weight_kg: Math.round(toKg(f.gross_weight, f.weight_unit) * 0.93),
           volume_cbm: f.volume_cbm,
           containers: isFcl ? [{ type: f.container_type, count: f.container_count }] : [],
           warehousing: f.warehousing,
@@ -204,7 +215,7 @@ function NewInquiryForm({ onClose }: { onClose: () => void }) {
   return (
     <ZForm form={form} onSubmit={submit} className="grid gap-4">
       <div className="grid grid-cols-2 gap-3">
-        <ZSelect name="customer_id" label="Customer" options={[...customers.map((c) => ({ value: c.id, label: c.name })), { value: "", label: "— New lead (no KYC yet) —" }]} />
+        <ZCombobox name="customer_id" label="Customer" placeholder="Search customers…" emptyText="No customer matches. Clear the search to pick New lead." options={[{ value: "", label: "— New lead (no KYC yet) —" }, ...customers.map((c) => ({ value: c.id, label: c.name }))]} />
         {customerId ? (
           <ZSelect name="branch_id" label="Branch" options={branches.map((b) => ({ value: b.id, label: b.name }))} />
         ) : (
@@ -225,20 +236,31 @@ function NewInquiryForm({ onClose }: { onClose: () => void }) {
         <ZSelect name="origin" label={direction === "IMPORT" ? "Origin (foreign)" : "Destination (foreign)"} options={(direction === "IMPORT" ? ORIGINS : DESTS).map((c) => ({ value: c, label: `${placeName(ix, c)} (${c})` }))} />
         <ZSelect name="destination" label="Bangladesh port" options={ports.map((p) => ({ value: p.code, label: p.name }))} />
         <ZInput name="commodity" label="Commodity" placeholder="e.g. Cotton yarn" />
-        <ZInput name="hs_code" label="HS code (8-digit)" list="hs-list" inputMode="numeric" inputClassName="font-mono" transform={(v) => v.replace(/\D/g, "").slice(0, 8)} />
+        <ZInput name="hs_code" label="HS code (8-digit)" list="hs-list" placeholder="e.g. 52051100" inputMode="numeric" inputClassName="font-mono" transform={(v) => v.replace(/\D/g, "").slice(0, 8)} />
         <datalist id="hs-list">
           {tariffs.map((t) => (
             <option key={t.hs_code} value={t.hs_code}>{t.description}</option>
           ))}
         </datalist>
         <ZSelect name="incoterm" label="Incoterm" options={INCOTERMS.map((t) => ({ value: t, label: t }))} />
-        <ZInput name="cargo_value_usd" label="Cargo value (USD)" type="number" min={0} />
-        <ZInput name="packages" label="Packages" type="number" min={1} />
-        <ZInput name="gross_weight_kg" label="Gross weight (kg)" type="number" min={0} />
-        <ZInput name="volume_cbm" label="Volume (CBM)" type="number" min={0} step="0.01" />
+        <ZInput name="cargo_value_usd" label="Cargo value (USD)" type="number" min={0} placeholder="e.g. 25000" />
+        <ZInput name="packages" label="Packages" type="number" min={1} placeholder="e.g. 100" />
+        <div className="grid grid-cols-[1fr_6.5rem] gap-2">
+          <ZInput
+            name="gross_weight"
+            label="Gross weight"
+            type="number"
+            min={0}
+            placeholder="e.g. 5000"
+            step="any"
+            hint={unit !== "kg" && Number(grossIn) > 0 ? `= ${num(gross)} kg` : undefined}
+          />
+          <ZSelect name="weight_unit" label="Unit" options={WEIGHT_UNITS} />
+        </div>
+        <ZInput name="volume_cbm" label="Volume (CBM)" type="number" min={0} step="0.01" placeholder="e.g. 20" />
         {mode === "SEA_FCL" ? (
           <div className="grid grid-cols-[5rem_1fr] gap-2">
-            <ZInput name="container_count" label="Containers" type="number" min={1} />
+            <ZInput name="container_count" label="Containers" type="number" min={1} placeholder="1" />
             <ZSelect name="container_type" label="Type" options={CONTAINER_TYPES.map((t) => ({ value: t, label: t }))} />
           </div>
         ) : (

@@ -17,7 +17,7 @@ const initial: LoginState = { error: null, needsMfa: false, email: "" }
 export function LoginForm() {
   const [state, action, pending] = useActionState(login, initial)
   const [, startTransition] = useTransition()
-  const form = useZodForm(loginSchema, { email: state.email || (seedDB.users[1] ?? seedDB.users[0]).email, password: "demo-password" })
+  const form = useZodForm(loginSchema, { email: state.email, password: "" })
   const email = String(form.watch("email") ?? "")
   const setEmail = (e: string) => form.setValue("email", e, { shouldValidate: true })
 
@@ -40,8 +40,8 @@ export function LoginForm() {
           startTransition(() => action(fd))
         }}
       >
-        <ZInput name="email" label="Work email" type="email" autoComplete="username" />
-        <ZInput name="password" label="Password" type="password" autoComplete="current-password" />
+        <ZInput name="email" label="Work email" type="email" autoComplete="username" placeholder="name@company.com" />
+        <ZInput name="password" label="Password" type="password" autoComplete="current-password" placeholder="Any password works in the demo" />
         {state.error && (
           <p role="alert" className="text-sm text-destructive">
             {state.error}

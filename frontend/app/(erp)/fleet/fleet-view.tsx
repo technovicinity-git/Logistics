@@ -191,13 +191,13 @@ function LogDialog({ v, kind, onClose }: { v: Vehicle; kind: "m" | "f" | null; o
 
 function MaintForm({ v, onClose }: { v: Vehicle; onClose: () => void }) {
   const run = useRun()
-  const form = useZodForm(maintSchema, { type: "PREVENTIVE", cost: Number.NaN, workshop: "Fleet in-house bay", notes: "" })
+  const form = useZodForm(maintSchema, { type: "PREVENTIVE", cost: Number.NaN, workshop: "", notes: "" })
   return (
     <ZForm form={form} className="grid gap-4" onSubmit={async (a) => { if (await run((p) => logMaintenance(v.id, a, p), "Maintenance logged")) onClose() }}>
       <div className="grid grid-cols-2 gap-3">
         <ZSelect name="type" label="Type" options={MAINT_TYPES.map((t) => ({ value: t, label: labelize(t) }))} />
-        <ZInput name="cost" label="Cost (BDT)" type="number" min={0} inputMode="numeric" />
-        <ZInput name="workshop" label="Workshop" className="col-span-2" />
+        <ZInput name="cost" label="Cost (BDT)" type="number" min={0} inputMode="numeric" placeholder="e.g. 12000" />
+        <ZInput name="workshop" label="Workshop" className="col-span-2" placeholder="e.g. Fleet in-house bay" />
         <ZInput name="notes" label="Notes" className="col-span-2" />
       </div>
       <DialogFooter>
@@ -224,9 +224,9 @@ function FuelForm({ v, onClose }: { v: Vehicle; onClose: () => void }) {
       }}
     >
       <div className="grid grid-cols-3 gap-3">
-        <ZInput name="litres" label="Litres" type="number" min={0} step="0.01" inputMode="decimal" />
-        <ZInput name="amount" label="Amount (BDT)" type="number" min={0} inputMode="numeric" />
-        <ZInput name="km" label="km since last fill" type="number" min={0} inputMode="numeric" />
+        <ZInput name="litres" label="Litres" type="number" min={0} step="0.01" inputMode="decimal" placeholder="e.g. 120" />
+        <ZInput name="amount" label="Amount (BDT)" type="number" min={0} inputMode="numeric" placeholder="e.g. 13200" />
+        <ZInput name="km" label="km since last fill" type="number" min={0} inputMode="numeric" placeholder="e.g. 420" />
       </div>
       <DialogFooter>
         <Button type="button" variant="outline" onClick={onClose}>Cancel</Button>

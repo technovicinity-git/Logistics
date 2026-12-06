@@ -90,18 +90,18 @@ function CustomerForm({ mode, onClose, onSaved }: { mode: Mode; onClose: () => v
       <ZForm form={form} onSubmit={save} className="grid gap-5">
         <fieldset className="grid gap-3 sm:grid-cols-2">
           <legend className="mb-2 text-sm font-semibold">Company & contact</legend>
-          <ZInput name="name" label="Registered name" className="sm:col-span-2" autoFocus />
+          <ZInput name="name" label="Registered name" className="sm:col-span-2" placeholder="e.g. Shapla Consumer Goods Ltd" autoFocus />
           <ZSelect name="branch_id" label="Branch" options={reference.branches.map((b) => ({ value: b.id, label: b.name }))} />
-          <ZInput name="contact_person" label="Contact person" />
+          <ZInput name="contact_person" label="Contact person" placeholder="e.g. Mr. Rahim Uddin" />
           <ZInput name="phone" label="Phone" type="tel" placeholder="01711000111" />
-          <ZInput name="email" label="Email" type="email" />
-          <ZInput name="address" label="Address" className="sm:col-span-2" />
+          <ZInput name="email" label="Email" type="email" placeholder="accounts@company.com" />
+          <ZInput name="address" label="Address" className="sm:col-span-2" placeholder="Street, area, city" />
         </fieldset>
 
         <fieldset className="grid gap-3 sm:grid-cols-2">
           <legend className="mb-2 text-sm font-semibold">KYC & registration</legend>
-          <ZInput name="bin_no" label="BIN (VAT)" hint="000123456-0101" inputClassName="font-mono" />
-          <ZInput name="tin_no" label="TIN" hint="12 digits" inputMode="numeric" inputClassName="font-mono" transform={(v) => v.replace(/\D/g, "").slice(0, 12)} />
+          <ZInput name="bin_no" label="BIN (VAT)" placeholder="000123456-0101" inputClassName="font-mono" />
+          <ZInput name="tin_no" label="TIN" placeholder="12 digits" inputMode="numeric" inputClassName="font-mono" transform={(v) => v.replace(/\D/g, "").slice(0, 12)} />
           <ZInput name="irc_no" label="IRC (import)" inputClassName="font-mono" />
           <ZInput name="erc_no" label="ERC (export)" inputClassName="font-mono" />
           <ZInput name="trade_licence_no" label="Trade licence no." inputClassName="font-mono" />
@@ -115,9 +115,9 @@ function CustomerForm({ mode, onClose, onSaved }: { mode: Mode; onClose: () => v
 
         <fieldset className="grid gap-3 sm:grid-cols-4">
           <legend className="mb-2 text-sm font-semibold">Credit terms <span className="font-normal text-muted-foreground">· a limit of 0 blocks jobs at the credit gate</span></legend>
-          <ZInput name="credit_limit_bdt" label="Credit limit (৳)" type="number" min={0} inputMode="numeric" className="sm:col-span-2" inputClassName="tabular" />
-          <ZInput name="payment_terms_days" label="Payment terms (days)" type="number" min={0} inputMode="numeric" inputClassName="tabular" />
-          <ZInput name="aging_stop_days" label="Stop at (days overdue)" type="number" min={0} inputMode="numeric" inputClassName="tabular" />
+          <ZInput name="credit_limit_bdt" label="Credit limit (৳)" type="number" min={0} placeholder="e.g. 500000 (0 = no credit)" inputMode="numeric" className="sm:col-span-2" inputClassName="tabular" />
+          <ZInput name="payment_terms_days" label="Payment terms (days)" type="number" min={0} placeholder="e.g. 30" inputMode="numeric" inputClassName="tabular" />
+          <ZInput name="aging_stop_days" label="Stop at (days overdue)" type="number" min={0} placeholder="e.g. 60" inputMode="numeric" inputClassName="tabular" />
           <ZSelect name="tier" label="Tier" options={["A", "B", "C"].map((t) => ({ value: t, label: t }))} />
           <ZInput name="credit_risk_notes" label="Credit risk notes" className="sm:col-span-3" />
         </fieldset>

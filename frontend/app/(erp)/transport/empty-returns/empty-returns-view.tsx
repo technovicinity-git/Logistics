@@ -102,14 +102,14 @@ function ReturnRow({ r }: { r: EmptyReturn }) {
 
 function SettleRow({ r }: { r: EmptyReturn }) {
   const run = useRun()
-  const form = useZodForm(z.object({ deduction: money("Deduction").max(r.deposit_bdt, `Can’t deduct more than the ৳${r.deposit_bdt.toLocaleString("en-IN")} deposit`) }), { deduction: 0 })
+  const form = useZodForm(z.object({ deduction: money("Deduction").max(r.deposit_bdt, `Can’t deduct more than the ৳${r.deposit_bdt.toLocaleString("en-IN")} deposit`) }), { deduction: Number.NaN })
   return (
     <div className="flex flex-wrap items-center gap-2 rounded-lg border p-2.5 text-sm">
       <Mono className="font-medium">{r.container_no}</Mono>
       <span className="text-xs text-muted-foreground">Returned {fmtDateTime(r.returned_at)} · EIR {r.eir_no} · deposit <Money value={r.deposit_bdt} decimals={0} /></span>
       <Can cap="transport.empty_return.manage">
         <ZForm form={form} className="ml-auto flex items-start gap-2" onSubmit={(v) => run((p) => settleDeposit(r.id, v.deduction, p), v.deduction ? "Deposit settled with deduction" : "Deposit refunded")}>
-          <ZInput name="deduction" type="number" min={0} inputMode="numeric" inputClassName="h-7 w-28 text-right" aria-label="Deduction (BDT)" />
+          <ZInput name="deduction" type="number" min={0} inputMode="numeric" inputClassName="h-7 w-28 text-right" aria-label="Deduction (BDT)" placeholder="0" />
           <ZSubmit size="sm" variant="outline">Settle deposit</ZSubmit>
         </ZForm>
       </Can>

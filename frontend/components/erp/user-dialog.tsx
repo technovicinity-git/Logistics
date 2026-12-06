@@ -45,7 +45,7 @@ type FormIn = z.input<typeof userSchema>
 const toForm = (u: UserInput): FormIn => ({ ...u, party_id: u.party_id ?? "", valid_until: u.valid_until?.slice(0, 10) ?? "" })
 const blank: FormIn = {
   name: "", email: "", title: "", role_id: "", branch_ids: [reference.branches[0]?.id ?? ""], port_codes: [], service_lines: [...SERVICE_LINES],
-  warehouse_ids: [], party_id: "", max_approval_amount_bdt: 0, mfa_enabled: true, valid_until: "",
+  warehouse_ids: [], party_id: "", max_approval_amount_bdt: Number.NaN, mfa_enabled: true, valid_until: "",
 }
 
 export function UserDialog({ open, onOpenChange, user }: { open: boolean; onOpenChange: (o: boolean) => void; user: User | null }) {
@@ -107,7 +107,7 @@ function UserForm({ user, onClose }: { user: User | null; onClose: () => void })
         )}
 
         <fieldset className="grid gap-3 sm:grid-cols-3">
-          <ZInput name="max_approval_amount_bdt" label="Approval ceiling (৳)" type="number" min={0} inputClassName="tabular" hint="0 = can’t approve payments" />
+          <ZInput name="max_approval_amount_bdt" label="Approval ceiling (৳)" type="number" min={0} inputClassName="tabular" placeholder="e.g. 500000" hint="0 = can’t approve payments" />
           <ZInput name="valid_until" label="Valid until (optional)" type="date" hint="Leave empty for no end date" />
           <div className="flex items-end pb-1.5">
             <ZSwitch name="mfa_enabled" label="MFA (authenticator) on" />

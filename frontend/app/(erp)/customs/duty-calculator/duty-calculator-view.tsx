@@ -49,7 +49,7 @@ function Calculator() {
   const customsFx = db.fx_rates.find((f) => f.currency === "USD" && f.type === "CUSTOMS")?.rate_bdt ?? 122
   const form = useZodForm(
     calcSchema,
-    { hs: tariffs.find((t) => t.hs_code === "85166000")?.hs_code ?? tariffs[0]?.hs_code ?? "", cls: "COMMERCIAL", fob: 10000, freight: 600, ins: "100", fx: customsFx, override: false, manual: { cd: 25, rd: 5, sd: 20, vat: 15, at: 7.5, ait: 5 } },
+    { hs: tariffs.find((t) => t.hs_code === "85166000")?.hs_code ?? tariffs[0]?.hs_code ?? "", cls: "COMMERCIAL", fob: Number.NaN, freight: Number.NaN, ins: "100", fx: customsFx, override: false, manual: { cd: 25, rd: 5, sd: 20, vat: 15, at: 7.5, ait: 5 } },
     "onChange",
   )
   const values = form.watch()
@@ -90,8 +90,8 @@ function Calculator() {
             />
             <ZSelect name="cls" label="Importer class (drives AT)" options={CLASSES.map((c) => ({ value: c, label: labelize(c) }))} />
             <div className="grid grid-cols-2 gap-3">
-              <ZInput name="fob" label="FOB (USD)" type="number" min={0} inputClassName="tabular" />
-              <ZInput name="freight" label="Freight (USD)" type="number" min={0} inputClassName="tabular" />
+              <ZInput name="fob" label="FOB (USD)" type="number" min={0} inputClassName="tabular" placeholder="e.g. 10000" />
+              <ZInput name="freight" label="Freight (USD)" type="number" min={0} inputClassName="tabular" placeholder="e.g. 600" />
               <ZInput name="ins" label="Insurance (USD)" inputMode="decimal" placeholder="Blank = 1 % notional" transform={(x) => x.replace(/[^\d.]/g, "")} />
               <ZInput name="fx" label="Customs FX (BDT/USD)" type="number" min={0} step="0.01" inputClassName="tabular" />
             </div>
@@ -128,7 +128,7 @@ function Calculator() {
         </Section>
 
         {!r ? (
-          <Callout tone="warning" title="Fix the highlighted inputs">The duty is calculated as soon as every input is valid.</Callout>
+          <Callout tone="info" title="Enter the shipment values">Fill in the HS code, FOB and freight. The duty is calculated as soon as every input is valid.</Callout>
         ) : (
         <div className="space-y-4">
           {r.small_consignment_exempt && <Callout tone="good" title="Small consignment: duty-free">Assessable value is at or below Tk 4,000 (Customs Act s.18(1)).</Callout>}

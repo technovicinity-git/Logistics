@@ -70,11 +70,11 @@ export function BookFreight({ job }: { job: Job }) {
     schema,
     {
       sea, air, carrier_id: job.carrier_id ?? "", vessel: "", voyage: "", flight_no: "",
-      pol: job.origin, pod: job.destination,
-      etd: at(air ? 2 : 6), eta: at(air ? 3 : 24),
-      si: sea ? at(3, 17) : "", vgm: sea ? at(4, 12) : "", gate_in: sea ? at(5, 17) : "",
+      pol: "", pod: "",
+      etd: "", eta: "",
+      si: "", vgm: "", gate_in: "",
       freight_terms: job.direction === "IMPORT" ? "COLLECT" : "PREPAID",
-      free_days: sea ? 14 : 0,
+      free_days: sea ? Number.NaN : 0,
     },
   )
 
@@ -105,8 +105,8 @@ export function BookFreight({ job }: { job: Job }) {
             <ZInput name="voyage" label="Voyage" placeholder="248W" inputClassName="font-mono uppercase" />
           </>
         ) : null}
-        <ZInput name="pol" label="POL (loading)" inputClassName="font-mono uppercase" />
-        <ZInput name="pod" label="POD (discharge)" inputClassName="font-mono uppercase" />
+        <ZInput name="pol" label="POL (loading)" inputClassName="font-mono uppercase" placeholder={`e.g. ${job.origin}`} />
+        <ZInput name="pod" label="POD (discharge)" inputClassName="font-mono uppercase" placeholder={`e.g. ${job.destination}`} />
         <ZInput name="etd" label="ETD" type="datetime-local" />
         <ZInput name="eta" label="ETA" type="datetime-local" />
         {sea && (
@@ -114,7 +114,7 @@ export function BookFreight({ job }: { job: Job }) {
             <ZInput name="si" label="SI cut-off" hint="Shipping instruction" type="datetime-local" />
             <ZInput name="vgm" label="VGM cut-off" hint="Verified gross mass" type="datetime-local" />
             <ZInput name="gate_in" label="Gate-in (CY) cut-off" hint="Last time to reach the yard" type="datetime-local" />
-            <ZInput name="free_days" label="Free days at destination" type="number" min={0} inputClassName="tabular" />
+            <ZInput name="free_days" label="Free days at destination" type="number" min={0} inputClassName="tabular" placeholder="e.g. 14" />
           </>
         )}
         <ZSelect name="freight_terms" label="Freight terms" options={[{ value: "PREPAID", label: "Prepaid" }, { value: "COLLECT", label: "Collect" }]} />

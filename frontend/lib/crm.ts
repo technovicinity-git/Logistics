@@ -369,7 +369,7 @@ export function linkLeadToCustomer(inquiryId: string, customerId: string, p: Eff
 export function emptyCustomer(branchId: string, name = ""): CustomerInput {
   return {
     name, branch_id: branchId, contact_person: "", phone: "", email: "", address: "", bin_no: "", tin_no: "", irc_no: "", erc_no: "", trade_licence_no: "", trade_licence_expiry: "",
-    importer_class: "COMMERCIAL", bonded: false, aeo_status: false, credit_limit_bdt: 0, payment_terms_days: 30, aging_stop_days: 60, tier: "C", credit_risk_notes: "",
+    importer_class: "COMMERCIAL", bonded: false, aeo_status: false, credit_limit_bdt: Number.NaN, payment_terms_days: Number.NaN, aging_stop_days: Number.NaN, tier: "C", credit_risk_notes: "",
   }
 }
 
