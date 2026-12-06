@@ -78,9 +78,13 @@ export interface Job {
   assigned: { ops: ID; docs: ID; cnf: ID; transport: ID; accounts: ID; sales: ID }; opened_at: ISODate; opened_by: ID; closed_at: ISODate | null
   golden_case: string | null; legal_hold: boolean; tags: string[]
 }
-export interface JobDocument { id: ID; job_id: ID; doc_type: string; version: number; file_name: string | null; size_kb: number | null; sha256: string | null; scan_status: "CLEAN" | "PENDING" | "INFECTED" | null; asycuda_code: string; status: "RECEIVED" | "MISSING" | "VERIFIED"; uploaded_by: ID | null; uploaded_at: ISODate | null }
+/** One earlier upload of a checklist document (kept when a new version replaces it). */
+export interface DocVersion { version: number; file_name: string; size_kb: number | null; sha256: string | null; scan_status: JobDocument["scan_status"]; uploaded_by: ID | null; uploaded_at: ISODate | null }
+export interface JobDocument { history?: DocVersion[]; id: ID; job_id: ID; doc_type: string; version: number; file_name: string | null; size_kb: number | null; sha256: string | null; scan_status: "CLEAN" | "PENDING" | "INFECTED" | null; asycuda_code: string; status: "RECEIVED" | "MISSING" | "VERIFIED"; uploaded_by: ID | null; uploaded_at: ISODate | null }
 export interface VerificationField { field: string; lc: string; invoice: string; packing_list: string; transport_doc: string; match: boolean }
-export interface DocumentVerification { id: ID; job_id: ID; fields: VerificationField[]; result: "PASSED" | "DISCREPANCY_OPEN" | "WAIVED"; discrepancy_count: number; verified_by: ID; verified_at: ISODate; waiver_reason: string | null; waived_by: ID | null }
+/** Result of checking one document during cross-verification. */
+export interface DocCheck { doc_type: string; label: string; ok: boolean; reason: string | null }
+export interface DocumentVerification { doc_checks?: DocCheck[]; id: ID; job_id: ID; fields: VerificationField[]; result: "PASSED" | "DISCREPANCY_OPEN" | "WAIVED"; discrepancy_count: number; verified_by: ID; verified_at: ISODate; waiver_reason: string | null; waived_by: ID | null }
 export interface BswPermit { id: ID; job_id: ID; agency: string; permit_type: string; bsw_app_id: string; submitted_at: ISODate; status: "SUBMITTED" | "QUERY" | "APPROVED" | "REJECTED"; queries: { at: ISODate; from: string; text: string }[]; approved_at: ISODate | null; valid_from: string | null; valid_to: string | null; asycuda_transmitted: boolean }
 
 export interface Booking {

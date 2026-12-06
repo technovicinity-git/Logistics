@@ -14,7 +14,7 @@ import { Can } from "../session"
 import { DocFileCell, DocUploadButton } from "./doc-file"
 import { useRun } from "../actions"
 import { Button } from "@/components/ui/button"
-import { useZodForm, ZCheckGroup, ZForm, ZSubmit, ZTextarea } from "../rhf"
+import { RequiredMark, useZodForm, ZCheckbox, ZForm, ZInput, ZSubmit, ZTextarea } from "../rhf"
 import { reason, text, z } from "@/lib/validation"
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table"
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog"
@@ -31,7 +31,14 @@ export function JobDocuments({ job }: { job: Job }) {
     <div className="space-y-4">
       {job.discrepancy_open && (
         <Callout tone="critical" title="DISCREPANCY_OPEN: Goods Declaration filing is blocked">
-          {r.verification?.discrepancy_count} field(s) don’t agree across the LC, invoice, packing list and transport document. Get amended documents from the shipper, or a Compliance Officer can waive with a documented justification (FR-JOB-005).
+          {r.verification?.doc_checks ? (
+            <ul className="mt-1 list-disc pl-5">
+              {r.verification.doc_checks.filter((c) => !c.ok).map((c) => <li key={c.doc_type}><b className="font-medium">{c.label}:</b> {c.reason}</li>)}
+            </ul>
+          ) : (
+            <>{r.verification?.discrepancy_count} field(s) don’t agree across the LC, invoice, packing list and transport document.</>
+          )}
+          <span className="mt-1 block">Get amended documents from the shipper, or a Compliance Officer can waive with a documented justification (FR-JOB-005).</span>
           <Can cap="jobs.discrepancy.waive">
             <WaiveForm jobId={job.id} />
           </Can>
@@ -88,11 +95,36 @@ export function JobDocuments({ job }: { job: Job }) {
 
       {r.verification && (
         <Section
-          title="Cross-verification matrix"
+          title="Cross-verification"
           description={`Verified ${fmtDateTime(r.verification.verified_at)} by ${ix.user.get(r.verification.verified_by)?.name ?? "—"}`}
           action={<StatusBadge value={r.verification.result} />}
           contentClassName="px-0"
         >
+          {r.verification.doc_checks ? (
+            <Table>
+              <TableHeader>
+                <TableRow>
+                  <TableHead className="pl-4">Document</TableHead>
+                  <TableHead>Result</TableHead>
+                  <TableHead className="pr-4">Issue</TableHead>
+                </TableRow>
+              </TableHeader>
+              <TableBody>
+                {r.verification.doc_checks.map((c) => (
+                  <TableRow key={c.doc_type} className={cn(!c.ok && "bg-red-50/70")}>
+                    <TableCell className="pl-4 font-medium">
+                      <span className="inline-flex items-center gap-1.5">
+                        {c.ok ? <CheckIcon className="size-3.5 text-emerald-600" aria-label="OK" /> : <XIcon className="size-3.5 text-red-600" aria-label="Issue" />}
+                        {c.label}
+                      </span>
+                    </TableCell>
+                    <TableCell className={cn("text-xs", c.ok ? "text-muted-foreground" : "font-medium text-red-700")}>{c.ok ? "Agrees" : "Issue"}</TableCell>
+                    <TableCell className="pr-4 text-xs">{c.reason ?? "—"}</TableCell>
+                  </TableRow>
+                ))}
+              </TableBody>
+            </Table>
+          ) : (
           <Table>
             <TableHeader>
               <TableRow>
@@ -121,6 +153,7 @@ export function JobDocuments({ job }: { job: Job }) {
               ))}
             </TableBody>
           </Table>
+          )}
           {r.verification.result === "WAIVED" && (
             <p className="px-4 pt-2 text-xs text-amber-800">
               Waived by {ix.user.get(r.verification.waived_by ?? "")?.name}: “{r.verification.waiver_reason}”
@@ -228,38 +261,60 @@ export function PermitCard({ permit: x, showJob }: { permit: BswPermit; showJob?
   )
 }
 
-const VERIFY_FIELDS = ["Consignee BIN", "Total FOB / CIF value", "HS code", "Quantity / packages", "Gross / net weight", "Marks & numbers"] as const
-
-const verifySchema = z.object({ bad: z.array(z.enum(VERIFY_FIELDS)) })
+const verifySchema = z
+  .object({ items: z.array(z.object({ doc_type: z.string(), label: z.string(), bad: z.boolean(), reason: z.string() })) })
+  .superRefine((v, ctx) => {
+    v.items.forEach((it, i) => {
+      if (it.bad && it.reason.trim().length < 5) ctx.addIssue({ code: "custom", path: ["items", i, "reason"], message: "Describe the issue (at least 5 characters)" })
+    })
+  })
 
 function VerifyDialog({ open, onOpenChange, job }: { open: boolean; onOpenChange: (o: boolean) => void; job: Job }) {
-  const run = useRun()
-  const form = useZodForm(verifySchema, { bad: [] })
-  const bad = form.watch("bad") ?? []
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="sm:max-w-md">
-        <DialogHeader>
-          <DialogTitle>Cross-verify {job.job_no}</DialogTitle>
-          <DialogDescription>Compare LC ↔ commercial invoice ↔ packing list ↔ transport document. Tick any field that doesn’t agree; a single mismatch raises DISCREPANCY_OPEN and blocks GD filing.</DialogDescription>
-        </DialogHeader>
-        <ZForm
-          form={form}
-          className="grid gap-4"
-          onSubmit={async (v) => {
-            if (await run((p) => verifyDocuments(job.id, v.bad, p), v.bad.length ? "Discrepancy recorded" : "All documents verified")) {
-              onOpenChange(false)
-              form.reset()
-            }
-          }}
-        >
-          <ZCheckGroup name="bad" options={VERIFY_FIELDS.map((f) => ({ value: f, label: `${f} differs` }))} />
-          <DialogFooter>
-            <Button type="button" variant="outline" onClick={() => onOpenChange(false)}>Cancel</Button>
-            <ZSubmit variant={bad.length ? "destructive" : "default"}>{bad.length ? `Record ${bad.length} discrepanc${bad.length > 1 ? "ies" : "y"}` : "All fields match"}</ZSubmit>
-          </DialogFooter>
-        </ZForm>
-      </DialogContent>
+      <DialogContent className="max-h-[90vh] overflow-y-auto sm:max-w-lg">{open && <VerifyForm job={job} onClose={() => onOpenChange(false)} />}</DialogContent>
     </Dialog>
+  )
+}
+
+function VerifyForm({ job, onClose }: { job: Job; onClose: () => void }) {
+  const db = useDB()
+  const run = useRun()
+  const docs = db.job_documents.filter((d) => d.job_id === job.id)
+  const form = useZodForm(verifySchema, { items: docs.map((d) => ({ doc_type: d.doc_type, label: DOC_LABEL[d.doc_type] ?? d.doc_type, bad: false, reason: "" })) })
+  const items = form.watch("items") ?? []
+  const bad = items.filter((x) => x.bad).length
+  return (
+    <>
+      <DialogHeader>
+        <DialogTitle>Cross-verify {job.job_no}</DialogTitle>
+        <DialogDescription>
+          Compare the documents with each other (LC ↔ invoice ↔ packing list ↔ transport document). Tick any document with an issue and say what is wrong. A single issue raises DISCREPANCY_OPEN and blocks GD filing.
+        </DialogDescription>
+      </DialogHeader>
+      <ZForm
+        form={form}
+        className="grid gap-4"
+        onSubmit={async (v) => {
+          const issues = v.items.filter((x) => x.bad).map((x) => ({ doc_type: x.doc_type, reason: x.reason }))
+          if (await run((p) => verifyDocuments(job.id, issues, p), issues.length ? `${issues.length} document issue(s) recorded` : "All documents verified")) onClose()
+        }}
+      >
+        <ul className="divide-y rounded-lg border">
+          {items.map((it, i) => (
+            <li key={it.doc_type} className={cn("grid gap-2 px-3 py-2.5", it.bad && "bg-red-50/60")}>
+              <ZCheckbox name={`items.${i}.bad`} label={<span className="font-medium">{it.label}</span>} />
+              {it.bad && (
+                <ZInput name={`items.${i}.reason`} label={<>What is wrong?<RequiredMark /></>} placeholder="e.g. Consignee BIN differs from the commercial invoice" autoFocus />
+              )}
+            </li>
+          ))}
+        </ul>
+        <DialogFooter>
+          <Button type="button" variant="outline" onClick={onClose}>Cancel</Button>
+          <ZSubmit variant={bad ? "destructive" : "default"}>{bad ? `Record ${bad} issue${bad > 1 ? "s" : ""}` : "All documents match"}</ZSubmit>
+        </DialogFooter>
+      </ZForm>
+    </>
   )
 }

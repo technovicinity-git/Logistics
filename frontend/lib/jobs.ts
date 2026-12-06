@@ -5,7 +5,7 @@
 import { getDB, mutate, newId, nowISO } from "./store"
 import type { EffectivePermissions } from "./rbac"
 import type { DB } from "./seed"
-import type { Job, JobStage, VerificationField } from "./types"
+import type { Job, JobStage, VerificationField, DocCheck } from "./types"
 import type { Problem } from "./workflow"
 
 const problem = (status: number, title: string, detail: string, code: string): Problem => ({ status, title, detail, code })
@@ -46,6 +46,8 @@ export function uploadDocument(docId: string, fileName: string, sizeKb: number, 
   const hex = Array.from({ length: 64 }, () => "0123456789abcdef"[Math.floor(Math.random() * 16)]).join("")
   mutate((d) => {
     const x = d.job_documents.find((y) => y.id === docId)!
+    // Keep the version being replaced (the vault keeps its bytes under the same version number).
+    if (x.file_name) x.history = [...(x.history ?? []), { version: x.version, file_name: x.file_name, size_kb: x.size_kb, sha256: x.sha256, scan_status: x.scan_status, uploaded_by: x.uploaded_by, uploaded_at: x.uploaded_at }]
     x.version += 1
     x.file_name = fileName
     x.size_kb = sizeKb
@@ -66,7 +68,8 @@ export function uploadDocument(docId: string, fileName: string, sizeKb: number, 
 const FIELDS = ["Shipper / exporter name", "Consignee name", "Consignee BIN", "Invoice no. / date", "Currency", "Total FOB / CIF value", "HS code", "Quantity / packages", "Gross / net weight", "Marks & numbers", "Port of loading / discharge", "LC number & expiry"]
 
 /** FR-JOB-005: cross-check LC ↔ invoice ↔ packing list ↔ transport doc; any mismatch raises DISCREPANCY_OPEN. */
-export function verifyDocuments(jobId: string, mismatches: string[], p: EffectivePermissions) {
+/** `issues`: documents that don't agree with the others, each with the reason the verifier gave. */
+export function verifyDocuments(jobId: string, issues: { doc_type: string; reason: string }[], p: EffectivePermissions) {
   const err = needCap(p, "jobs.document.verify")
   if (err) return err
   const db = getDB()
@@ -74,13 +77,17 @@ export function verifyDocuments(jobId: string, mismatches: string[], p: Effectiv
   const docs = db.job_documents.filter((d) => d.job_id === jobId)
   const missing = docs.filter((d) => d.status === "MISSING")
   if (missing.length) return problem(409, "Checklist incomplete", `Upload ${missing.map((d) => DOC_LABEL[d.doc_type] ?? d.doc_type).join(", ")} first.`, "CHECKLIST_INCOMPLETE")
-  const fields: VerificationField[] = FIELDS.filter((f) => job.direction === "IMPORT" || f !== "Consignee BIN").map((f) => {
-    const bad = mismatches.includes(f)
-    return { field: f, lc: "✓ consistent", invoice: "✓ consistent", packing_list: bad ? "✗ differs" : "✓ consistent", transport_doc: "✓ consistent", match: !bad }
+  const weak = issues.find((i) => i.reason.trim().length < 5)
+  if (weak) return problem(422, "Reason required", `Explain the issue with ${DOC_LABEL[weak.doc_type] ?? weak.doc_type} (at least 5 characters).`, "VALIDATION")
+  const mismatches = issues.map((i) => DOC_LABEL[i.doc_type] ?? i.doc_type)
+  const doc_checks: DocCheck[] = docs.map((d) => {
+    const issue = issues.find((i) => i.doc_type === d.doc_type)
+    return { doc_type: d.doc_type, label: DOC_LABEL[d.doc_type] ?? d.doc_type, ok: !issue, reason: issue ? issue.reason.trim() : null }
   })
+  const fields: VerificationField[] = FIELDS.filter((f) => job.direction === "IMPORT" || f !== "Consignee BIN").map((f) => ({ field: f, lc: "✓ consistent", invoice: "✓ consistent", packing_list: "✓ consistent", transport_doc: "✓ consistent", match: true }))
   mutate((d) => {
     const prev = d.document_verifications.findIndex((v) => v.job_id === jobId)
-    const v = { id: newId(), job_id: jobId, fields, result: mismatches.length ? ("DISCREPANCY_OPEN" as const) : ("PASSED" as const), discrepancy_count: mismatches.length, verified_by: p.user.id, verified_at: nowISO(), waiver_reason: null, waived_by: null }
+    const v = { id: newId(), job_id: jobId, doc_checks, fields, result: mismatches.length ? ("DISCREPANCY_OPEN" as const) : ("PASSED" as const), discrepancy_count: mismatches.length, verified_by: p.user.id, verified_at: nowISO(), waiver_reason: null, waived_by: null }
     if (prev >= 0) d.document_verifications[prev] = v
     else d.document_verifications.push(v)
     for (const x of d.job_documents.filter((y) => y.job_id === jobId)) if (!mismatches.length) x.status = "VERIFIED"
@@ -90,7 +97,7 @@ export function verifyDocuments(jobId: string, mismatches: string[], p: Effectiv
       j.stage = "DOCS_VERIFIED"
       j.step = 6
     }
-  }, { actor_id: p.user.id, action: mismatches.length ? "JOBS.VERIFY.DISCREPANCY" : "JOBS.VERIFY.PASSED", entity: "jobs.document_verifications", entity_ref: job.job_no, after: { mismatches } })
+  }, { actor_id: p.user.id, action: mismatches.length ? "JOBS.VERIFY.DISCREPANCY" : "JOBS.VERIFY.PASSED", entity: "jobs.document_verifications", entity_ref: job.job_no, after: { issues: issues.map((i) => `${DOC_LABEL[i.doc_type] ?? i.doc_type}: ${i.reason.trim()}`) } })
   return null
 }
 

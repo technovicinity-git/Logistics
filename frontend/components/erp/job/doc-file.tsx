@@ -8,14 +8,15 @@ import { useIndex } from "@/lib/lookups"
 import { DOC_LABEL, uploadDocument } from "@/lib/jobs"
 import { ACCEPTED, fileKey, getFile, MAX_BYTES, putFile, sha256, type StoredFile } from "@/lib/file-vault"
 import { fmtDateTime, num } from "@/lib/format"
-import type { Job, JobDocument } from "@/lib/types"
+import type { DocVersion, Job, JobDocument } from "@/lib/types"
 import { useRun } from "../actions"
 import { Can } from "../session"
 import { Mono, StatusBadge } from "../ui"
 import { Attachment, AttachmentAction, AttachmentActions, AttachmentContent, AttachmentDescription, AttachmentMedia, AttachmentTitle, AttachmentTrigger } from "@/components/ui/attachment"
 import { Button } from "@/components/ui/button"
 import { Spinner } from "@/components/ui/spinner"
-import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog"
+import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog"
+import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious, type CarouselApi } from "@/components/ui/carousel"
 
 const isImage = (name: string | null) => !!name && /\.(jpe?g|png|tiff?)$/i.test(name)
 
@@ -108,14 +109,96 @@ function DocViewer({ doc, job, open, onOpenChange }: { doc: JobDocument; job: Jo
   )
 }
 
+type Ver = Omit<DocVersion, "file_name"> & { file_name: string | null; current: boolean }
+
+/** Every version of the document, newest first. Early versions from before history was kept have no details. */
+function versionsOf(doc: JobDocument): Ver[] {
+  const out: Ver[] = []
+  for (let n = doc.version; n >= 1; n--) {
+    if (n === doc.version) out.push({ version: n, file_name: doc.file_name, size_kb: doc.size_kb, sha256: doc.sha256, scan_status: doc.scan_status, uploaded_by: doc.uploaded_by, uploaded_at: doc.uploaded_at, current: true })
+    else {
+      const h = doc.history?.find((x) => x.version === n)
+      out.push(h ? { ...h, current: false } : { version: n, file_name: null, size_kb: null, sha256: null, scan_status: null, uploaded_by: null, uploaded_at: null, current: false })
+    }
+  }
+  return out
+}
+
 function ViewerBody({ doc, job }: { doc: JobDocument; job: Job }) {
   const ix = useIndex()
+  const vers = versionsOf(doc)
+  const [api, setApi] = useState<CarouselApi>()
+  const [idx, setIdx] = useState(0)
+  useEffect(() => {
+    if (!api) return
+    const on = () => setIdx(api.selectedScrollSnap())
+    api.on("select", on)
+    return () => {
+      api.off("select", on)
+    }
+  }, [api])
+  const v = vers[idx] ?? vers[0]
+  const label = DOC_LABEL[doc.doc_type] ?? doc.doc_type
+
+  return (
+    <>
+      <DialogHeader>
+        <DialogTitle className="flex flex-wrap items-center gap-2">
+          {label} {v.current ? <StatusBadge value={doc.status} /> : <StatusBadge value="SUPERSEDED" tone="gray" label="Superseded" />} {v.scan_status && <StatusBadge value={v.scan_status} />}
+        </DialogTitle>
+        <DialogDescription>
+          <span className="font-medium text-foreground">Version {v.version} of {doc.version}</span>
+          {v.current ? " · current" : " · earlier version"}
+          {v.file_name ? (
+            <>
+              {" · "}
+              <Mono>{v.file_name}</Mono> · {num(v.size_kb ?? 0)} KB · uploaded {fmtDateTime(v.uploaded_at)} by {ix.user.get(v.uploaded_by ?? "")?.name ?? "Portal"}
+              <span className="block">SHA-256 <Mono className="text-[11px] break-all">{v.sha256}</Mono></span>
+            </>
+          ) : (
+            " · no details were recorded for this early version"
+          )}
+        </DialogDescription>
+      </DialogHeader>
+
+      {vers.length > 1 && (
+        <div className="flex flex-wrap items-center gap-1.5" aria-label="Versions">
+          {vers.map((x, i) => (
+            <Button key={x.version} type="button" size="xs" variant={i === idx ? "default" : "outline"} onClick={() => api?.scrollTo(i)} aria-current={i === idx}>
+              v{x.version}{x.current ? " · current" : ""}
+            </Button>
+          ))}
+          <span className="ml-auto text-xs text-muted-foreground">Use ‹ › or the arrow keys to browse versions</span>
+        </div>
+      )}
+
+      <Carousel setApi={setApi} className="min-h-0 flex-1" tabIndex={0}>
+        <CarouselContent>
+          {vers.map((x) => (
+            <CarouselItem key={x.version}>
+              <VersionSlide doc={doc} job={job} ver={x} label={label} />
+            </CarouselItem>
+          ))}
+        </CarouselContent>
+        {vers.length > 1 && (
+          <>
+            <CarouselPrevious className="left-2 z-10 bg-background/90" />
+            <CarouselNext className="right-2 z-10 bg-background/90" />
+          </>
+        )}
+      </Carousel>
+    </>
+  )
+}
+
+/** One version: the stored file (PDF/image), or the generated preview when its bytes aren't in this browser. */
+function VersionSlide({ doc, job, ver, label }: { doc: JobDocument; job: Job; ver: Ver; label: string }) {
   const [file, setFile] = useState<StoredFile | null | undefined>(undefined)
   const [url, setUrl] = useState<string | null>(null)
   useEffect(() => {
     let live = true
     let made: string | null = null
-    void getFile(fileKey(doc.id, doc.version)).then((f) => {
+    void getFile(fileKey(doc.id, ver.version)).then((f) => {
       if (!live) return
       setFile(f ?? null)
       if (f) {
@@ -127,44 +210,35 @@ function ViewerBody({ doc, job }: { doc: JobDocument; job: Job }) {
       live = false
       if (made) URL.revokeObjectURL(made)
     }
-  }, [doc.id, doc.version])
-
-  const label = DOC_LABEL[doc.doc_type] ?? doc.doc_type
+  }, [doc.id, ver.version])
   const type = file?.type ?? ""
   return (
-    <>
-      <DialogHeader>
-        <DialogTitle className="flex flex-wrap items-center gap-2">{label} <StatusBadge value={doc.status} /> <StatusBadge value={doc.scan_status} /></DialogTitle>
-        <DialogDescription>
-          <Mono>{doc.file_name}</Mono> · v{doc.version} · {num(doc.size_kb ?? 0)} KB · uploaded {fmtDateTime(doc.uploaded_at)} by {ix.user.get(doc.uploaded_by ?? "")?.name ?? "Portal"}
-          <span className="block">SHA-256 <Mono className="text-[11px] break-all">{doc.sha256}</Mono></span>
-        </DialogDescription>
-      </DialogHeader>
-      <div className="min-h-0 flex-1 overflow-auto rounded-lg border bg-muted/30">
+    <div className="space-y-2">
+      <div className="h-[58vh] overflow-auto rounded-lg border bg-muted/30">
         {file === undefined ? (
-          <div className="flex h-80 items-center justify-center"><Spinner /></div>
+          <div className="flex h-full items-center justify-center"><Spinner /></div>
         ) : file && url && type === "application/pdf" ? (
-          <iframe src={url} title={doc.file_name ?? label} className="h-[65vh] w-full rounded-lg bg-white" />
+          <iframe src={url} title={`${label} v${ver.version}`} className="h-full w-full rounded-lg bg-white" />
         ) : file && url && /^image\/(png|jpe?g|gif|webp)$/.test(type) ? (
           // eslint-disable-next-line @next/next/no-img-element -- local object URL, not an optimisable asset
-          <img src={url} alt={label} className="mx-auto max-h-[65vh] object-contain" />
+          <img src={url} alt={`${label} v${ver.version}`} className="mx-auto max-h-full object-contain" />
         ) : file ? (
-          <div className="flex h-60 flex-col items-center justify-center gap-2 text-sm text-muted-foreground">
+          <div className="flex h-full flex-col items-center justify-center gap-2 text-sm text-muted-foreground">
             <FileImageIcon className="size-8" />
             This file type ({type || "unknown"}) can’t be previewed in the browser. Download it to open.
           </div>
         ) : (
-          <DemoPreview doc={doc} job={job} label={label} />
+          <DemoPreview doc={{ ...doc, version: ver.version }} job={job} label={label} />
         )}
       </div>
-      <DialogFooter>
+      <div className="flex justify-end">
         {file && url && (
-          <Button nativeButton={false} render={<a href={url} download={file.name} />}>
-            <DownloadIcon /> Download
+          <Button size="sm" nativeButton={false} render={<a href={url} download={file.name} />}>
+            <DownloadIcon /> Download v{ver.version}
           </Button>
         )}
-      </DialogFooter>
-    </>
+      </div>
+    </div>
   )
 }
 
