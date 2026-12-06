@@ -12,16 +12,14 @@ import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip
 
 /* ---------------- page chrome ---------------- */
 
-export function PageHeader({ title, description, actions, steps, eyebrow }: { title: ReactNode; description?: ReactNode; actions?: ReactNode; steps?: string; eyebrow?: ReactNode }) {
+/** `steps` is accepted for the SRS step mapping but no longer shown. */
+export function PageHeader({ title, description, actions, eyebrow }: { title: ReactNode; description?: ReactNode; actions?: ReactNode; steps?: string; eyebrow?: ReactNode }) {
   return (
     <div className="mb-5 flex flex-wrap items-end justify-between gap-3">
       <div className="min-w-0">
-        {(eyebrow || steps) && (
+        {eyebrow && (
           <div className="mb-1 flex items-center gap-2 text-xs font-medium tracking-wide text-muted-foreground uppercase">
-            {eyebrow}
-            {steps && (
-              <span className="rounded bg-primary/10 px-1.5 py-0.5 text-primary normal-case">{steps}</span>
-            )}
+            {typeof eyebrow === "string" ? eyebrow.replace(/^M\d+\s*·\s*/, "") : eyebrow}
           </div>
         )}
         <h1 className="text-xl font-semibold tracking-tight md:text-2xl">{title}</h1>

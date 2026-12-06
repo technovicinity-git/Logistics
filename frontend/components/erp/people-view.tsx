@@ -114,7 +114,7 @@ function People({ kind }: { kind: Kind }) {
   return (
     <>
       <PageHeader
-        eyebrow={<><Link href="/hr" className="hover:underline">HR & payroll</Link> · M8</>}
+        eyebrow={<Link href="/hr" className="hover:underline">HR & payroll</Link>}
         title={drivers ? "Drivers" : "Employees"}
         description={
           drivers
