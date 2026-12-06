@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation"
 import { Suspense, useMemo, useState, useTransition, type ReactNode } from "react"
 import { BellIcon, ChevronsUpDownIcon, LogOutIcon, RotateCcwIcon, ShieldCheckIcon, UserRoundCogIcon, ClockIcon, PackageIcon } from "lucide-react"
 import { NAV } from "./nav"
+import { pageFor } from "@/lib/page-perms"
 import { useSession } from "./session"
 import { Omnibox } from "./omnibox"
 import { cn } from "@/lib/utils"
@@ -27,11 +28,10 @@ import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } f
 import { ThemeToggle } from "@/components/erp/theme-toggle"
 import { ROLES_ENFORCED } from "@/lib/access-mode"
 
+/** Only the most specific menu entry is active: /hr/leaves lights "Leaves", not also "Payroll" (/hr). */
+const ALL_HREFS = NAV.flatMap((g) => g.items.map((i) => i.href))
 function isActive(pathname: string, href: string) {
-  if (href === "/") return pathname === "/"
-  if (href === "/jobs") return pathname === "/jobs" || (/^\/jobs\/[^/]+$/.test(pathname) && !["/jobs/documents", "/jobs/permits"].includes(pathname))
-  if (href === "/warehouse") return pathname === "/warehouse"
-  return pathname === href || pathname.startsWith(href + "/")
+  return pageFor(pathname, ALL_HREFS) === href
 }
 
 export function AppShell({ children }: { children: ReactNode }) {
