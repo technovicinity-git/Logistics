@@ -55,6 +55,7 @@ export interface Inquiry {
   commodity: string; hs_code: string; packages: number; gross_weight_kg: number; net_weight_kg: number; volume_cbm: number; volumetric_weight_kg: number | null
   chargeable_weight_kg: number | null; containers: { type: string; count: number }[]; warehousing: boolean; bonded: boolean; cargo_value_usd: number
   status: InquiryStatus; created_by: ID; created_at: ISODate; notes: string | null; quotation_id?: ID | null
+  lost_reason?: string | null; lost_at?: ISODate | null; lost_by?: ID | null
 }
 export interface CostLine { id: ID; category: string; description: string; vendor_id: ID | null; buy_currency: string; buy_amount: number; fx_rate: number; buy_bdt: number; sell_bdt: number; is_reimbursable: boolean; service_code: string | null }
 export interface CostSheet {

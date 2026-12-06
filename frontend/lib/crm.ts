@@ -380,3 +380,22 @@ export function customerToInput(c: Party): CustomerInput {
     aeo_status: c.aeo_status, credit_limit_bdt: c.credit_limit_bdt ?? 0, payment_terms_days: c.payment_terms_days, aging_stop_days: c.aging_stop_days ?? 60, tier: c.tier ?? "C", credit_risk_notes: c.credit_risk_notes ?? "",
   }
 }
+
+/** Close an inquiry as lost, with the reason (kept on the inquiry and in the audit log). */
+export function markInquiryLost(id: string, reason: string, p: EffectivePermissions) {
+  if (!p.capabilities.includes("crm.inquiry.create")) return problem(403, "Forbidden", "Missing crm.inquiry.create.", "RBAC_CAPABILITY_MISSING")
+  const inq = getDB().inquiries.find((i) => i.id === id)
+  if (!inq) return problem(404, "Not found", "That inquiry no longer exists.", "NOT_FOUND")
+  if (!["NEW", "COSTING", "QUOTED"].includes(inq.status)) return problem(409, "Can’t mark lost", `The inquiry is already ${inq.status.toLowerCase()}.`, "STATE_INVALID")
+  const why = reason.trim()
+  if (why.length < 10) return problem(422, "Reason required", "Explain why the inquiry was lost (at least 10 characters).", "VALIDATION")
+  mutate((d) => {
+    const x = d.inquiries.find((i) => i.id === id)!
+    x.status = "LOST"
+    x.lost_reason = why
+    x.lost_at = nowISO()
+    x.lost_by = p.user.id
+  }, { actor_id: p.user.id, action: "CRM.INQUIRY.LOST", entity: "crm.inquiries", entity_ref: inq.inq_no, before: { status: inq.status }, after: { status: "LOST", reason: why } })
+  return null
+}
+

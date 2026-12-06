@@ -3,14 +3,15 @@
 import Link from "next/link"
 import { useMemo } from "react"
 import { useRouter } from "next/navigation"
-import { ArrowLeftIcon, CalculatorIcon, FileTextIcon, XIcon } from "lucide-react"
-import { useDB, mutate } from "@/lib/store"
+import { ArrowLeftIcon, CalculatorIcon, FileTextIcon } from "lucide-react"
+import { useDB } from "@/lib/store"
 import { useIndex, placeName } from "@/lib/lookups"
 import { buildCostSheet, chargeable, creditGate } from "@/lib/crm"
 import { fmtDateTime, MODE_LABEL, num, usd, labelize } from "@/lib/format"
 import { Guard, Can } from "@/components/erp/session"
 import { PageHeader, Section, KV, StatusBadge, Mono, Money, EmptyState, RowLink, Callout } from "@/components/erp/ui"
 import { LeadBanner } from "@/components/erp/customer-dialog"
+import { MarkLostButton } from "@/components/erp/mark-lost-dialog"
 import { CreditGatePanel } from "@/components/erp/crm-bits"
 import { WithParams } from "@/components/erp/params"
 import { useRun } from "@/components/erp/actions"
@@ -74,17 +75,7 @@ function Inquiry({ id }: { id: string }) {
             )}
             {(inq.status === "NEW" || inq.status === "COSTING" || inq.status === "QUOTED") && (
               <Can cap="crm.inquiry.create">
-                <Button
-                  variant="outline"
-                  onClick={() =>
-                    run((p) => {
-                      mutate((d) => void (d.inquiries.find((i) => i.id === inq.id)!.status = "LOST"), { actor_id: p.user.id, action: "CRM.INQUIRY.LOST", entity: "crm.inquiries", entity_ref: inq.inq_no })
-                      return null
-                    }, "Marked lost")
-                  }
-                >
-                  <XIcon /> Mark lost
-                </Button>
+                <MarkLostButton inquiryId={inq.id} inquiryNo={inq.inq_no} />
               </Can>
             )}
           </>
@@ -94,6 +85,14 @@ function Inquiry({ id }: { id: string }) {
         <Can cap="crm.customer.create">
           <LeadBanner inquiryId={inq.id} leadName={inq.lead_name ?? "Lead"} branchId={inq.branch_id} />
         </Can>
+      )}
+      {inq.status === "LOST" && (
+        <div className="mb-4">
+          <Callout tone="critical" title="Inquiry lost">
+            {inq.lost_reason ?? "No reason was recorded."}
+            {inq.lost_at && <span className="block text-xs opacity-80">Marked lost {fmtDateTime(inq.lost_at)}{inq.lost_by ? ` by ${ix.user.get(inq.lost_by)?.name ?? "—"}` : ""}</span>}
+          </Callout>
+        </div>
       )}
       {job && (
         <div className="mb-4">
