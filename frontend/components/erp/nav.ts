@@ -5,7 +5,7 @@ import {
   FolderOpenIcon, FileCheck2Icon, BadgeCheckIcon, ShipIcon, RadarIcon, AnchorIcon, LandmarkIcon, ScrollTextIcon, BanknoteIcon,
   TimerIcon, DoorOpenIcon, TruckIcon, ReceiptIcon, PackageCheckIcon, ContainerIcon, WarehouseIcon, PackagePlusIcon, BoxesIcon,
   BookLockIcon, ListChecksIcon, CoinsIcon, FileSpreadsheetIcon, HandCoinsIcon, WalletIcon, ShieldAlertIcon, LockKeyholeIcon,
-  BarChart3Icon, CarFrontIcon, SmartphoneIcon, HandshakeIcon, IdCardIcon, SteeringWheelIcon, ShieldCheckIcon, SmileIcon, KeyRoundIcon, UserCogIcon,
+  BarChart3Icon, CarFrontIcon, SmartphoneIcon, PenLineIcon, HandshakeIcon, IdCardIcon, SteeringWheelIcon, ShieldCheckIcon, SmileIcon, KeyRoundIcon, UserCogIcon,
 } from "lucide-react"
 import type { ModuleKey } from "@/lib/types"
 
@@ -124,16 +124,19 @@ export const NAV: NavGroup[] = [
     ],
   },
   {
-    label: "Field app",
+    label: "Field operations",
     items: [
-      { title: "Field app (drivers)", href: "/field", icon: SmartphoneIcon, cap: "field.pod" },
+      { title: "Driver trips", href: "/field", icon: SmartphoneIcon, cap: "field.pod" },
+      { title: "Capture e-POD", href: "/field/pod", icon: PenLineIcon, cap: "field.pod" },
+      { title: "Add trip expense", href: "/field/trip-expense", icon: HandCoinsIcon, cap: "field.trip_expense" },
+      { title: "Port gate-out", href: "/field/port-gate", icon: DoorOpenIcon, cap: ["field.port_gate", "customs.gate_pass.manage"] },
     ],
   },
   {
     label: "Administration",
     items: [
-      { title: "Permissions", href: "/admin/permissions", icon: KeyRoundIcon, cap: "rbac.role.view" },
       { title: "Users & scopes", href: "/admin/users", icon: UserCogIcon, cap: "rbac.role.view" },
+      { title: "Permissions", href: "/admin/permissions", icon: KeyRoundIcon, cap: "rbac.role.view" },
     ],
   },
 ]

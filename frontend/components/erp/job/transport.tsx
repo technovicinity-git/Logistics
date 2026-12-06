@@ -42,7 +42,7 @@ export function JobTransport({ job }: { job: Job }) {
                 <span className="mr-auto text-muted-foreground">
                   {t.status === "DISPATCHED" ? "Next: the driver starts the trip in the Field app." : "On the road. At the consignee, capture the e-POD (name, NID, photos, signature)."}
                 </span>
-                {t.status === "DISPATCHED" && <Button size="sm" variant="outline" nativeButton={false} render={<Link href="/field" />}><SmartphoneIcon /> Open Field app · Start trip</Button>}
+                {t.status === "DISPATCHED" && <Button size="sm" variant="outline" nativeButton={false} render={<Link href="/field" />}><SmartphoneIcon /> Open driver trips · Start trip</Button>}
                 <Button size="sm" nativeButton={false} render={<Link href={`/field/pod?trip=${t.id}`} />}><ClipboardCheckIcon /> Capture e-POD</Button>
               </div>
             )}

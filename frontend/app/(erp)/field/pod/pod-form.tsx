@@ -6,7 +6,8 @@ import { CameraIcon, CloudOffIcon, EraserIcon, MapPinIcon } from "lucide-react"
 import { capturePod } from "@/lib/transport"
 import { clientId, enqueue, isOffline, useOffline } from "@/lib/offline"
 import type { Pod } from "@/lib/types"
-import { EmptyState, Mono } from "@/components/erp/ui"
+import { EmptyState, Mono, PageHeader } from "@/components/erp/ui"
+import { OfflineToggle, SyncBanner } from "@/components/erp/offline-controls"
 import { useRun } from "@/components/erp/actions"
 import { useZodForm, ZForm, ZInput, ZSelect, ZSubmit, ZTextarea } from "@/components/erp/rhf"
 import { optText, text, z } from "@/lib/validation"
@@ -103,14 +104,16 @@ export function PodForm() {
   }
 
   return (
-    <ZForm form={form} onSubmit={submit} className="space-y-4">
-      <h1 className="text-lg font-semibold">Proof of delivery</h1>
+    <>
+    <PageHeader eyebrow="Field operations" title="Proof of delivery (e-POD)" description="Capture who received the cargo, its condition, photos and the consignee’s signature. Submitting delivers the trip and notifies the customer." actions={<OfflineToggle />} />
+    <SyncBanner />
+    <ZForm form={form} onSubmit={submit} className="max-w-2xl space-y-4">
       {offline && <div className="flex items-center gap-2 rounded-lg bg-amber-50 p-3 text-xs text-amber-900"><CloudOffIcon className="size-4" /> You’re offline. The POD is stored on this phone and synced later; nothing is lost.</div>}
       <div className="space-y-3 rounded-xl border bg-card p-4">
         <ZSelect name="tripId" label="Trip" options={trips.map((t) => ({ value: t.id, label: `${t.trip_no} · ${t.to}` }))} />
         <p className="text-xs text-muted-foreground">{trip.route} · <Mono>{trip.container_nos.join(", ")}</Mono></p>
-        <ZInput name="recipient_name" label="Received by (name)" inputClassName="h-11" autoComplete="off" />
-        <ZInput name="recipient_id" label="NID / staff ID" inputClassName="h-11" />
+        <ZInput name="recipient_name" label="Received by (name)" autoComplete="off" />
+        <ZInput name="recipient_id" label="NID / staff ID" />
         <ZSelect name="condition" label="Cargo condition" options={CONDITIONS.map(([v, l]) => ({ value: v, label: l }))} />
         {condition !== "GOOD" && <ZTextarea name="remarks" label="Describe the exception (raises a claim)" />}
         <Controller
@@ -119,7 +122,7 @@ export function PodForm() {
           render={({ field, fieldState }) => (
             <div className="grid gap-1.5">
               <span className="text-xs font-medium">Photos of cargo</span>
-              <label className={`flex h-11 cursor-pointer items-center justify-center gap-2 rounded-lg border border-dashed text-sm ${fieldState.error ? "border-destructive" : ""}`}>
+              <label className={`flex h-10 cursor-pointer items-center justify-center gap-2 rounded-lg border border-dashed text-sm ${fieldState.error ? "border-destructive" : ""}`}>
                 <CameraIcon className="size-4" /> {field.value ? `${field.value} photo(s) attached` : "Take or attach photos"}
                 <input type="file" accept="image/*" capture="environment" multiple className="sr-only" onChange={(e) => field.onChange(e.target.files?.length ?? 0)} onBlur={field.onBlur} />
               </label>
@@ -140,7 +143,8 @@ export function PodForm() {
         />
         <p className="flex items-center gap-1 text-xs text-muted-foreground"><MapPinIcon className="size-3.5" /> {geo ? `Geotag ${geo.lat.toFixed(4)}, ${geo.lng.toFixed(4)}` : "Geotag from last GPS ping (device location unavailable)"}</p>
       </div>
-      <ZSubmit className="h-12 w-full text-base">{offline ? "Save POD on device" : "Submit POD"}</ZSubmit>
+      <ZSubmit>{offline ? "Save POD on device" : "Submit POD"}</ZSubmit>
     </ZForm>
+    </>
   )
 }

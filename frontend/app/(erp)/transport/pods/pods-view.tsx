@@ -47,7 +47,7 @@ function Pods() {
         steps="Steps 20–21"
         title="Proof of delivery"
         description="e-PODs captured in the driver app: recipient name and ID, on-device signature, photos and a GPS geotag. PODs captured without signal queue on the device and sync with an idempotency key, so they’re never duplicated (FR-TRN-005/006)."
-        actions={<Button variant="outline" nativeButton={false} render={<Link href="/field" />}>Open field app</Button>}
+        actions={<Button variant="outline" nativeButton={false} render={<Link href="/field/pod" />}>Capture e-POD</Button>}
       />
       <div className="mb-4 grid grid-cols-2 gap-3 md:grid-cols-4">
         <Stat label="Awaiting POD" value={awaiting.length} />

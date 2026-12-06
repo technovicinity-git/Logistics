@@ -6,7 +6,8 @@ import { useDB } from "@/lib/store"
 import { EXPENSE_CATEGORIES, submitTripExpense } from "@/lib/transport"
 import { clientId, enqueue, isOffline } from "@/lib/offline"
 import { fmtDateTime, labelize } from "@/lib/format"
-import { EmptyState, Money, StatusBadge } from "@/components/erp/ui"
+import { EmptyState, Money, PageHeader, StatusBadge } from "@/components/erp/ui"
+import { OfflineToggle, SyncBanner } from "@/components/erp/offline-controls"
 import { useRun } from "@/components/erp/actions"
 import { useZodForm, ZForm, ZInput, ZSelect, ZSubmit } from "@/components/erp/rhf"
 import { optText, positive, z } from "@/lib/validation"
@@ -50,9 +51,10 @@ export function ExpenseForm() {
   }
 
   return (
-    <div className="space-y-4">
-      <h1 className="text-lg font-semibold">Trip expense</h1>
-      <ZForm form={form} onSubmit={submit} className="space-y-4">
+    <div>
+      <PageHeader eyebrow="Field operations" title="Trip expense" description="Record a road expense against a trip (toll, fuel, police, loading…). A voucher photo is required except for miscellaneous items; expenses are approved and settled against the driver advance." actions={<OfflineToggle />} />
+      <SyncBanner />
+      <ZForm form={form} onSubmit={submit} className="max-w-2xl space-y-4">
         <div className="space-y-3 rounded-xl border bg-card p-4">
           <ZSelect name="tripId" label="Trip" options={trips.map((t) => ({ value: t.id, label: `${t.trip_no} · ${t.route}` }))} />
           <Controller
@@ -62,19 +64,19 @@ export function ExpenseForm() {
               <div className="grid gap-1.5" role="radiogroup" aria-label="Category">
                 <span className="text-xs font-medium">Category</span>
                 <div className="grid grid-cols-4 gap-1.5">
-                  {EXPENSE_CATEGORIES.map((c) => <Button key={c} type="button" role="radio" aria-checked={field.value === c} variant={field.value === c ? "default" : "outline"} className="h-11" onClick={() => field.onChange(c)}>{labelize(c)}</Button>)}
+                  {EXPENSE_CATEGORIES.map((c) => <Button key={c} type="button" role="radio" aria-checked={field.value === c} variant={field.value === c ? "default" : "outline"} onClick={() => field.onChange(c)}>{labelize(c)}</Button>)}
                 </div>
               </div>
             )}
           />
-          <ZInput name="amount" label="Amount (BDT)" type="number" min={0} inputMode="numeric" inputClassName="h-11 text-lg" />
+          <ZInput name="amount" label="Amount (BDT)" type="number" min={0} inputMode="numeric" inputClassName="tabular" />
           <Controller
             control={form.control}
             name="photo"
             render={({ field, fieldState }) => (
               <div className="grid gap-1.5">
                 <span className="text-xs font-medium">{cat === "MISC" ? "Voucher photo (optional for misc.)" : "Voucher photo (required)"}</span>
-                <label className={`flex h-11 cursor-pointer items-center justify-center gap-2 rounded-lg border border-dashed text-sm ${fieldState.error ? "border-destructive" : ""}`}>
+                <label className={`flex h-10 cursor-pointer items-center justify-center gap-2 rounded-lg border border-dashed text-sm ${fieldState.error ? "border-destructive" : ""}`}>
                   <CameraIcon className="size-4" /> {field.value ? "Voucher attached ✓" : "Photograph the receipt"}
                   <input type="file" accept="image/*" capture="environment" className="sr-only" onChange={(e) => field.onChange(!!e.target.files?.length)} />
                 </label>
@@ -82,9 +84,9 @@ export function ExpenseForm() {
               </div>
             )}
           />
-          <ZInput name="note" label="Note" inputClassName="h-11" placeholder="e.g. Toll at Meghna bridge" />
+          <ZInput name="note" label="Note" placeholder="e.g. Toll at Meghna bridge" />
         </div>
-        <ZSubmit className="h-12 w-full text-base">Submit expense</ZSubmit>
+        <ZSubmit>Submit expense</ZSubmit>
       </ZForm>
       <section>
         <h2 className="mb-2 text-sm font-semibold text-muted-foreground">On this trip · advance <Money value={trip.driver_advance_bdt} decimals={0} /></h2>
