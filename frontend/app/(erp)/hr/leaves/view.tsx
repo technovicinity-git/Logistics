@@ -53,7 +53,7 @@ function Leaves() {
       <PageHeader
         eyebrow="HRM"
         title="Leaves"
-        description="Leave requests and balances. Requests start Pending; approved leave counts against the yearly balance, and approved unpaid leave is deducted in payroll. Defaults follow the Bangladesh Labour Act."
+        description="Leave requests and balances. Requests start Pending; approved leave counts against the yearly balance, and approved unpaid leave is deducted in payroll. Entitlements are set in Administration → Settings → HRM."
         actions={<Can cap="hr.manage"><Button onClick={() => setAdding(true)}><PlusIcon /> New leave request</Button></Can>}
       />
       <div className="mb-4 grid grid-cols-2 gap-3 md:grid-cols-4">

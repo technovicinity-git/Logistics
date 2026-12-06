@@ -3,7 +3,7 @@
 import { useState } from "react"
 import { PlusIcon, ReceiptIcon } from "lucide-react"
 import { useDB, nowISO } from "@/lib/store"
-import { submitExpense } from "@/lib/hrm"
+import { submitExpense, settingsOf } from "@/lib/hrm"
 import type { ExpenseCategory, HrExpense } from "@/lib/hrm-types"
 import { fmtDate, labelize } from "@/lib/format"
 import { useIndex } from "@/lib/lookups"
@@ -50,7 +50,7 @@ function Expenses() {
       <PageHeader
         eyebrow="HRM"
         title="Expense claims"
-        description="Out-of-pocket business expenses claimed by employees. Approved claims are reimbursed in the next payroll run. Claims above ৳5,000 need a receipt."
+        description={`Out-of-pocket business expenses claimed by employees. Approved claims are reimbursed in the next payroll run. Claims above ৳${settingsOf(db).expense_receipt_over.toLocaleString("en-IN")} need a receipt.`}
         actions={<Can cap="hr.manage"><Button onClick={() => setAdding(true)}><PlusIcon /> New expense claim</Button></Can>}
       />
       <div className="mb-4 grid grid-cols-2 gap-3 md:grid-cols-4">
@@ -77,20 +77,22 @@ function Expenses() {
   )
 }
 
-const schema = z
+const schemaFor = (receiptOver: number, max: number) =>
+  z
   .object({
     employee_id: pick("Employee"),
     date: pastDate("Date"),
     category: z.enum(["TRAVEL", "MEALS", "MOBILE", "OFFICE_SUPPLIES", "TRAINING", "MEDICAL", "OTHER"]),
-    amount_bdt: positive("Amount").max(500_000, "At most ৳5,00,000 per claim"),
+    amount_bdt: positive("Amount").max(max, `At most ৳${max.toLocaleString("en-IN")} per claim`),
     description: text("Description", 5, 300),
     receipt: z.boolean(),
   })
-  .refine((v) => !(v.amount_bdt > 5000) || v.receipt, { path: ["receipt"], message: "Claims above ৳5,000 need a receipt" })
+  .refine((v) => !(v.amount_bdt > receiptOver) || v.receipt, { path: ["receipt"], message: `Claims above ৳${receiptOver.toLocaleString("en-IN")} need a receipt` })
 
 function ExpenseForm({ close }: { close: () => void }) {
   const run = useRun()
-  const form = useZodForm(schema, { employee_id: "", date: "", category: "TRAVEL", amount_bdt: Number.NaN, description: "", receipt: false })
+  const cfg = settingsOf(useDB())
+  const form = useZodForm(schemaFor(cfg.expense_receipt_over, cfg.expense_max), { employee_id: "", date: "", category: "TRAVEL", amount_bdt: Number.NaN, description: "", receipt: false })
   return (
     <ZForm form={form} className="grid gap-3 sm:grid-cols-2" onSubmit={async (v) => { if (await run((p) => submitExpense(v, p), "Expense claim submitted")) close() }}>
       <div className="sm:col-span-2"><EmployeePicker /></div>

@@ -136,6 +136,7 @@ export const seedDB = {
   audit_events: as<T.AuditEvent[]>(audit_events),
   security_events: as<T.SecurityEvent[]>(security_events),
   page_permissions: [] as T.PagePermission[],
+  company_settings: null as Partial<import("./settings").CompanySettings> | null,
   ...buildHrmSeed(as<T.Employee[]>(employees), as<T.User[]>(users), meta.now.slice(0, 10)),
 }
 

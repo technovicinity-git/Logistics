@@ -1,5 +1,7 @@
 "use client"
 
+import { companyOf } from "@/lib/settings"
+
 import Link from "next/link"
 import { useState } from "react"
 import { useRouter } from "next/navigation"
@@ -144,7 +146,7 @@ function Quote({ id }: { id: string }) {
         <article className="rounded-xl border bg-card p-6 shadow-sm lg:col-span-2 print:border-0 print:shadow-none">
           <header className="flex flex-wrap items-start justify-between gap-4 border-b pb-4">
             <div>
-              <div className="text-lg font-semibold">Logistics ERP (demo company)</div>
+              <div className="text-lg font-semibold">{companyOf(db).name}</div>
               <div className="text-xs text-muted-foreground">{branch?.name} · {branch?.address}</div>
               <div className="text-xs text-muted-foreground">BIN {branch?.bin_no}</div>
             </div>

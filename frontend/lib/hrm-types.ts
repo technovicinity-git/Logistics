@@ -35,3 +35,46 @@ export interface HrAppraisal { id: ID; employee_id: ID; period: string; rating: 
 
 export type EmpDocKind = "NID" | "CV" | "CONTRACT" | "CERTIFICATE" | "PASSPORT" | "DRIVING_LICENCE" | "OTHER"
 export interface HrEmpDoc { id: ID; employee_id: ID; kind: EmpDocKind; number: string | null; expiry: string | null; file_name: string; uploaded_at: ISODate; uploaded_by: ID }
+
+/** Company-wide HRM rules (Administration → Settings → HRM). */
+export interface HrSettings {
+  /** Weekly days off, 0 = Sunday … 6 = Saturday (Bangladesh: Friday). */
+  weekly_off: number[]
+  office_start: string
+  office_end: string
+  /** Check-in later than office start + this many minutes is marked Late. */
+  late_after_min: number
+  leave_days: { CASUAL: number; SICK: number; EARNED: number; MATERNITY: number }
+  ot_multiplier: number
+  /** Monthly hours used for the basic hourly rate (Labour Act: 208). */
+  ot_divisor_hours: number
+  ot_daily_cap: number
+  /** Days in a month used to deduct absences / unpaid leave. */
+  unpaid_divisor_days: number
+  basic_min_pct: number
+  tds_monthly_threshold: number
+  tds_rate_pct: number
+  expense_receipt_over: number
+  expense_max: number
+  loan_max_pct: number
+  loan_max_instalments: number
+}
+
+export const DEFAULT_HR_SETTINGS: HrSettings = {
+  weekly_off: [5],
+  office_start: "09:00",
+  office_end: "17:00",
+  late_after_min: 15,
+  leave_days: { CASUAL: 10, SICK: 14, EARNED: 18, MATERNITY: 112 },
+  ot_multiplier: 2,
+  ot_divisor_hours: 208,
+  ot_daily_cap: 6,
+  unpaid_divisor_days: 30,
+  basic_min_pct: 50,
+  tds_monthly_threshold: 41_667,
+  tds_rate_pct: 5,
+  expense_receipt_over: 5000,
+  expense_max: 500_000,
+  loan_max_pct: 40,
+  loan_max_instalments: 36,
+}

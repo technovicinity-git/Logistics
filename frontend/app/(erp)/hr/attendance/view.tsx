@@ -1,19 +1,20 @@
 "use client"
 
 import { useState } from "react"
-import { CalendarCheckIcon, PencilIcon, PlusIcon } from "lucide-react"
+import { CalendarCheckIcon, PencilIcon } from "lucide-react"
 import { useDB, nowISO } from "@/lib/store"
-import { deleteHoliday, markAllPresent, saveHoliday, setAttendance } from "@/lib/hrm"
-import type { AttendanceStatus, HrHoliday } from "@/lib/hrm-types"
+import Link from "next/link"
+import { markAllPresent, setAttendance, settingsOf } from "@/lib/hrm"
+import type { AttendanceStatus } from "@/lib/hrm-types"
 import type { Employee } from "@/lib/types"
 import { fmtDate, labelize } from "@/lib/format"
 import { useRun } from "@/components/erp/actions"
 import { Can } from "@/components/erp/session"
-import { PageHeader, Section, StatusBadge, Stat, Callout } from "@/components/erp/ui"
+import { PageHeader, StatusBadge, Stat, Callout } from "@/components/erp/ui"
 import { DataTable, opts, type Column } from "@/components/erp/data-table"
-import { DeleteButton, EmpCell, FormDialog, HrmPage } from "@/components/erp/hrm-kit"
+import { EmpCell, FormDialog, HrmPage } from "@/components/erp/hrm-kit"
 import { useZodForm, ZForm, ZInput, ZSelect, ZSubmit } from "@/components/erp/rhf"
-import { isoDate, optText, text, z } from "@/lib/validation"
+import { optText, z } from "@/lib/validation"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { DialogFooter } from "@/components/ui/dialog"
@@ -36,9 +37,10 @@ function Attendance() {
   const today = nowISO().slice(0, 10)
   const [date, setDate] = useState(today)
   const [editing, setEditing] = useState<Row | null>(null)
-  const [holiday, setHoliday] = useState<HrHoliday | "new" | null>(null)
   const holidayToday = db.hr_holidays.find((h) => h.date === date)
-  const friday = new Date(date + "T00:00:00Z").getUTCDay() === 5
+  const cfg = settingsOf(db)
+  const weekday = new Date(date + "T00:00:00Z").getUTCDay()
+  const dayOff = cfg.weekly_off.includes(weekday)
   const onLeave = new Set(db.hr_leaves.filter((l) => l.status === "APPROVED" && l.from <= date && date <= l.to).map((l) => l.employee_id))
   const rows: Row[] = db.employees
     .filter((e) => e.status === "ACTIVE")
@@ -64,32 +66,12 @@ function Attendance() {
     { key: "act", header: "", noExport: true, cell: (r) => <Can cap="hr.manage"><Button size="xs" variant="ghost" onClick={(ev) => { ev.stopPropagation(); setEditing(r) }}><PencilIcon /> Mark</Button></Can> },
   ]
 
-  const holidays = [...db.hr_holidays].sort((a, b) => a.date.localeCompare(b.date))
-  const hcols: Column<HrHoliday>[] = [
-    { key: "d", header: "Date", cell: (h) => <span className={h.date < today ? "text-muted-foreground" : ""}>{fmtDate(h.date)}</span>, value: (h) => h.date },
-    { key: "n", header: "Holiday", cell: (h) => h.name, value: (h) => h.name },
-    { key: "k", header: "Type", cell: (h) => <StatusBadge value={h.kind} tone={h.kind === "PUBLIC" ? "blue" : "violet"} />, value: (h) => h.kind },
-    {
-      key: "a",
-      header: "",
-      noExport: true,
-      cell: (h) => (
-        <Can cap="hr.manage">
-          <span className="flex justify-end gap-0.5">
-            <Button size="xs" variant="ghost" onClick={() => setHoliday(h)}><PencilIcon /></Button>
-            <DeleteButton what={h.name} action={(p) => deleteHoliday(h.id, p)} />
-          </span>
-        </Can>
-      ),
-    },
-  ]
-
   return (
     <>
       <PageHeader
         eyebrow="HRM"
         title="Attendance & holidays"
-        description="Daily check-in / check-out per employee. Approved leave shows automatically; absent days are deducted in payroll. Friday is the weekly holiday."
+        description={`Daily check-in / check-out per employee. Office hours ${cfg.office_start}–${cfg.office_end}; a check-in more than ${cfg.late_after_min} min late is marked Late. Approved leave shows automatically; absent days are deducted in payroll.`}
         actions={
           <div className="flex items-center gap-2">
             <Input type="date" value={date} max={today} onChange={(e) => setDate(e.target.value || today)} aria-label="Attendance date" className="w-40" />
@@ -101,9 +83,9 @@ function Attendance() {
           </div>
         }
       />
-      {(holidayToday || friday) && (
+      {(holidayToday || dayOff) && (
         <div className="mb-4">
-          <Callout tone="info" title={holidayToday ? `Holiday: ${holidayToday.name}` : "Friday — weekly holiday"}>Attendance isn’t expected on this day.</Callout>
+          <Callout tone="info" title={holidayToday ? `Holiday: ${holidayToday.name}` : `${["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"][weekday]} — weekly day off`}>Attendance isn’t expected on this day.</Callout>
         </div>
       )}
       <div className="mb-4 grid grid-cols-2 gap-3 md:grid-cols-5">
@@ -124,15 +106,10 @@ function Attendance() {
         ]}
         exportName={`attendance-${date}`}
       />
-      <Section title="Holiday calendar" description={`${holidays.filter((h) => h.date >= today).length} upcoming`} className="mt-6" action={<Can cap="hr.manage"><Button size="sm" variant="outline" onClick={() => setHoliday("new")}><PlusIcon /> Add holiday</Button></Can>} contentClassName="px-0">
-        <DataTable rows={holidays} columns={hcols} rowKey={(h) => h.id} exportName="holidays" pageSize={12} />
-      </Section>
+      <p className="mt-3 text-xs text-muted-foreground">Office hours, the late threshold, weekly days off and the holiday calendar are set in <Link href="/admin/settings?tab=hrm" className="text-primary hover:underline">Administration → Settings → HRM</Link>.</p>
 
       <FormDialog open={!!editing} onOpenChange={(o) => !o && setEditing(null)} title={editing ? `Attendance · ${editing.e.name}` : ""} description={fmtDate(date)}>
         {(close) => editing && <AttendanceForm row={editing} date={date} close={close} />}
-      </FormDialog>
-      <FormDialog open={!!holiday} onOpenChange={(o) => !o && setHoliday(null)} title={holiday && holiday !== "new" ? "Edit holiday" : "Add holiday"}>
-        {(close) => holiday && <HolidayForm h={holiday === "new" ? null : holiday} close={close} />}
       </FormDialog>
     </>
   )
@@ -166,24 +143,6 @@ function AttendanceForm({ row, date, close }: { row: Row; date: string; close: (
       <DialogFooter className="sm:col-span-2">
         <Button type="button" variant="outline" onClick={close}>Cancel</Button>
         <ZSubmit>Save</ZSubmit>
-      </DialogFooter>
-    </ZForm>
-  )
-}
-
-const holSchema = z.object({ date: isoDate("Date"), name: text("Holiday name", 3, 80), kind: z.enum(["PUBLIC", "COMPANY"]) })
-
-function HolidayForm({ h, close }: { h: HrHoliday | null; close: () => void }) {
-  const run = useRun()
-  const form = useZodForm(holSchema, h ? { date: h.date, name: h.name, kind: h.kind } : { date: "", name: "", kind: "PUBLIC" })
-  return (
-    <ZForm form={form} className="grid gap-3 sm:grid-cols-2" onSubmit={async (v) => { if (await run((p) => saveHoliday(v, h?.id ?? null, p), h ? "Holiday updated" : "Holiday added")) close() }}>
-      <ZInput name="date" label="Date" type="date" />
-      <ZSelect name="kind" label="Type" options={[{ value: "PUBLIC", label: "Public holiday" }, { value: "COMPANY", label: "Company holiday" }]} />
-      <ZInput name="name" label="Holiday name" className="sm:col-span-2" placeholder="e.g. Victory Day" />
-      <DialogFooter className="sm:col-span-2">
-        <Button type="button" variant="outline" onClick={close}>Cancel</Button>
-        <ZSubmit>{h ? "Save changes" : "Add holiday"}</ZSubmit>
       </DialogFooter>
     </ZForm>
   )

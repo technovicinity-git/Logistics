@@ -8,25 +8,18 @@ import type { HrDepartment, HrDesignation } from "@/lib/hrm-types"
 import { useIndex } from "@/lib/lookups"
 import { useRun } from "@/components/erp/actions"
 import { Can } from "@/components/erp/session"
-import { PageHeader, Section, Stat } from "@/components/erp/ui"
+import { Section, Stat } from "@/components/erp/ui"
 import { DataTable, type Column } from "@/components/erp/data-table"
-import { DeleteButton, FormDialog, HrmPage } from "@/components/erp/hrm-kit"
+import { DeleteButton, FormDialog } from "@/components/erp/hrm-kit"
 import { useZodForm, ZCombobox, ZForm, ZInput, ZSelect, ZSubmit, ZTextarea } from "@/components/erp/rhf"
 import { optText, pick, text, z } from "@/lib/validation"
 import { Button } from "@/components/ui/button"
 import { DialogFooter } from "@/components/ui/dialog"
 
-export function DepartmentsView() {
-  return (
-    <HrmPage>
-      <Departments />
-    </HrmPage>
-  )
-}
-
 const GRADES = ["M1", "M2", "E1", "E2", "E3"]
 
-function Departments() {
+/** Settings → HRM → Departments: departments (with heads) and designations (with grades). */
+export function DepartmentsPanel() {
   const db = useDB()
   const ix = useIndex()
   const [dep, setDep] = useState<HrDepartment | "new" | null>(null)
@@ -75,7 +68,6 @@ function Departments() {
 
   return (
     <>
-      <PageHeader eyebrow="HRM" title="Departments & designations" description="The organisation structure: departments with their heads, and the designations (job titles and grades) used on employee records." />
       <div className="mb-4 grid grid-cols-2 gap-3 md:grid-cols-4">
         <Stat label="Departments" value={db.hr_departments.length} />
         <Stat label="Designations" value={db.hr_designations.length} />

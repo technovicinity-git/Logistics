@@ -1,8 +1,6 @@
-import type { Metadata } from "next"
-import { DepartmentsView } from "./view"
+import { redirect } from "next/navigation"
 
-export const metadata: Metadata = { title: "Departments & designations" }
-
+/** Moved into Administration → Settings. */
 export default function Page() {
-  return <DepartmentsView />
+  redirect("/admin/settings?tab=hrm")
 }

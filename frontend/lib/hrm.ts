@@ -7,6 +7,7 @@ import type { DB } from "./seed"
 import type { EffectivePermissions } from "./rbac"
 import type { Problem } from "./workflow"
 import type * as H from "./hrm-types"
+import { DEFAULT_HR_SETTINGS } from "./hrm-types"
 
 const problem = (status: number, title: string, detail: string, code: string): Problem => ({ status, title, detail, code })
 const need = (p: EffectivePermissions) => (p.capabilities.includes("hr.manage") ? null : problem(403, "Forbidden", "Missing capability hr.manage.", "RBAC_CAPABILITY_MISSING"))
@@ -17,26 +18,32 @@ const overlaps = (a1: string, a2: string, b1: string, b2: string) => a1 <= b2 &&
 
 /* ---------------- leave rules (Bangladesh Labour Act defaults) ---------------- */
 
-export const LEAVE_TYPES: { type: H.LeaveType; label: string; days: number | null; paid: boolean }[] = [
-  { type: "CASUAL", label: "Casual leave", days: 10, paid: true },
-  { type: "SICK", label: "Sick leave", days: 14, paid: true },
-  { type: "EARNED", label: "Earned (annual) leave", days: 18, paid: true },
-  { type: "MATERNITY", label: "Maternity leave", days: 112, paid: true },
-  { type: "UNPAID", label: "Unpaid leave", days: null, paid: false },
+/** Settings, falling back to defaults for older saved demo data. */
+export const settingsOf = (db: DB): H.HrSettings => ({ ...DEFAULT_HR_SETTINGS, ...(db.hr_settings ?? {}), leave_days: { ...DEFAULT_HR_SETTINGS.leave_days, ...(db.hr_settings?.leave_days ?? {}) } })
+
+export const LEAVE_TYPES: { type: H.LeaveType; label: string; paid: boolean }[] = [
+  { type: "CASUAL", label: "Casual leave", paid: true },
+  { type: "SICK", label: "Sick leave", paid: true },
+  { type: "EARNED", label: "Earned (annual) leave", paid: true },
+  { type: "MATERNITY", label: "Maternity leave", paid: true },
+  { type: "UNPAID", label: "Unpaid leave", paid: false },
 ]
+const entitlement = (db: DB, t: H.LeaveType) => (t === "UNPAID" ? null : settingsOf(db).leave_days[t])
 
 /** Days used / left this calendar year per leave type (approved + pending count as used). */
 export function leaveBalance(db: DB, employeeId: string, year: string) {
-  return LEAVE_TYPES.map((t) => {
+  return LEAVE_TYPES.map((t0) => {
+    const t = { ...t0, days: entitlement(db, t0.type) }
     const used = (db.hr_leaves ?? []).filter((l) => l.employee_id === employeeId && l.type === t.type && l.status !== "REJECTED" && l.from.startsWith(year)).reduce((s, l) => s + l.days, 0)
     return { ...t, used, left: t.days == null ? null : Math.max(0, t.days - used) }
   })
 }
 
-/** Hourly overtime rate: Bangladesh Labour Act s.108 — twice the ordinary basic hourly rate (basic ÷ 208 h). */
+/** Hourly overtime rate: Bangladesh Labour Act s.108 — the multiplier × basic hourly rate (basic ÷ monthly hours). */
 export const overtimeRate = (db: DB, employeeId: string) => {
   const s = (db.hr_salaries ?? []).find((x) => x.employee_id === employeeId)
-  return s ? Math.round(((s.basic / 208) * 2) * 100) / 100 : 0
+  const cfg = settingsOf(db)
+  return s ? Math.round((s.basic / cfg.ot_divisor_hours) * cfg.ot_multiplier * 100) / 100 : 0
 }
 export const grossOf = (s: H.HrSalary | undefined) => (s ? s.basic + s.house_rent + s.medical + s.conveyance + s.other : 0)
 
@@ -144,12 +151,18 @@ export function setAttendance(f: { employee_id: string; date: string; status: H.
   const timed = f.status === "PRESENT" || f.status === "LATE" || f.status === "HALF_DAY"
   if (timed && !f.check_in) return problem(422, "Check-in required", "Give the check-in time.", "VALIDATION")
   if (timed && f.check_out && f.check_out <= f.check_in) return problem(422, "Check the times", "Check-out must be after check-in.", "VALIDATION")
+  // Present but after office start + grace → Late.
+  const cfg = settingsOf(getDB())
+  const [h, m] = cfg.office_start.split(":").map(Number)
+  const lateFrom = h * 60 + m + cfg.late_after_min
+  const inMin = f.check_in ? Number(f.check_in.slice(0, 2)) * 60 + Number(f.check_in.slice(3, 5)) : 0
+  const status: H.AttendanceStatus = f.status === "PRESENT" && f.check_in && inMin > lateFrom ? "LATE" : f.status
   mutate((d) => {
-    const row = { employee_id: f.employee_id, date: f.date, status: f.status, check_in: timed ? f.check_in : null, check_out: timed ? f.check_out || null : null, note: f.note.trim() || null }
+    const row = { employee_id: f.employee_id, date: f.date, status, check_in: timed ? f.check_in : null, check_out: timed ? f.check_out || null : null, note: f.note.trim() || null }
     const x = d.hr_attendance.find((y) => y.employee_id === f.employee_id && y.date === f.date)
     if (x) Object.assign(x, row)
     else d.hr_attendance.push({ id: newId(), ...row })
-  }, audit(p, "HR.ATTENDANCE.SET", "hr.attendance", `${empName(f.employee_id)} · ${f.date}`, { status: f.status }))
+  }, audit(p, "HR.ATTENDANCE.SET", "hr.attendance", `${empName(f.employee_id)} · ${f.date}`, { status }))
   return null
 }
 
@@ -162,7 +175,8 @@ export function markAllPresent(date: string, p: EffectivePermissions) {
   const missing = db.employees.filter((e) => e.status === "ACTIVE" && !db.hr_attendance.some((a) => a.employee_id === e.id && a.date === date))
   if (!missing.length) return problem(409, "Nothing to mark", "Everyone already has attendance for this day.", "STATE_INVALID")
   mutate((d) => {
-    for (const e of missing) d.hr_attendance.push({ id: newId(), employee_id: e.id, date, status: "PRESENT", check_in: "09:00", check_out: "17:00", note: null })
+    const cfg = settingsOf(db)
+    for (const e of missing) d.hr_attendance.push({ id: newId(), employee_id: e.id, date, status: "PRESENT", check_in: cfg.office_start, check_out: cfg.office_end, note: null })
   }, audit(p, "HR.ATTENDANCE.BULK_PRESENT", "hr.attendance", date, { count: missing.length }))
   return null
 }
@@ -213,7 +227,8 @@ export function requestOvertime(f: { employee_id: string; date: string; hours: n
   if (f.date > nowISO().slice(0, 10)) return problem(422, "Future date", "Record overtime after it is worked.", "VALIDATION")
   const db = getDB()
   const sameDay = db.hr_overtime.filter((o) => o.employee_id === f.employee_id && o.date === f.date && o.status !== "REJECTED").reduce((s, o) => s + o.hours, 0)
-  if (sameDay + f.hours > 6) return problem(422, "Too many hours", "Overtime is capped at 6 hours a day.", "VALIDATION")
+  const cap = settingsOf(db).ot_daily_cap
+  if (sameDay + f.hours > cap) return problem(422, "Too many hours", `Overtime is capped at ${cap} hours a day.`, "VALIDATION")
   mutate((d) => {
     d.hr_overtime.push({ id: newId(), ...f, reason: f.reason.trim(), status: "PENDING", requested_at: nowISO(), decided_by: null, decided_at: null, decision_note: null })
   }, audit(p, "HR.OVERTIME.REQUEST", "hr.overtime", `${empName(f.employee_id)} · ${f.date} ${f.hours} h`))
@@ -224,7 +239,9 @@ export function submitExpense(f: { employee_id: string; date: string; category: 
   const err = need(p)
   if (err) return err
   if (f.date > nowISO().slice(0, 10)) return problem(422, "Future date", "Claim an expense after it is spent.", "VALIDATION")
-  if (f.amount_bdt > 5000 && !f.receipt) return problem(422, "Receipt required", "Claims above ৳5,000 need a receipt.", "VALIDATION")
+  const cfg = settingsOf(getDB())
+  if (f.amount_bdt > cfg.expense_max) return problem(422, "Too large", `A single claim can be at most ৳${cfg.expense_max.toLocaleString("en-IN")}.`, "VALIDATION")
+  if (f.amount_bdt > cfg.expense_receipt_over && !f.receipt) return problem(422, "Receipt required", `Claims above ৳${cfg.expense_receipt_over.toLocaleString("en-IN")} need a receipt.`, "VALIDATION")
   mutate((d) => {
     d.hr_expenses.push({ id: newId(), ...f, description: f.description.trim(), status: "PENDING", requested_at: nowISO(), paid_in: null, decided_by: null, decided_at: null, decision_note: null })
   }, audit(p, "HR.EXPENSE.SUBMIT", "hr.expenses", `${empName(f.employee_id)} · ৳${f.amount_bdt}`))
@@ -239,7 +256,10 @@ export function requestLoan(f: { employee_id: string; kind: H.HrLoan["kind"]; am
   if (open) return problem(409, "Loan already open", `${empName(f.employee_id)} already has an open ${open.kind.toLowerCase()} of ৳${open.amount_bdt.toLocaleString("en-IN")}.`, "DUPLICATE")
   const gross = grossOf(db.hr_salaries.find((s) => s.employee_id === f.employee_id))
   const monthly = Math.ceil(f.amount_bdt / f.instalments)
-  if (gross && monthly > gross * 0.4) return problem(422, "Instalment too high", `The monthly instalment (৳${monthly.toLocaleString("en-IN")}) can’t exceed 40 % of gross salary (৳${Math.floor(gross * 0.4).toLocaleString("en-IN")}). Use more instalments.`, "VALIDATION")
+  const cfg = settingsOf(db)
+  if (f.instalments > cfg.loan_max_instalments) return problem(422, "Too many instalments", `At most ${cfg.loan_max_instalments} instalments.`, "VALIDATION")
+  const cap = gross * (cfg.loan_max_pct / 100)
+  if (gross && monthly > cap) return problem(422, "Instalment too high", `The monthly instalment (৳${monthly.toLocaleString("en-IN")}) can’t exceed ${cfg.loan_max_pct} % of gross salary (৳${Math.floor(cap).toLocaleString("en-IN")}). Use more instalments.`, "VALIDATION")
   mutate((d) => {
     d.hr_loans.push({ id: newId(), ...f, reason: f.reason.trim(), monthly_bdt: monthly, repaid_bdt: 0, status: "PENDING", requested_at: nowISO(), decided_by: null, decided_at: null, decision_note: null })
   }, audit(p, "HR.LOAN.REQUEST", "hr.loans", `${empName(f.employee_id)} · ${f.kind} ৳${f.amount_bdt}`))
@@ -321,7 +341,8 @@ export function saveSalary(f: Omit<H.HrSalary, "effective_from"> & { effective_f
   if (err) return err
   const total = grossOf(f as H.HrSalary)
   if (total <= 0) return problem(422, "Salary required", "The salary must be more than 0.", "VALIDATION")
-  if (f.basic < total * 0.5) return problem(422, "Basic too low", "Basic should be at least 50 % of gross (it drives overtime and gratuity).", "VALIDATION")
+  const pct = settingsOf(getDB()).basic_min_pct
+  if (f.basic < total * (pct / 100)) return problem(422, "Basic too low", `Basic should be at least ${pct} % of gross (it drives overtime and gratuity).`, "VALIDATION")
   const before = getDB().hr_salaries.find((s) => s.employee_id === f.employee_id)
   mutate((d) => {
     const x = d.hr_salaries.find((s) => s.employee_id === f.employee_id)
@@ -344,13 +365,14 @@ export function payslipFor(db: DB, employeeId: string, period: string) {
     .reduce((t, l) => t + daysBetween(l.from < `${period}-01` ? `${period}-01` : l.from, l.to > monthEnd ? monthEnd : l.to), 0)
   const absent = db.hr_attendance.filter((a) => a.employee_id === employeeId && a.status === "ABSENT" && a.date.startsWith(period)).length
   const unpaidDays = unpaidLeave + absent
-  const unpaid = Math.round((salary / 30) * unpaidDays)
+  const cfg = settingsOf(db)
+  const unpaid = Math.round((salary / cfg.unpaid_divisor_days) * unpaidDays)
   const loans = db.hr_loans.filter((l) => l.employee_id === employeeId && l.status === "APPROVED" && l.start_month <= period && l.repaid_bdt < l.amount_bdt)
   const loan = loans.reduce((t, l) => t + Math.min(l.monthly_bdt, l.amount_bdt - l.repaid_bdt), 0)
   const expenses = db.hr_expenses.filter((x) => x.employee_id === employeeId && x.status === "APPROVED")
   const reimbursement = expenses.reduce((t, x) => t + x.amount_bdt, 0)
   const gross = salary + overtime
-  const tds = gross > 41_667 ? Math.round(gross * 0.05) : 0 // above BDT 5 lakh a year
+  const tds = gross > cfg.tds_monthly_threshold ? Math.round(gross * (cfg.tds_rate_pct / 100)) : 0
   const net = gross - unpaid - tds - loan + reimbursement
   return { salary, otHours, overtime, unpaidDays, unpaid, loan, reimbursement, gross, tds, net, loanIds: loans.map((l) => l.id), expenseIds: expenses.map((x) => x.id) }
 }
@@ -426,5 +448,22 @@ export function deleteEmpDoc(id: string, p: EffectivePermissions) {
   mutate((d) => {
     d.hr_emp_docs = d.hr_emp_docs.filter((y) => y.id !== id)
   }, audit(p, "HR.DOCUMENT.DELETE", "hr.employee_documents", `${empName(x.employee_id)} · ${x.kind}`))
+  return null
+}
+
+/* ---------------- settings ---------------- */
+
+export function saveHrSettings(patch: Partial<H.HrSettings>, p: EffectivePermissions) {
+  const err = need(p)
+  if (err) return err
+  const cur = settingsOf(getDB())
+  const next = { ...cur, ...patch, leave_days: { ...cur.leave_days, ...(patch.leave_days ?? {}) } }
+  if (next.office_end <= next.office_start) return problem(422, "Check office hours", "Office end must be after office start.", "VALIDATION")
+  if (next.weekly_off.length > 3) return problem(422, "Too many days off", "At most 3 weekly days off.", "VALIDATION")
+  const changed = (Object.keys(patch) as (keyof H.HrSettings)[]).filter((k) => JSON.stringify(cur[k]) !== JSON.stringify(next[k]))
+  if (!changed.length) return problem(422, "Nothing changed", "Change a value before saving.", "VALIDATION")
+  mutate((d) => {
+    d.hr_settings = next
+  }, audit(p, "HR.SETTINGS.UPDATE", "hr.settings", changed.join(", "), Object.fromEntries(changed.map((k) => [k, next[k]])), Object.fromEntries(changed.map((k) => [k, cur[k]]))))
   return null
 }

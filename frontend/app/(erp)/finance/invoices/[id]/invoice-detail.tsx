@@ -1,5 +1,7 @@
 "use client"
 
+import { companyOf } from "@/lib/settings"
+
 import Link from "next/link"
 import { useState } from "react"
 import { ArrowLeftIcon, CheckCircle2Icon, CheckIcon, FileMinus2Icon, LockIcon, PrinterIcon, StampIcon, XCircleIcon, XIcon } from "lucide-react"
@@ -110,7 +112,7 @@ function Inv({ id }: { id: string }) {
           <div className="grid gap-4 border-b py-3 sm:grid-cols-2">
             <div className="space-y-1.5">
               <BL bnText="নিবন্ধিত ব্যক্তির নাম" en="Registered person (supplier)" />
-              <div className="font-medium">Logistics ERP (demo company) — {branch?.name}</div>
+              <div className="font-medium">{companyOf(db).name} — {branch?.name}</div>
               <BL bnText="বিআইএন" en="BIN" />
               <Mono>{branch?.bin_no}</Mono>
               <BL bnText="চালানপত্র ইস্যুর ঠিকানা" en="Address of issue" />

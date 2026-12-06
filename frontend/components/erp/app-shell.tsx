@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation"
 import { Suspense, useMemo, useState, useTransition, type ReactNode } from "react"
 import { BellIcon, ChevronsUpDownIcon, LogOutIcon, RotateCcwIcon, ShieldCheckIcon, UserRoundCogIcon, ClockIcon, PackageIcon } from "lucide-react"
 import { NAV } from "./nav"
-import { pageFor } from "@/lib/page-perms"
+import { SidebarNav } from "./sidebar-nav"
 import { useSession } from "./session"
 import { Omnibox } from "./omnibox"
 import { cn } from "@/lib/utils"
@@ -16,8 +16,7 @@ import { fmtDateTime, initials } from "@/lib/format"
 import { DEMO_NOW, reference } from "@/lib/seed"
 import { logout, switchPersona } from "@/app/actions/auth"
 import {
-  Sidebar, SidebarContent, SidebarFooter, SidebarGroup, SidebarGroupLabel, SidebarHeader, SidebarInset, SidebarMenu,
-  SidebarMenuButton, SidebarMenuItem, SidebarProvider, SidebarTrigger, SidebarRail,
+  Sidebar, SidebarContent, SidebarFooter, SidebarHeader, SidebarInset, SidebarProvider, SidebarTrigger, SidebarRail,
 } from "@/components/ui/sidebar"
 import { Button } from "@/components/ui/button"
 import { Separator } from "@/components/ui/separator"
@@ -28,11 +27,6 @@ import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } f
 import { ThemeToggle } from "@/components/erp/theme-toggle"
 import { ROLES_ENFORCED } from "@/lib/access-mode"
 
-/** Only the most specific menu entry is active: /hr/leaves lights "Leaves", not also "Payroll" (/hr). */
-const ALL_HREFS = NAV.flatMap((g) => g.items.map((i) => i.href))
-function isActive(pathname: string, href: string) {
-  return pageFor(pathname, ALL_HREFS) === href
-}
 
 export function AppShell({ children }: { children: ReactNode }) {
   const { perms, loading, has, sees, canPage } = useSession()
@@ -71,7 +65,7 @@ export function AppShell({ children }: { children: ReactNode }) {
                 </div>
               ))
             : (
-                <Suspense fallback={<NavGroups groups={groups} pathname="" />}>
+                <Suspense fallback={<SidebarNav groups={groups} pathname="" />}>
                   <ActiveNav groups={groups} />
                 </Suspense>
               )}
@@ -273,32 +267,5 @@ type NavGroup = (typeof NAV)[number]
 
 /** usePathname is request data: read it inside Suspense so dynamic routes can prerender the shell. */
 function ActiveNav({ groups }: { groups: NavGroup[] }) {
-  return <NavGroups groups={groups} pathname={usePathname()} />
-}
-
-function NavGroups({ groups, pathname }: { groups: NavGroup[]; pathname: string }) {
-  return (
-    <>
-      {groups.map((g) => (
-                <SidebarGroup key={g.label} className="py-1">
-                  <SidebarGroupLabel className="text-sidebar-foreground/50">{g.label}</SidebarGroupLabel>
-                  <SidebarMenu>
-                    {g.items.map((i) => (
-                      <SidebarMenuItem key={i.href}>
-                        <SidebarMenuButton
-                          isActive={isActive(pathname, i.href)}
-                          tooltip={i.title}
-                          render={<Link href={i.href} />}
-                          className="data-active:bg-sidebar-primary data-active:text-white"
-                        >
-                          <i.icon aria-hidden />
-                          <span>{i.title}</span>
-                        </SidebarMenuButton>
-                      </SidebarMenuItem>
-                    ))}
-                  </SidebarMenu>
-                </SidebarGroup>
-              ))}
-    </>
-  )
+  return <SidebarNav groups={groups} pathname={usePathname()} />
 }

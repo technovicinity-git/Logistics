@@ -1,5 +1,6 @@
 /* Demo HRM data generated from the employee master (deterministic: same on server and client). */
 import type * as H from "./hrm-types"
+import { DEFAULT_HR_SETTINGS } from "./hrm-types"
 import type { Employee, User } from "./types"
 
 function rng(seed: number) {
@@ -161,5 +162,5 @@ export function buildHrmSeed(employees: Employee[], users: User[], today: string
   for (const e of active.filter((x) => x.type === "DRIVER" && x.licence_no))
     hr_emp_docs.push({ id: id("edc", hr_emp_docs.length + 1), employee_id: e.id, kind: "DRIVING_LICENCE", number: e.licence_no, expiry: e.licence_expiry, file_name: `${e.emp_no}_DL.pdf`, uploaded_at: at(e.join_date), uploaded_by: admin })
 
-  return { hr_departments, hr_designations, hr_salaries, hr_attendance, hr_holidays: HOLIDAYS_2026, hr_leaves, hr_overtime, hr_expenses, hr_assets, hr_loans, hr_appraisals, hr_emp_docs }
+  return { hr_settings: { ...DEFAULT_HR_SETTINGS } as H.HrSettings, hr_departments, hr_designations, hr_salaries, hr_attendance, hr_holidays: HOLIDAYS_2026, hr_leaves, hr_overtime, hr_expenses, hr_assets, hr_loans, hr_appraisals, hr_emp_docs }
 }

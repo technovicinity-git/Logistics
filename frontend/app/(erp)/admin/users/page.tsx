@@ -1,8 +1,6 @@
-import type { Metadata } from "next"
-import { UsersView } from "./users-view"
+import { redirect } from "next/navigation"
 
-export const metadata: Metadata = { title: "Users & scopes" }
-
+/** Moved into Administration → Settings. */
 export default function Page() {
-  return <UsersView />
+  redirect("/admin/settings?tab=users")
 }

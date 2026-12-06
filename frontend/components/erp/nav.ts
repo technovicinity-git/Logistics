@@ -5,7 +5,7 @@ import {
   FolderOpenIcon, FileCheck2Icon, BadgeCheckIcon, ShipIcon, RadarIcon, AnchorIcon, LandmarkIcon, ScrollTextIcon, BanknoteIcon,
   TimerIcon, DoorOpenIcon, TruckIcon, ReceiptIcon, PackageCheckIcon, ContainerIcon, WarehouseIcon, PackagePlusIcon, BoxesIcon,
   BookLockIcon, ListChecksIcon, CoinsIcon, FileSpreadsheetIcon, HandCoinsIcon, WalletIcon, ShieldAlertIcon, LockKeyholeIcon,
-  BarChart3Icon, CarFrontIcon, SmartphoneIcon, PenLineIcon, HandshakeIcon, IdCardIcon, SteeringWheelIcon, Building2Icon, CalendarCheckIcon, PlaneTakeoffIcon, ClockIcon, BadgeDollarSignIcon, ReceiptTextIcon, LaptopIcon, StarIcon, FileUserIcon, ShieldCheckIcon, SmileIcon, KeyRoundIcon, UserCogIcon,
+  BarChart3Icon, CarFrontIcon, SmartphoneIcon, PenLineIcon, HandshakeIcon, IdCardIcon, SteeringWheelIcon, SettingsIcon, CalendarCheckIcon, PlaneTakeoffIcon, ClockIcon, BadgeDollarSignIcon, ReceiptTextIcon, LaptopIcon, StarIcon, FileUserIcon, ShieldCheckIcon, SmileIcon,
 } from "lucide-react"
 import type { ModuleKey } from "@/lib/types"
 
@@ -18,30 +18,30 @@ export interface NavItem {
 }
 export interface NavGroup {
   label: string
+  /** Icon shown on the group's dropdown header (and alone when the sidebar is collapsed). */
+  icon: LucideIcon
+  /** Heading the group sits under: Commercial, Operations, Back office, Administration. */
+  section?: string
   module?: ModuleKey
+  /** Show the items directly instead of inside a dropdown (Overview, Administration). */
+  flat?: boolean
   items: NavItem[]
 }
 
 export const NAV: NavGroup[] = [
   {
     label: "Overview",
+    icon: LayoutDashboardIcon,
+    flat: true,
     items: [
       { title: "Dashboard", href: "/", icon: LayoutDashboardIcon },
       { title: "Approvals inbox", href: "/approvals", icon: CheckCheckIcon },
     ],
   },
   {
-    label: "Customers",
-    items: [
-      { title: "Customers & KYC", href: "/crm/customers", icon: UsersIcon, cap: "crm.customer.view" },
-      { title: "Receivables & receipts", href: "/finance/receivables", icon: HandCoinsIcon, cap: "finance.ar.view", steps: "Step 28" },
-      { title: "Claims & disputes", href: "/finance/claims", icon: ShieldAlertIcon, cap: ["finance.claim.manage", "finance.invoice.view"], steps: "Step 30" },
-      { title: "Customer feedback", href: "/feedback", icon: SmileIcon, cap: "feedback.view", steps: "Step 35" },
-      { title: "Customer portal (view as)", href: "/portal", icon: HandshakeIcon, cap: "portal.home" },
-    ],
-  },
-  {
-    label: "M1 · CRM & Quotation",
+    label: "Sales & CRM",
+    icon: MessageSquareQuoteIcon,
+    section: "Commercial",
     module: "M1",
     items: [
       { title: "Inquiries", href: "/crm/inquiries", icon: MessageSquareQuoteIcon, cap: "crm.inquiry.view", steps: "Step 1" },
@@ -51,7 +51,21 @@ export const NAV: NavGroup[] = [
     ],
   },
   {
-    label: "M2 · Jobs & Documents",
+    label: "Customers",
+    icon: UsersIcon,
+    section: "Commercial",
+    items: [
+      { title: "Customers & KYC", href: "/crm/customers", icon: UsersIcon, cap: "crm.customer.view" },
+      { title: "Receivables & receipts", href: "/finance/receivables", icon: HandCoinsIcon, cap: "finance.ar.view", steps: "Step 28" },
+      { title: "Claims & disputes", href: "/finance/claims", icon: ShieldAlertIcon, cap: ["finance.claim.manage", "finance.invoice.view"], steps: "Step 30" },
+      { title: "Customer feedback", href: "/feedback", icon: SmileIcon, cap: "feedback.view", steps: "Step 35" },
+      { title: "Customer portal (view as)", href: "/portal", icon: HandshakeIcon, cap: "portal.home" },
+    ],
+  },
+  {
+    label: "Jobs & documents",
+    icon: FolderOpenIcon,
+    section: "Operations",
     module: "M2",
     items: [
       { title: "Job files", href: "/jobs", icon: FolderOpenIcon, cap: "jobs.job.view", steps: "Step 4" },
@@ -60,7 +74,9 @@ export const NAV: NavGroup[] = [
     ],
   },
   {
-    label: "M3 · Freight",
+    label: "Freight",
+    icon: ShipIcon,
+    section: "Operations",
     module: "M3",
     items: [
       { title: "Bookings & B/L", href: "/freight/bookings", icon: ShipIcon, cap: "freight.view", steps: "Steps 7–8" },
@@ -69,7 +85,9 @@ export const NAV: NavGroup[] = [
     ],
   },
   {
-    label: "M4 · Customs & Port",
+    label: "Customs & port",
+    icon: LandmarkIcon,
+    section: "Operations",
     module: "M4",
     items: [
       { title: "Duty calculator", href: "/customs/duty-calculator", icon: LandmarkIcon, cap: "customs.duty_calc.use", steps: "Step 11" },
@@ -80,7 +98,9 @@ export const NAV: NavGroup[] = [
     ],
   },
   {
-    label: "M5 · Transport",
+    label: "Transport",
+    icon: TruckIcon,
+    section: "Operations",
     module: "M5",
     items: [
       { title: "Dispatch board", href: "/transport/trips", icon: TruckIcon, cap: "transport.view", steps: "Steps 17–18" },
@@ -90,7 +110,20 @@ export const NAV: NavGroup[] = [
     ],
   },
   {
-    label: "M6 · Warehouse & CBMS",
+    label: "Field operations",
+    icon: SmartphoneIcon,
+    section: "Operations",
+    items: [
+      { title: "Driver trips", href: "/field", icon: SmartphoneIcon, cap: "field.pod" },
+      { title: "Capture e-POD", href: "/field/pod", icon: PenLineIcon, cap: "field.pod" },
+      { title: "Add trip expense", href: "/field/trip-expense", icon: HandCoinsIcon, cap: "field.trip_expense" },
+      { title: "Port gate-out", href: "/field/port-gate", icon: DoorOpenIcon, cap: ["field.port_gate", "customs.gate_pass.manage"] },
+    ],
+  },
+  {
+    label: "Warehouse",
+    icon: WarehouseIcon,
+    section: "Operations",
     module: "M6",
     items: [
       { title: "Warehouses", href: "/warehouse", icon: WarehouseIcon, cap: "wms.view", steps: "Steps 23–25" },
@@ -101,7 +134,9 @@ export const NAV: NavGroup[] = [
     ],
   },
   {
-    label: "M7 · Finance",
+    label: "Finance",
+    icon: CoinsIcon,
+    section: "Back office",
     module: "M7",
     items: [
       { title: "Job costing", href: "/finance/job-costing", icon: CoinsIcon, cap: "finance.job_cost.view", steps: "Step 26" },
@@ -112,20 +147,12 @@ export const NAV: NavGroup[] = [
     ],
   },
   {
-    label: "M8 · Management",
-    module: "M8",
-    items: [
-      { title: "MIS & KPIs", href: "/mis", icon: BarChart3Icon, cap: "mis.dashboard.view", steps: "Step 31" },
-      { title: "Fleet register", href: "/fleet", icon: CarFrontIcon, cap: "fleet.view", steps: "Step 32" },
-      { title: "Compliance vault", href: "/compliance", icon: ShieldCheckIcon, cap: "compliance.view", steps: "Step 34" },
-    ],
-  },
-  {
     label: "HRM",
+    icon: IdCardIcon,
+    section: "Back office",
     items: [
       { title: "Employees", href: "/hr/employees", icon: UsersIcon, cap: "hr.view" },
       { title: "Drivers", href: "/hr/drivers", icon: SteeringWheelIcon, cap: "hr.view" },
-      { title: "Departments", href: "/hr/departments", icon: Building2Icon, cap: "hr.view" },
       { title: "Attendance & holidays", href: "/hr/attendance", icon: CalendarCheckIcon, cap: "hr.view" },
       { title: "Leaves", href: "/hr/leaves", icon: PlaneTakeoffIcon, cap: "hr.view" },
       { title: "Overtime", href: "/hr/overtime", icon: ClockIcon, cap: "hr.view" },
@@ -139,19 +166,23 @@ export const NAV: NavGroup[] = [
     ],
   },
   {
-    label: "Field operations",
+    label: "Management",
+    icon: BarChart3Icon,
+    section: "Back office",
+    module: "M8",
     items: [
-      { title: "Driver trips", href: "/field", icon: SmartphoneIcon, cap: "field.pod" },
-      { title: "Capture e-POD", href: "/field/pod", icon: PenLineIcon, cap: "field.pod" },
-      { title: "Add trip expense", href: "/field/trip-expense", icon: HandCoinsIcon, cap: "field.trip_expense" },
-      { title: "Port gate-out", href: "/field/port-gate", icon: DoorOpenIcon, cap: ["field.port_gate", "customs.gate_pass.manage"] },
+      { title: "MIS & KPIs", href: "/mis", icon: BarChart3Icon, cap: "mis.dashboard.view", steps: "Step 31" },
+      { title: "Fleet register", href: "/fleet", icon: CarFrontIcon, cap: "fleet.view", steps: "Step 32" },
+      { title: "Compliance vault", href: "/compliance", icon: ShieldCheckIcon, cap: "compliance.view", steps: "Step 34" },
     ],
   },
   {
     label: "Administration",
+    icon: SettingsIcon,
+    section: "Administration",
+    flat: true,
     items: [
-      { title: "Users & scopes", href: "/admin/users", icon: UserCogIcon, cap: "rbac.role.view" },
-      { title: "Permissions", href: "/admin/permissions", icon: KeyRoundIcon, cap: "rbac.role.view" },
+      { title: "Settings", href: "/admin/settings", icon: SettingsIcon, cap: "rbac.role.view" },
     ],
   },
 ]

@@ -1,8 +1,6 @@
-import type { Metadata } from "next"
-import { PermissionsView } from "./permissions-view"
+import { redirect } from "next/navigation"
 
-export const metadata: Metadata = { title: "Permissions" }
-
+/** Moved into Administration → Settings. */
 export default function Page() {
-  return <PermissionsView />
+  redirect("/admin/settings?tab=permissions")
 }

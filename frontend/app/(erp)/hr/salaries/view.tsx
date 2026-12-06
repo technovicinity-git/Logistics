@@ -4,7 +4,7 @@ import Link from "next/link"
 import { useState } from "react"
 import { CalculatorIcon, PencilIcon } from "lucide-react"
 import { useDB, nowISO } from "@/lib/store"
-import { generatePayroll, grossOf, overtimeRate, payslipFor, saveSalary } from "@/lib/hrm"
+import { generatePayroll, grossOf, overtimeRate, payslipFor, saveSalary, settingsOf } from "@/lib/hrm"
 import type { Employee } from "@/lib/types"
 import { useRun } from "@/components/erp/actions"
 import { Can, useSession } from "@/components/erp/session"
@@ -72,7 +72,7 @@ function Salaries() {
         filters={[{ key: "d", label: "Department", options: opts(staff.map((e) => e.department)), get: (e) => e.department }, { key: "t", label: "Type", options: opts(staff.map((e) => e.type)), get: (e) => e.type }]}
         exportName="salaries"
       />
-      <FormDialog open={!!editing} onOpenChange={(o) => !o && setEditing(null)} title={editing ? `Salary · ${editing.name}` : ""} description="Basic must be at least half of gross; it drives overtime and gratuity.">
+      <FormDialog open={!!editing} onOpenChange={(o) => !o && setEditing(null)} title={editing ? `Salary · ${editing.name}` : ""} description={`Basic must be at least ${settingsOf(db).basic_min_pct} % of gross; it drives overtime and gratuity.`}>
         {(close) => editing && <SalaryForm e={editing} close={close} />}
       </FormDialog>
       <FormDialog open={gen} onOpenChange={setGen} title="Generate payroll" description="Creates the month’s payroll run for approval on the Payroll page." wide>
@@ -82,15 +82,16 @@ function Salaries() {
   )
 }
 
-const salSchema = z
+const salSchemaFor = (pct: number) =>
+  z
   .object({ basic: positive("Basic"), house_rent: money("House rent"), medical: money("Medical"), conveyance: money("Conveyance"), other: money("Other"), effective_from: isoDate("Effective from") })
-  .refine((v) => v.basic >= (v.basic + v.house_rent + v.medical + v.conveyance + v.other) * 0.5, { path: ["basic"], message: "Basic should be at least 50 % of gross" })
+  .refine((v) => v.basic >= (v.basic + v.house_rent + v.medical + v.conveyance + v.other) * (pct / 100), { path: ["basic"], message: `Basic should be at least ${pct} % of gross` })
 
 function SalaryForm({ e, close }: { e: Employee; close: () => void }) {
   const db = useDB()
   const run = useRun()
   const s = db.hr_salaries.find((x) => x.employee_id === e.id)
-  const form = useZodForm(salSchema, s ? { basic: s.basic, house_rent: s.house_rent, medical: s.medical, conveyance: s.conveyance, other: s.other, effective_from: s.effective_from } : { basic: Number.NaN, house_rent: Number.NaN, medical: Number.NaN, conveyance: Number.NaN, other: Number.NaN, effective_from: "" })
+  const form = useZodForm(salSchemaFor(settingsOf(db).basic_min_pct), s ? { basic: s.basic, house_rent: s.house_rent, medical: s.medical, conveyance: s.conveyance, other: s.other, effective_from: s.effective_from } : { basic: Number.NaN, house_rent: Number.NaN, medical: Number.NaN, conveyance: Number.NaN, other: Number.NaN, effective_from: "" })
   const v = form.watch()
   const gross = [v.basic, v.house_rent, v.medical, v.conveyance, v.other].reduce((t: number, x) => t + (Number(x) || 0), 0)
   return (

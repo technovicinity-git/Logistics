@@ -3,7 +3,7 @@
 import { useState } from "react"
 import { PlusIcon } from "lucide-react"
 import { useDB } from "@/lib/store"
-import { requestLoan } from "@/lib/hrm"
+import { requestLoan, settingsOf } from "@/lib/hrm"
 import type { HrLoan } from "@/lib/hrm-types"
 import { labelize } from "@/lib/format"
 import { useIndex } from "@/lib/lookups"
@@ -57,7 +57,7 @@ function Loans() {
       <PageHeader
         eyebrow="HRM"
         title="Loans & salary advances"
-        description="Employee loans and salary advances. Once approved, the monthly instalment is deducted automatically in each payroll run from the start month until the amount is repaid. An instalment can’t exceed 40 % of gross salary."
+        description={`Employee loans and salary advances. Once approved, the monthly instalment is deducted automatically in each payroll run from the start month until the amount is repaid. An instalment can’t exceed ${settingsOf(db).loan_max_pct} % of gross salary.`}
         actions={<Can cap="hr.manage"><Button onClick={() => setAdding(true)}><PlusIcon /> New loan / advance</Button></Can>}
       />
       <div className="mb-4 grid grid-cols-2 gap-3 md:grid-cols-4">
@@ -81,18 +81,20 @@ function Loans() {
   )
 }
 
-const schema = z.object({
+const schemaFor = (maxN: number) =>
+  z.object({
   employee_id: pick("Employee"),
   kind: z.enum(["ADVANCE", "LOAN"]),
   amount_bdt: positive("Amount").max(2_000_000, "At most ৳20,00,000"),
-  instalments: count("Instalments", 1, 36),
+  instalments: count("Instalments", 1, maxN),
   start_month: z.string().regex(/^\d{4}-\d{2}$/, "Pick the first deduction month"),
   reason: text("Reason", 5, 300),
 })
 
 function LoanForm({ close }: { close: () => void }) {
   const run = useRun()
-  const form = useZodForm(schema, { employee_id: "", kind: "ADVANCE", amount_bdt: Number.NaN, instalments: Number.NaN, start_month: "", reason: "" })
+  const cfg = settingsOf(useDB())
+  const form = useZodForm(schemaFor(cfg.loan_max_instalments), { employee_id: "", kind: "ADVANCE", amount_bdt: Number.NaN, instalments: Number.NaN, start_month: "", reason: "" })
   const [amt, n] = form.watch(["amount_bdt", "instalments"])
   const monthly = amt > 0 && n > 0 ? Math.ceil(amt / n) : 0
   return (
@@ -100,7 +102,7 @@ function LoanForm({ close }: { close: () => void }) {
       <div className="sm:col-span-2"><EmployeePicker /></div>
       <ZSelect name="kind" label="Type" options={[{ value: "ADVANCE", label: "Salary advance" }, { value: "LOAN", label: "Loan" }]} />
       <ZInput name="amount_bdt" label="Amount (৳)" type="number" min={0} placeholder="e.g. 20000" />
-      <ZInput name="instalments" label="Instalments (months)" type="number" min={1} max={36} placeholder="e.g. 6" hint={monthly ? `৳${monthly.toLocaleString("en-IN")} per month` : undefined} />
+      <ZInput name="instalments" label="Instalments (months)" type="number" min={1} max={cfg.loan_max_instalments} placeholder="e.g. 6" hint={monthly ? `৳${monthly.toLocaleString("en-IN")} per month` : undefined} />
       <ZInput name="start_month" label="First deduction month" type="month" />
       <ZTextarea name="reason" label="Reason" className="sm:col-span-2" placeholder="e.g. Medical treatment of a parent" />
       <DialogFooter className="sm:col-span-2">
