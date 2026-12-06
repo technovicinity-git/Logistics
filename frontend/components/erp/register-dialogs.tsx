@@ -102,7 +102,6 @@ function VehicleForm({ onClose }: { onClose: () => void }) {
 
 /* ---------------- employee / driver ---------------- */
 
-const DEPARTMENTS = ["Transport", "Operations", "Customs", "Freight", "Warehouse", "Finance", "Sales", "HR", "IT", "Management"]
 
 const employeeSchema = z
   .object({
@@ -202,7 +201,7 @@ function EmployeeForm({ types, employee, onClose }: { types: EmpType[]; employee
         )}
         <ZInput name="name" label="Full name" autoFocus />
         <ZInput name="designation" label="Designation" placeholder={type === "DRIVER" ? "Driver — Prime Mover" : "Freight Coordinator"} />
-        <ZSelect name="department" label="Department" placeholder="Choose…" options={DEPARTMENTS.map((d) => ({ value: d, label: d }))} />
+        <ZSelect name="department" label="Department" placeholder="Choose…" options={db.hr_departments.map((d) => ({ value: d.name, label: d.name }))} />
         <ZSelect name="branch_id" label="Branch" options={reference.branches.map((b) => ({ value: b.id, label: b.name }))} />
         <ZInput name="join_date" label="Join date" type="date" />
         <ZInput name="gross_salary_bdt" label="Gross salary (৳ / month)" type="number" min={0} inputClassName="tabular" />

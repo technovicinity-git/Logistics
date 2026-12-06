@@ -4,6 +4,7 @@
 import type * as T from "./types"
 
 import meta from "@/data/meta.json"
+import { buildHrmSeed } from "./hrm-seed"
 import branches from "@/data/branches.json"
 import ports from "@/data/ports.json"
 import locations from "@/data/locations.json"
@@ -135,6 +136,7 @@ export const seedDB = {
   audit_events: as<T.AuditEvent[]>(audit_events),
   security_events: as<T.SecurityEvent[]>(security_events),
   page_permissions: [] as T.PagePermission[],
+  ...buildHrmSeed(as<T.Employee[]>(employees), as<T.User[]>(users), meta.now.slice(0, 10)),
 }
 
 export type DB = typeof seedDB

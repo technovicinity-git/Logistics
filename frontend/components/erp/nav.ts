@@ -5,7 +5,7 @@ import {
   FolderOpenIcon, FileCheck2Icon, BadgeCheckIcon, ShipIcon, RadarIcon, AnchorIcon, LandmarkIcon, ScrollTextIcon, BanknoteIcon,
   TimerIcon, DoorOpenIcon, TruckIcon, ReceiptIcon, PackageCheckIcon, ContainerIcon, WarehouseIcon, PackagePlusIcon, BoxesIcon,
   BookLockIcon, ListChecksIcon, CoinsIcon, FileSpreadsheetIcon, HandCoinsIcon, WalletIcon, ShieldAlertIcon, LockKeyholeIcon,
-  BarChart3Icon, CarFrontIcon, SmartphoneIcon, PenLineIcon, HandshakeIcon, IdCardIcon, SteeringWheelIcon, ShieldCheckIcon, SmileIcon, KeyRoundIcon, UserCogIcon,
+  BarChart3Icon, CarFrontIcon, SmartphoneIcon, PenLineIcon, HandshakeIcon, IdCardIcon, SteeringWheelIcon, Building2Icon, CalendarCheckIcon, PlaneTakeoffIcon, ClockIcon, BadgeDollarSignIcon, ReceiptTextIcon, LaptopIcon, StarIcon, FileUserIcon, ShieldCheckIcon, SmileIcon, KeyRoundIcon, UserCogIcon,
 } from "lucide-react"
 import type { ModuleKey } from "@/lib/types"
 
@@ -117,10 +117,25 @@ export const NAV: NavGroup[] = [
     items: [
       { title: "MIS & KPIs", href: "/mis", icon: BarChart3Icon, cap: "mis.dashboard.view", steps: "Step 31" },
       { title: "Fleet register", href: "/fleet", icon: CarFrontIcon, cap: "fleet.view", steps: "Step 32" },
-      { title: "HR & payroll", href: "/hr", icon: IdCardIcon, cap: "hr.view", steps: "Step 33" },
+      { title: "Compliance vault", href: "/compliance", icon: ShieldCheckIcon, cap: "compliance.view", steps: "Step 34" },
+    ],
+  },
+  {
+    label: "HRM",
+    items: [
       { title: "Employees", href: "/hr/employees", icon: UsersIcon, cap: "hr.view" },
       { title: "Drivers", href: "/hr/drivers", icon: SteeringWheelIcon, cap: "hr.view" },
-      { title: "Compliance vault", href: "/compliance", icon: ShieldCheckIcon, cap: "compliance.view", steps: "Step 34" },
+      { title: "Departments", href: "/hr/departments", icon: Building2Icon, cap: "hr.view" },
+      { title: "Attendance & holidays", href: "/hr/attendance", icon: CalendarCheckIcon, cap: "hr.view" },
+      { title: "Leaves", href: "/hr/leaves", icon: PlaneTakeoffIcon, cap: "hr.view" },
+      { title: "Overtime", href: "/hr/overtime", icon: ClockIcon, cap: "hr.view" },
+      { title: "Salaries", href: "/hr/salaries", icon: BadgeDollarSignIcon, cap: "hr.view" },
+      { title: "Payroll", href: "/hr", icon: IdCardIcon, cap: "hr.view", steps: "Step 33" },
+      { title: "Expense claims", href: "/hr/expenses", icon: ReceiptTextIcon, cap: "hr.view" },
+      { title: "Loans & advances", href: "/hr/loans", icon: LandmarkIcon, cap: "hr.view" },
+      { title: "Company assets", href: "/hr/assets", icon: LaptopIcon, cap: "hr.view" },
+      { title: "Performance", href: "/hr/performance", icon: StarIcon, cap: "hr.view" },
+      { title: "Employee documents", href: "/hr/documents", icon: FileUserIcon, cap: "hr.view" },
     ],
   },
   {

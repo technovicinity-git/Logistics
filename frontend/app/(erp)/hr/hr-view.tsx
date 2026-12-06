@@ -57,7 +57,7 @@ function Hr() {
       <PageHeader
         eyebrow="M8 · Management"
         steps="Step 33"
-        title="HR & payroll"
+        title="Payroll"
         actions={
           <div className="flex flex-wrap gap-2">
             <Button variant="outline" nativeButton={false} render={<Link href="/hr/employees" />}><UsersIcon /> Employees</Button>
@@ -96,7 +96,7 @@ function Hr() {
           </ul>
         </Section>
         {current && (
-          <Section title={`Payroll ${current.period}`} description="Basic + trip allowance + incentive − TDS" className="xl:col-span-2" contentClassName="px-0">
+          <Section title={`Payroll ${current.period}`} description="Salary + additions (overtime, allowances, reimbursements) − deductions (absences, unpaid leave, loans) − TDS" className="xl:col-span-2" contentClassName="px-0">
             {!seesSalary && <div className="px-4 pb-2"><Callout tone="info" title="Salary lines masked">You see the run totals needed to approve; individual pay needs hr.salary.view (BOPLA).</Callout></div>}
             <div className="max-h-96 overflow-auto">
               <Table>
@@ -104,8 +104,8 @@ function Hr() {
                   <TableRow>
                     <TableHead className="pl-4">Employee</TableHead>
                     <TableHead className="text-right">Basic</TableHead>
-                    <TableHead className="text-right">Trip allowance</TableHead>
-                    <TableHead className="text-right">Incentive</TableHead>
+                    <TableHead className="text-right">Additions</TableHead>
+                    <TableHead className="text-right">Deductions</TableHead>
                     <TableHead className="text-right">TDS</TableHead>
                     <TableHead className="pr-4 text-right">Net</TableHead>
                   </TableRow>
@@ -117,8 +117,8 @@ function Hr() {
                       <TableRow key={l.employee_id}>
                         <TableCell className="pl-4">{e?.name}<span className="block text-[11px] text-muted-foreground">{labelize(e?.type)}</span></TableCell>
                         <TableCell className="text-right"><Sal v={l.basic_gross} show={seesSalary} /></TableCell>
-                        <TableCell className="text-right">{l.trip_allowance ? <Sal v={l.trip_allowance} show={seesSalary} /> : "—"}</TableCell>
-                        <TableCell className="text-right">{l.incentive ? <Sal v={l.incentive} show={seesSalary} /> : "—"}</TableCell>
+                        <TableCell className="text-right" title="Overtime, allowances, incentives and expense reimbursements">{l.trip_allowance + l.incentive + (l.reimbursement ?? 0) ? <Sal v={l.trip_allowance + l.incentive + (l.reimbursement ?? 0)} show={seesSalary} /> : "—"}</TableCell>
+                        <TableCell className="text-right" title="Absences / unpaid leave and loan instalments">{(l.unpaid_deduction ?? 0) + (l.loan_deduction ?? 0) ? <Sal v={(l.unpaid_deduction ?? 0) + (l.loan_deduction ?? 0)} show={seesSalary} /> : "—"}</TableCell>
                         <TableCell className="text-right"><Sal v={l.tds} show={seesSalary} /></TableCell>
                         <TableCell className="pr-4 text-right font-medium"><Sal v={l.net} show={seesSalary} /></TableCell>
                       </TableRow>
