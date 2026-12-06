@@ -2,7 +2,7 @@
 
 import { redirect } from "next/navigation"
 import { seedDB } from "@/lib/seed"
-import { homeFor, roleById } from "@/lib/rbac"
+import { homeFor } from "@/lib/rbac"
 import { clearSession, readSession, writeSession } from "@/lib/session.server"
 import { canSignIn } from "@/lib/access-mode"
 import { loginSchema, otp as otpSchema } from "@/lib/validation"
@@ -13,13 +13,14 @@ export interface LoginState {
   email: string
 }
 
-/** Server Action login (BFF). Demo: any password is accepted; MFA code is 123456. */
+/** Server Action login (BFF). Demo: any password is accepted; no MFA at sign-in
+ * (high-value approvals still ask for the step-up code, 123456). */
 export async function login(_prev: LoginState, form: FormData): Promise<LoginState> {
   // Same Zod schema as the form: never trust the client's validation alone.
-  const parsed = loginSchema.safeParse({ email: String(form.get("email") ?? ""), password: String(form.get("password") ?? ""), otp: String(form.get("otp") ?? "") })
+  const parsed = loginSchema.safeParse({ email: String(form.get("email") ?? ""), password: String(form.get("password") ?? "") })
   if (!parsed.success) return { error: parsed.error.issues[0]?.message ?? "Check the form.", needsMfa: false, email: String(form.get("email") ?? "") }
   const email = parsed.data.email.toLowerCase()
-  const { password, otp } = parsed.data
+  const { password } = parsed.data
   const user = seedDB.users.find((u) => u.email.toLowerCase() === email)
 
   if (!user || password.length < 1) {
@@ -28,12 +29,7 @@ export async function login(_prev: LoginState, form: FormData): Promise<LoginSta
   if (!canSignIn(user.role_id)) {
     return { error: "Portal accounts sign in through the customer / partner portal, not the ERP.", needsMfa: false, email }
   }
-  const role = roleById(user.role_id)
-  if (role?.mfa_required) {
-    if (!otp) return { error: null, needsMfa: true, email }
-    if (otp !== "123456") return { error: "Invalid authenticator code.", needsMfa: true, email }
-  }
-  await writeSession(user.id, !!role?.mfa_required)
+  await writeSession(user.id, false)
   redirect(homeFor(user.role_id))
 }
 
@@ -48,7 +44,7 @@ export async function switchPersona(userId: string) {
   if (!current) redirect("/login")
   const user = seedDB.users.find((u) => u.id === userId)
   if (!user || !canSignIn(user.role_id)) return
-  await writeSession(user.id, !!roleById(user.role_id)?.mfa_required)
+  await writeSession(user.id, false)
   redirect(homeFor(user.role_id))
 }
 

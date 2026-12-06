@@ -72,5 +72,4 @@ export const pastDate = (label: string) => isoDate(label).refine((d) => d <= dem
 export const loginSchema = z.object({
   email: z.string().trim().min(1, "Enter your work email").email("Enter a valid email address"),
   password: z.string().min(1, "Enter your password").max(200, "Password is too long"),
-  otp: orEmpty(otp),
 })

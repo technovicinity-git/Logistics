@@ -1,7 +1,6 @@
 "use client"
 
 import { useActionState, useTransition } from "react"
-import { ShieldCheckIcon } from "lucide-react"
 import { login, type LoginState } from "@/app/actions/auth"
 import usersJson from "@/data/users.json"
 import rolesJson from "@/data/roles.json"
@@ -18,13 +17,8 @@ const initial: LoginState = { error: null, needsMfa: false, email: "" }
 export function LoginForm() {
   const [state, action, pending] = useActionState(login, initial)
   const [, startTransition] = useTransition()
-  const roleOf = (email: string) => reference.roles.find((r) => r.id === seedDB.users.find((u) => u.email.toLowerCase() === email.trim().toLowerCase())?.role_id)
-  const schema = loginSchema.superRefine((v, ctx) => {
-    if ((roleOf(v.email)?.mfa_required || state.needsMfa) && !v.otp) ctx.addIssue({ code: "custom", path: ["otp"], message: "Enter the 6-digit code from your authenticator" })
-  })
-  const form = useZodForm(schema, { email: state.email || (seedDB.users[1] ?? seedDB.users[0]).email, password: "demo-password", otp: "" })
+  const form = useZodForm(loginSchema, { email: state.email || (seedDB.users[1] ?? seedDB.users[0]).email, password: "demo-password" })
   const email = String(form.watch("email") ?? "")
-  const role = roleOf(email)
   const setEmail = (e: string) => form.setValue("email", e, { shouldValidate: true })
 
   return (
@@ -32,7 +26,7 @@ export function LoginForm() {
       <div>
         <h2 className="text-2xl font-semibold tracking-tight">Sign in</h2>
         <p className="text-sm text-muted-foreground">
-          {ROLES_ENFORCED ? "Pick a demo persona or type an email." : "Pick an account or type an email. What each person can do is set by the administrator on Administration → Permissions."} Any password works; MFA code is <span className="font-mono font-medium text-foreground">123456</span>.
+          {ROLES_ENFORCED ? "Pick a demo persona or type an email." : "Pick an account or type an email. What each person can do is set by the administrator on Administration → Permissions."} Any password works.
         </p>
       </div>
 
@@ -43,26 +37,11 @@ export function LoginForm() {
           const fd = new FormData()
           fd.set("email", v.email)
           fd.set("password", v.password)
-          fd.set("otp", v.otp)
           startTransition(() => action(fd))
         }}
       >
         <ZInput name="email" label="Work email" type="email" autoComplete="username" />
         <ZInput name="password" label="Password" type="password" autoComplete="current-password" />
-        {(state.needsMfa || role?.mfa_required) && (
-          <div className="rounded-lg border bg-muted/40 p-3">
-            <ZInput
-              name="otp"
-              label={<span className="flex items-center gap-1.5"><ShieldCheckIcon className="size-4 text-emerald-700" aria-hidden /> Authenticator code (TOTP)</span>}
-              inputMode="numeric"
-              autoComplete="one-time-code"
-              maxLength={6}
-              placeholder="6-digit code"
-              transform={(x) => x.replace(/\D/g, "").slice(0, 6)}
-              hint={`MFA is mandatory for ${role?.name ?? "this role"} (RBAC-008).`}
-            />
-          </div>
-        )}
         {state.error && (
           <p role="alert" className="text-sm text-destructive">
             {state.error}

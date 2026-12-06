@@ -5,7 +5,7 @@ import {
   FolderOpenIcon, FileCheck2Icon, BadgeCheckIcon, ShipIcon, RadarIcon, AnchorIcon, LandmarkIcon, ScrollTextIcon, BanknoteIcon,
   TimerIcon, DoorOpenIcon, TruckIcon, ReceiptIcon, PackageCheckIcon, ContainerIcon, WarehouseIcon, PackagePlusIcon, BoxesIcon,
   BookLockIcon, ListChecksIcon, CoinsIcon, FileSpreadsheetIcon, HandCoinsIcon, WalletIcon, ShieldAlertIcon, LockKeyholeIcon,
-  BarChart3Icon, CarFrontIcon, SmartphoneIcon, HandshakeIcon, IdCardIcon, SteeringWheelIcon, ShieldCheckIcon, SmileIcon, KeyRoundIcon, UserCogIcon, SlidersHorizontalIcon, HistoryIcon,
+  BarChart3Icon, CarFrontIcon, SmartphoneIcon, HandshakeIcon, IdCardIcon, SteeringWheelIcon, ShieldCheckIcon, SmileIcon, KeyRoundIcon, UserCogIcon,
 } from "lucide-react"
 import type { ModuleKey } from "@/lib/types"
 
@@ -130,8 +130,6 @@ export const NAV: NavGroup[] = [
     items: [
       { title: "Permissions", href: "/admin/permissions", icon: KeyRoundIcon, cap: "rbac.role.view" },
       { title: "Users & scopes", href: "/admin/users", icon: UserCogIcon, cap: "rbac.role.view" },
-      { title: "Tariffs & config", href: "/admin/config", icon: SlidersHorizontalIcon, cap: ["config.tariff.manage", "customs.duty_calc.use", "audit.view"] },
-      { title: "Audit & security log", href: "/admin/audit", icon: HistoryIcon, cap: "audit.view" },
     ],
   },
 ]

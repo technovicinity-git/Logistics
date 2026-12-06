@@ -174,7 +174,7 @@ function Dashboard() {
             </ul>
           )}
         </Section>
-        <Section title="Recent activity (immutable audit trail)" className="xl:col-span-2" action={can("audit.view") ? <Link href="/admin/audit" className="text-xs text-primary hover:underline">Audit log</Link> : undefined}>
+        <Section title="Recent activity (immutable audit trail)" className="xl:col-span-2">
           <ul className="divide-y text-[13px]">
             {db.audit_events.slice(0, 8).map((e) => (
               <li key={e.id} className="flex items-center gap-3 py-1.5">
