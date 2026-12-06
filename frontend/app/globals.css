@@ -169,3 +169,10 @@
   .no-print { display: none !important; }
   body { background: white; }
 }
+
+/* Click-to-sort headers on plain tables (components/ui/table.tsx). */
+th[data-sortable] { cursor: pointer; user-select: none; }
+th[data-sortable]:hover { color: var(--foreground); }
+th[data-sortable]::after { content: "↕"; margin-left: 0.25rem; font-size: 0.75em; opacity: 0.35; }
+th[data-sortable][aria-sort="ascending"]::after { content: "▲"; opacity: 0.9; }
+th[data-sortable][aria-sort="descending"]::after { content: "▼"; opacity: 0.9; }

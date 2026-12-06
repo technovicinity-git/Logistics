@@ -3,7 +3,7 @@
 import { useMemo, useState, type ReactNode } from "react"
 import { usePageAllows } from "./session"
 import { useRouter } from "next/navigation"
-import { ArrowDownIcon, ArrowUpIcon, ChevronLeftIcon, ChevronRightIcon, DownloadIcon, SearchIcon } from "lucide-react"
+import { ArrowDownIcon, ArrowUpDownIcon, ArrowUpIcon, ChevronLeftIcon, ChevronRightIcon, DownloadIcon, SearchIcon } from "lucide-react"
 import { cn } from "@/lib/utils"
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table"
 import { Input } from "@/components/ui/input"
@@ -128,11 +128,11 @@ export function DataTable<T>({
         </div>
       )}
       <div className="overflow-hidden rounded-xl bg-card ring-1 ring-foreground/10">
-        <Table>
+        <Table data-sort="off">
           <TableHeader>
             <TableRow className="bg-muted/40 hover:bg-muted/40">
               {columns.map((c) => (
-                <TableHead key={c.key} className={cn("h-9 text-xs font-medium text-muted-foreground", c.align === "right" && "text-right", c.align === "center" && "text-center", c.className)}>
+                <TableHead key={c.key} aria-sort={c.value ? (sort?.key === c.key ? (sort.dir === 1 ? "ascending" : "descending") : "none") : undefined} className={cn("h-9 text-xs font-medium text-muted-foreground", c.align === "right" && "text-right", c.align === "center" && "text-center", c.className)}>
                   {c.value ? (
                     <button
                       type="button"
@@ -141,7 +141,7 @@ export function DataTable<T>({
                       aria-label={`Sort by ${typeof c.header === "string" ? c.header : c.key}`}
                     >
                       {c.header}
-                      {sort?.key === c.key && (sort.dir === 1 ? <ArrowUpIcon className="size-3" /> : <ArrowDownIcon className="size-3" />)}
+                      {sort?.key === c.key ? (sort.dir === 1 ? <ArrowUpIcon className="size-3" /> : <ArrowDownIcon className="size-3" />) : <ArrowUpDownIcon className="size-3 opacity-40" />}
                     </button>
                   ) : (
                     c.header
