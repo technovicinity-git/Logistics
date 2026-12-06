@@ -4,7 +4,7 @@
 import { Suspense, useState } from "react"
 import Link from "next/link"
 import { useSearchParams } from "next/navigation"
-import { FingerprintIcon, PlusIcon, UserXIcon } from "lucide-react"
+import { PencilIcon, PlusIcon, UserXIcon } from "lucide-react"
 import { useDB, nowISO } from "@/lib/store"
 import { useIndex } from "@/lib/lookups"
 import { driverBlocks } from "@/lib/transport"
@@ -37,6 +37,7 @@ function People({ kind }: { kind: Kind }) {
   const seesSalary = can("hr.salary.view")
   const [adding, setAdding] = useState(useSearchParams().get("new") === "1")
   const [term, setTerm] = useState<Employee | null>(null)
+  const [editing, setEditing] = useState<Employee | null>(null)
   const drivers = kind === "drivers"
   const today = nowISO().slice(0, 10)
   const rows = db.employees.filter((e) => (drivers ? e.type === "DRIVER" : e.type !== "DRIVER"))
@@ -50,7 +51,13 @@ function People({ kind }: { kind: Kind }) {
     key: "act",
     header: "",
     noExport: true,
-    cell: (r) => (r.status === "ACTIVE" && can("hr.manage") ? <Button size="xs" variant="ghost" onClick={(e) => { e.stopPropagation(); setTerm(r) }}><UserXIcon /> Terminate</Button> : null),
+    cell: (r) =>
+      r.status === "ACTIVE" && can("hr.manage") ? (
+        <span className="flex justify-end gap-1" onClick={(e) => e.stopPropagation()}>
+          <Button size="xs" variant="ghost" onClick={() => setEditing(r)}><PencilIcon /> Edit</Button>
+          <Button size="xs" variant="ghost" onClick={() => setTerm(r)}><UserXIcon /> Terminate</Button>
+        </span>
+      ) : null,
   }
   const who: Column<Employee> = { key: "no", header: drivers ? "Driver" : "Employee", cell: (r) => <><span className="font-medium">{r.name}</span><Mono className="block text-[11px] text-muted-foreground">{r.emp_no}</Mono></>, value: (r) => r.name }
   const branch: Column<Employee> = { key: "br", header: "Branch", cell: (r) => ix.branch.get(r.branch_id)?.name ?? "—", value: (r) => ix.branch.get(r.branch_id)?.name }
@@ -103,7 +110,6 @@ function People({ kind }: { kind: Kind }) {
         { key: "join", header: "Joined", cell: (r) => fmtDate(r.join_date), value: (r) => r.join_date },
         { key: "att", header: "Attendance (Nov)", cell: (r) => <span className="text-xs tabular">{r.attendance.present} P · {r.attendance.leave} L · <span className={r.attendance.absent ? "text-red-700" : ""}>{r.attendance.absent} A</span></span>, value: (r) => r.attendance.present },
         { key: "sal", header: "Gross salary", align: "right", cell: (r) => sal(r.gross_salary_bdt), value: (r) => (seesSalary ? r.gross_salary_bdt : null), noExport: !seesSalary },
-        { key: "bio", header: "Biometric", cell: (r) => (r.biometric_purge_at ? <span className="text-xs text-muted-foreground">Purged {fmtDate(r.biometric_purge_at)}</span> : r.biometric_enrolled ? <FingerprintIcon className="size-4 text-emerald-600" aria-label="Enrolled" /> : "—"), value: (r) => (r.biometric_purge_at ? "PURGED" : r.biometric_enrolled ? "ENROLLED" : "NONE") },
         status,
         terminate,
       ]
@@ -156,6 +162,7 @@ function People({ kind }: { kind: Kind }) {
         exportName={kind}
       />
       <EmployeeDialog open={adding} onOpenChange={setAdding} types={drivers ? ["DRIVER"] : ["STAFF", "WAREHOUSE_LABOR"]} />
+      <EmployeeDialog open={!!editing} onOpenChange={(o) => !o && setEditing(null)} types={drivers ? ["DRIVER"] : ["STAFF", "WAREHOUSE_LABOR"]} employee={editing} />
       <TerminateDialog e={term} onClose={() => setTerm(null)} />
     </>
   )

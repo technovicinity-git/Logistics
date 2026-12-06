@@ -6,7 +6,7 @@
 import { getDB, mutate, newId, nowISO } from "./store"
 import type { DB } from "./seed"
 import { actsAs, type EffectivePermissions } from "./rbac"
-import type { Vehicle } from "./types"
+import type { User, Vehicle } from "./types"
 import type { Problem } from "./workflow"
 import { VEHICLE_DOCS } from "./transport"
 
@@ -228,17 +228,92 @@ export interface EmployeeInput {
   licence_expiry: string | null
 }
 
-export function createEmployee(f: EmployeeInput, p: EffectivePermissions) {
+/** Login account created together with the employee (Users & scopes). */
+export interface EmployeeAccount { email: string; role_id: string }
+
+/** Default system role for a new employee of this type. */
+export const defaultRoleFor = (type: EmployeeInput["type"]) => (type === "DRIVER" ? "driver" : type === "WAREHOUSE_LABOR" ? "warehouse_mgr" : "operations")
+
+function checkAccount(acc: EmployeeAccount, exceptUserId: string | null) {
+  const db = getDB()
+  const email = acc.email.trim().toLowerCase()
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return problem(422, "Email required", "Give a valid work email for the login account.", "VALIDATION")
+  if (db.users.some((u) => u.id !== exceptUserId && u.email.toLowerCase() === email)) return problem(409, "Email already used", `${acc.email} already belongs to another user account.`, "DUPLICATE")
+  if (!acc.role_id || acc.role_id.startsWith("portal_")) return problem(422, "Role required", "Choose an internal system role for the account.", "VALIDATION")
+  return null
+}
+
+function newUserFor(f: EmployeeInput, acc: EmployeeAccount, id: string) {
+  const now = nowISO()
+  const db = getDB()
+  return {
+    id, name: f.name, email: acc.email.trim().toLowerCase(), title: f.designation, role_id: acc.role_id, account_class: "INTERNAL" as const,
+    branch_ids: [f.branch_id], port_codes: [], service_lines: ["FREIGHT", "CNF", "TRANSPORT", "WAREHOUSING", "BONDED_WAREHOUSING"] as User["service_lines"],
+    warehouse_ids: [], party_id: null, max_approval_amount_bdt: 0, mfa_enabled: false, status: "ACTIVE", valid_from: now, valid_until: null,
+    last_login_at: "", demo_order: Math.max(0, ...db.users.map((u) => u.demo_order)) + 1,
+  }
+}
+
+/** Adds the employee AND their login account (linked by user_id). Nothing is saved if either check fails. */
+export function createEmployee(f: EmployeeInput, acc: EmployeeAccount, p: EffectivePermissions) {
   const err = needCap(p, "hr.manage")
   if (err) return { id: null, error: err }
   const db = getDB()
   if (f.type === "DRIVER" && (!f.licence_no || !f.licence_expiry)) return { id: null, error: problem(422, "Licence required", "A driver needs a driving licence number and expiry.", "VALIDATION") }
   if (f.licence_no && db.employees.some((e) => e.licence_no?.toUpperCase() === f.licence_no!.toUpperCase())) return { id: null, error: problem(409, "Licence already on file", `Licence ${f.licence_no} belongs to another employee.`, "DUPLICATE") }
+  const accErr = checkAccount(acc, null)
+  if (accErr) return { id: null, error: accErr }
   const n = Math.max(0, ...db.employees.map((e) => Number(e.emp_no.replace(/\D/g, "")) || 0)) + 1
   const emp_no = `EMP-${String(n).padStart(4, "0")}`
   const id = newId()
+  const userId = newId()
+  const user = newUserFor(f, acc, userId)
   mutate((d) => {
-    d.employees.push({ ...f, id, emp_no, user_id: null, status: "ACTIVE", attendance: { present: 0, leave: 0, absent: 0 }, biometric_enrolled: false, biometric_purge_at: null })
-  }, { actor_id: p.user.id, action: "HR.EMPLOYEE.CREATE", entity: "hr.employees", entity_ref: emp_no })
+    d.users.push(user)
+    d.employees.push({ ...f, id, emp_no, user_id: userId, status: "ACTIVE", attendance: { present: 0, leave: 0, absent: 0 }, biometric_enrolled: false, biometric_purge_at: null })
+  }, { actor_id: p.user.id, action: "HR.EMPLOYEE.CREATE", entity: "hr.employees", entity_ref: emp_no, after: { login: user.email, role: acc.role_id } })
   return { id, error: null }
 }
+
+/** Edit an employee's record. EMP number and status stay; changes are audited field by field. */
+export function updateEmployee(id: string, f: EmployeeInput, acc: EmployeeAccount, p: EffectivePermissions) {
+  const err = needCap(p, "hr.manage")
+  if (err) return err
+  const db = getDB()
+  const cur = db.employees.find((e) => e.id === id)
+  if (!cur) return problem(404, "Not found", "That employee no longer exists.", "NOT_FOUND")
+  if (cur.status !== "ACTIVE") return problem(409, "Terminated", "A terminated employee’s record can’t be changed.", "STATE_INVALID")
+  if (f.type === "DRIVER" && (!f.licence_no || !f.licence_expiry)) return problem(422, "Licence required", "A driver needs a driving licence number and expiry.", "VALIDATION")
+  if (f.licence_no && db.employees.some((e) => e.id !== id && e.licence_no?.toUpperCase() === f.licence_no!.toUpperCase())) return problem(409, "Licence already on file", `Licence ${f.licence_no} belongs to another employee.`, "DUPLICATE")
+  const linked = cur.user_id ? db.users.find((u) => u.id === cur.user_id) : undefined
+  const accErr = checkAccount(acc, linked?.id ?? null)
+  if (accErr) return accErr
+  if (linked && linked.id === p.user.id && linked.role_id !== acc.role_id) return problem(409, "Not on yourself", "You can’t change your own role.", "RBAC_SELF_ACTION")
+  const keys = Object.keys(f) as (keyof EmployeeInput)[]
+  const changed = keys.filter((k) => cur[k] !== f[k])
+  const accChanged = !linked || linked.email !== acc.email.trim().toLowerCase() || linked.role_id !== acc.role_id
+  if (!changed.length && !accChanged) return problem(422, "Nothing changed", "Edit at least one field before saving.", "VALIDATION")
+  const newUser = linked ? null : newUserFor(f, acc, newId())
+  mutate((d) => {
+    const e = d.employees.find((x) => x.id === id)!
+    Object.assign(e, f)
+    if (newUser) {
+      d.users.push(newUser)
+      e.user_id = newUser.id
+    } else {
+      // Keep the login account in step with the HR record.
+      const u = d.users.find((x) => x.id === linked!.id)!
+      u.name = f.name
+      u.title = f.designation
+      u.email = acc.email.trim().toLowerCase()
+      u.role_id = acc.role_id
+      if (!u.branch_ids.includes(f.branch_id)) u.branch_ids = [...u.branch_ids, f.branch_id]
+    }
+  }, {
+    actor_id: p.user.id, action: "HR.EMPLOYEE.UPDATE", entity: "hr.employees", entity_ref: cur.emp_no,
+    before: Object.fromEntries(changed.map((k) => [k, k === "gross_salary_bdt" || k === "bank_account" ? "•••" : cur[k]])),
+    after: Object.fromEntries(changed.map((k) => [k, k === "gross_salary_bdt" || k === "bank_account" ? "•••" : f[k]])),
+  })
+  return null
+}
+

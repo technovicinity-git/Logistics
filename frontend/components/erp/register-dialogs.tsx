@@ -3,12 +3,12 @@
 /* "Add vehicle" (Fleet register) and "Add employee / driver" (HR) dialogs. */
 import { useDB } from "@/lib/store"
 import { reference } from "@/lib/seed"
-import { createEmployee, createVehicle, terminateEmployee } from "@/lib/mgmt"
+import { createEmployee, createVehicle, defaultRoleFor, terminateEmployee, updateEmployee } from "@/lib/mgmt"
 import type { Employee } from "@/lib/types"
 import { labelize } from "@/lib/format"
 import { useRun } from "@/components/erp/actions"
 import { useZodForm, ZForm, ZInput, ZSelect, ZSubmit } from "@/components/erp/rhf"
-import { bin, count, futureDate, isoDate, money, optText, orEmpty, pastDate, pick, positive, reason, text, z } from "@/lib/validation"
+import { bin, count, email, futureDate, isoDate, money, optText, orEmpty, pastDate, pick, positive, reason, text, z } from "@/lib/validation"
 import { Button } from "@/components/ui/button"
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog"
 
@@ -116,6 +116,8 @@ const employeeSchema = z
     bank_account: z.string().trim().regex(/^[0-9-]{6,24}$/, "Bank account: 6–24 digits (dashes allowed)"),
     licence_no: z.string().trim().toUpperCase(),
     licence_expiry: z.string(),
+    email,
+    role_id: pick("System role"),
   })
   .superRefine((v, ctx) => {
     if (v.type !== "DRIVER") return
@@ -128,34 +130,57 @@ type EmpType = "DRIVER" | "STAFF" | "WAREHOUSE_LABOR"
 const EMP_TYPES: { value: EmpType; label: string }[] = [{ value: "DRIVER", label: "Driver" }, { value: "STAFF", label: "Staff" }, { value: "WAREHOUSE_LABOR", label: "Warehouse labour" }]
 
 /** `types` limits the choice (Drivers page: only DRIVER; Employees page: STAFF + WAREHOUSE_LABOR). */
-export function EmployeeDialog({ open, onOpenChange, types = ["DRIVER", "STAFF", "WAREHOUSE_LABOR"] }: { open: boolean; onOpenChange: (o: boolean) => void; types?: EmpType[] }) {
+export function EmployeeDialog({ open, onOpenChange, types = ["DRIVER", "STAFF", "WAREHOUSE_LABOR"], employee = null }: { open: boolean; onOpenChange: (o: boolean) => void; types?: EmpType[]; employee?: Employee | null }) {
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="max-h-[90vh] overflow-y-auto sm:max-w-2xl">{open && <EmployeeForm types={types} onClose={() => onOpenChange(false)} />}</DialogContent>
+      <DialogContent className="max-h-[90vh] overflow-y-auto sm:max-w-2xl">{open && <EmployeeForm key={employee?.id ?? "new"} types={types} employee={employee} onClose={() => onOpenChange(false)} />}</DialogContent>
     </Dialog>
   )
 }
 
-function EmployeeForm({ types, onClose }: { types: EmpType[]; onClose: () => void }) {
+function EmployeeForm({ types, employee, onClose }: { types: EmpType[]; employee: Employee | null; onClose: () => void }) {
   const defaultType = types[0]
   const run = useRun()
-  const form = useZodForm(employeeSchema, {
-    type: defaultType, name: "", designation: defaultType === "DRIVER" ? "Driver — Truck" : "", department: defaultType === "DRIVER" ? "Transport" : "",
-    branch_id: reference.branches[0]?.id ?? "", join_date: "", gross_salary_bdt: Number.NaN, bank_account: "", licence_no: "", licence_expiry: "",
-  })
+  const db = useDB()
+  const editing = !!employee
+  const linked = employee?.user_id ? db.users.find((u) => u.id === employee.user_id) : undefined
+  const form = useZodForm(
+    employeeSchema,
+    employee
+      ? {
+          type: employee.type, name: employee.name, designation: employee.designation, department: employee.department, branch_id: employee.branch_id,
+          join_date: employee.join_date.slice(0, 10), gross_salary_bdt: employee.gross_salary_bdt, bank_account: employee.bank_account,
+          licence_no: employee.licence_no ?? "", licence_expiry: employee.licence_expiry?.slice(0, 10) ?? "",
+          email: linked?.email ?? "", role_id: linked?.role_id ?? defaultRoleFor(employee.type),
+        }
+      : {
+          type: defaultType, name: "", designation: defaultType === "DRIVER" ? "Driver — Truck" : "", department: defaultType === "DRIVER" ? "Transport" : "",
+          branch_id: reference.branches[0]?.id ?? "", join_date: "", gross_salary_bdt: Number.NaN, bank_account: "", licence_no: "", licence_expiry: "",
+          email: "", role_id: defaultRoleFor(defaultType),
+        },
+  )
   const type = form.watch("type")
+  const noun = type === "DRIVER" ? "driver" : "employee"
   return (
     <>
       <DialogHeader>
-        <DialogTitle>Add {type === "DRIVER" ? "driver" : "employee"}</DialogTitle>
-        <DialogDescription>Drivers need a valid driving licence; an expired licence blocks dispatch. Biometric enrolment is done later at the branch device.</DialogDescription>
+        <DialogTitle>{editing ? `Edit ${employee.name}` : `Add ${noun}`}</DialogTitle>
+        <DialogDescription>
+          {editing ? <>Employee no. <span className="font-mono">{employee.emp_no}</span> stays the same. Changes are written to the audit log.</> : "Drivers need a valid driving licence; an expired licence blocks dispatch."}
+        </DialogDescription>
       </DialogHeader>
       <ZForm
         form={form}
         className="grid gap-3 sm:grid-cols-2"
         onSubmit={async (v) => {
           const driver = v.type === "DRIVER"
-          const ok = await run((p) => createEmployee({ ...v, licence_no: driver ? v.licence_no : null, licence_expiry: driver ? v.licence_expiry : null }, p).error, `${v.name} added`)
+          const { email: em, role_id, ...rest } = v
+          const input = { ...rest, licence_no: driver ? v.licence_no : null, licence_expiry: driver ? v.licence_expiry : null }
+          const acc = { email: em, role_id }
+          const ok = await run(
+            (p) => (employee ? updateEmployee(employee.id, input, acc, p) : createEmployee(input, acc, p).error),
+            employee ? `${v.name} updated${linked ? "" : " · login account created"}` : `${v.name} added · login account created`,
+          )
           if (ok) onClose()
         }}
       >
@@ -164,7 +189,10 @@ function EmployeeForm({ types, onClose }: { types: EmpType[]; onClose: () => voi
             name="type"
             label="Employee type"
             options={EMP_TYPES.filter((t) => types.includes(t.value))}
-            onValueChange={(t) => { if (t === "DRIVER" && !form.getValues("department")) form.setValue("department", "Transport") }}
+            onValueChange={(t) => {
+              if (t === "DRIVER" && !form.getValues("department")) form.setValue("department", "Transport")
+              if (!editing) form.setValue("role_id", defaultRoleFor(t as EmpType))
+            }}
           />
         ) : (
           <div className="grid content-start gap-1.5">
@@ -185,9 +213,19 @@ function EmployeeForm({ types, onClose }: { types: EmpType[]; onClose: () => voi
             <ZInput name="licence_expiry" label="Licence valid until" type="date" />
           </>
         )}
+        <fieldset className="grid gap-3 rounded-lg border p-3 sm:col-span-2 sm:grid-cols-2">
+          <legend className="px-1 text-xs font-semibold">Login account (Users &amp; scopes)</legend>
+          <ZInput name="email" label="Work email" type="email" placeholder="name@company.com" />
+          <ZSelect name="role_id" label="System role" options={reference.roles.filter((r) => !r.id.startsWith("portal_")).map((r) => ({ value: r.id, label: r.name }))} />
+          <p className="text-xs text-muted-foreground sm:col-span-2">
+            {editing && linked
+              ? "Name, title, email and role are kept in step with the user account."
+              : "A user account is created with this email and role. What they can open is set on Administration → Permissions."}
+          </p>
+        </fieldset>
         <DialogFooter className="sm:col-span-2">
           <Button type="button" variant="outline" onClick={onClose}>Cancel</Button>
-          <ZSubmit>Add {type === "DRIVER" ? "driver" : "employee"}</ZSubmit>
+          <ZSubmit>{editing ? "Save changes" : `Add ${noun}`}</ZSubmit>
         </DialogFooter>
       </ZForm>
     </>
@@ -213,13 +251,13 @@ function TerminateForm({ e, onClose }: { e: Employee; onClose: () => void }) {
     <>
       <DialogHeader>
         <DialogTitle>Terminate {e.name}</DialogTitle>
-        <DialogDescription>Their login is disabled and, under PDPA 2026, the biometric template is deleted. The deletion is logged in the audit trail. This can’t be undone.</DialogDescription>
+        <DialogDescription>Their login is disabled and they drop off payroll. The termination is logged in the audit trail. This can’t be undone.</DialogDescription>
       </DialogHeader>
-      <ZForm form={form} className="grid gap-4" onSubmit={async (v) => { if (await run((p) => terminateEmployee(e.id, v.reason, p), "Employee terminated · biometric template purged")) onClose() }}>
+      <ZForm form={form} className="grid gap-4" onSubmit={async (v) => { if (await run((p) => terminateEmployee(e.id, v.reason, p), "Employee terminated")) onClose() }}>
         <ZInput name="reason" label="Reason" placeholder="e.g. Resignation accepted, last day 30 Nov" autoFocus />
         <DialogFooter>
           <Button type="button" variant="outline" onClick={onClose}>Cancel</Button>
-          <ZSubmit variant="destructive">Terminate &amp; purge</ZSubmit>
+          <ZSubmit variant="destructive">Terminate</ZSubmit>
         </DialogFooter>
       </ZForm>
     </>

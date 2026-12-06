@@ -64,13 +64,13 @@ function Hr() {
             <Button variant="outline" nativeButton={false} render={<Link href="/hr/drivers" />}><SteeringWheelIcon /> Drivers</Button>
           </div>
         }
-        description="Staff, driver and warehouse labour records with attendance and leave; monthly payroll that ingests approved trip allowances and incentives, withholds TDS and produces the bank disbursement file. Individual salaries are visible only with hr.salary.view, and terminating an employee purges their biometric template (FR-MIS-003, PDPA 2026)."
+        description="Staff, driver and warehouse labour records with attendance and leave; monthly payroll that ingests approved trip allowances and incentives, withholds TDS and produces the bank disbursement file. Individual salaries are visible only with hr.salary.view."
       />
       <div className="mb-4 grid grid-cols-2 gap-3 md:grid-cols-4">
         <Stat label="Active headcount" value={active.length} hint={`${active.filter((e) => e.type === "DRIVER").length} drivers · ${active.filter((e) => e.type === "WAREHOUSE_LABOR").length} warehouse`} />
         <Stat label="Absences (Nov)" value={active.reduce((s, e) => s + e.attendance.absent, 0)} hint={`${active.reduce((s, e) => s + e.attendance.leave, 0)} leave days`} />
         <Stat label={`Payroll ${runs[0]?.period ?? ""} net`} value={<Money value={runs[0]?.totals.net} short />} hint={<StatusBadge value={runs[0]?.status} />} />
-        <Stat label="Biometric templates purged" value={emps.filter((e) => e.biometric_purge_at).length} hint="on termination (PDPA)" />
+        <Stat label="Terminated" value={emps.filter((e) => e.status !== "ACTIVE").length} hint="former employees on file" />
       </div>
       <div className="grid gap-4 xl:grid-cols-3">
         <Section title="Payroll runs" description="Prepared by HR · approved and released by the Finance Controller">
