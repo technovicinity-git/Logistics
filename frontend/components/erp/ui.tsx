@@ -20,9 +20,7 @@ export function PageHeader({ title, description, actions, steps, eyebrow }: { ti
           <div className="mb-1 flex items-center gap-2 text-xs font-medium tracking-wide text-muted-foreground uppercase">
             {eyebrow}
             {steps && (
-              <Link href="/process" className="rounded bg-primary/10 px-1.5 py-0.5 text-primary normal-case hover:bg-primary/15">
-                {steps}
-              </Link>
+              <span className="rounded bg-primary/10 px-1.5 py-0.5 text-primary normal-case">{steps}</span>
             )}
           </div>
         )}

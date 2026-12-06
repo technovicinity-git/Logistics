@@ -1,7 +1,7 @@
 import type { LucideIcon } from "lucide-react"
 import {
   BookOpenCheckIcon,
-  LayoutDashboardIcon, CheckCheckIcon, WorkflowIcon, MessageSquareQuoteIcon, CalculatorIcon, FileTextIcon, UsersIcon, TagsIcon,
+  LayoutDashboardIcon, CheckCheckIcon, MessageSquareQuoteIcon, CalculatorIcon, FileTextIcon, UsersIcon, TagsIcon,
   FolderOpenIcon, FileCheck2Icon, BadgeCheckIcon, ShipIcon, RadarIcon, AnchorIcon, LandmarkIcon, ScrollTextIcon, BanknoteIcon,
   TimerIcon, DoorOpenIcon, TruckIcon, ReceiptIcon, PackageCheckIcon, ContainerIcon, WarehouseIcon, PackagePlusIcon, BoxesIcon,
   BookLockIcon, ListChecksIcon, CoinsIcon, FileSpreadsheetIcon, HandCoinsIcon, WalletIcon, ShieldAlertIcon, LockKeyholeIcon,
@@ -28,7 +28,16 @@ export const NAV: NavGroup[] = [
     items: [
       { title: "Dashboard", href: "/", icon: LayoutDashboardIcon },
       { title: "Approvals inbox", href: "/approvals", icon: CheckCheckIcon },
-      { title: "Process map (35 steps)", href: "/process", icon: WorkflowIcon },
+    ],
+  },
+  {
+    label: "Customers",
+    items: [
+      { title: "Customers & KYC", href: "/crm/customers", icon: UsersIcon, cap: "crm.customer.view" },
+      { title: "Receivables & receipts", href: "/finance/receivables", icon: HandCoinsIcon, cap: "finance.ar.view", steps: "Step 28" },
+      { title: "Claims & disputes", href: "/finance/claims", icon: ShieldAlertIcon, cap: ["finance.claim.manage", "finance.invoice.view"], steps: "Step 30" },
+      { title: "Customer feedback", href: "/feedback", icon: SmileIcon, cap: "feedback.view", steps: "Step 35" },
+      { title: "Customer portal (view as)", href: "/portal", icon: HandshakeIcon, cap: "portal.home" },
     ],
   },
   {
@@ -38,7 +47,6 @@ export const NAV: NavGroup[] = [
       { title: "Inquiries", href: "/crm/inquiries", icon: MessageSquareQuoteIcon, cap: "crm.inquiry.view", steps: "Step 1" },
       { title: "Cost sheets", href: "/crm/cost-sheets", icon: CalculatorIcon, cap: "crm.cost_sheet.view", steps: "Step 2" },
       { title: "Quotations", href: "/crm/quotations", icon: FileTextIcon, cap: "crm.quotation.view", steps: "Step 3" },
-      { title: "Customers & KYC", href: "/crm/customers", icon: UsersIcon, cap: "crm.customer.view" },
       { title: "Rate cards", href: "/crm/rate-cards", icon: TagsIcon, cap: "crm.rate_card.view" },
     ],
   },
@@ -98,10 +106,8 @@ export const NAV: NavGroup[] = [
     items: [
       { title: "Job costing", href: "/finance/job-costing", icon: CoinsIcon, cap: "finance.job_cost.view", steps: "Step 26" },
       { title: "Invoices (Mushak 6.3)", href: "/finance/invoices", icon: FileSpreadsheetIcon, cap: "finance.invoice.view", steps: "Step 27" },
-      { title: "Receivables & receipts", href: "/finance/receivables", icon: HandCoinsIcon, cap: "finance.ar.view", steps: "Step 28" },
       { title: "Payables & vouchers", href: "/finance/payables", icon: WalletIcon, cap: "finance.ap.view", steps: "Step 29" },
       { title: "General ledger", href: "/finance/ledger", icon: BookOpenCheckIcon, cap: ["finance.ar.view", "finance.ap.view"], steps: "Step 29" },
-      { title: "Claims & disputes", href: "/finance/claims", icon: ShieldAlertIcon, cap: ["finance.claim.manage", "finance.invoice.view"], steps: "Step 30" },
       { title: "Job closing gate", href: "/finance/closing", icon: LockKeyholeIcon, cap: ["finance.job.close", "finance.job.close_request", "finance.job_cost.view"], steps: "Step 30" },
     ],
   },
@@ -115,14 +121,12 @@ export const NAV: NavGroup[] = [
       { title: "Employees", href: "/hr/employees", icon: UsersIcon, cap: "hr.view" },
       { title: "Drivers", href: "/hr/drivers", icon: SteeringWheelIcon, cap: "hr.view" },
       { title: "Compliance vault", href: "/compliance", icon: ShieldCheckIcon, cap: "compliance.view", steps: "Step 34" },
-      { title: "Customer feedback", href: "/feedback", icon: SmileIcon, cap: "feedback.view", steps: "Step 35" },
     ],
   },
   {
-    label: "Field & partner apps",
+    label: "Field app",
     items: [
       { title: "Field app (drivers)", href: "/field", icon: SmartphoneIcon, cap: "field.pod" },
-      { title: "Partner portal (view as)", href: "/portal", icon: HandshakeIcon, cap: "portal.home" },
     ],
   },
   {
