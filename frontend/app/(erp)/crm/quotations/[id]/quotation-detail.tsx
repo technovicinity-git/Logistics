@@ -22,6 +22,7 @@ import { Button } from "@/components/ui/button"
 import { useZodForm, ZForm, ZInput, ZSubmit } from "@/components/erp/rhf"
 import { z } from "@/lib/validation"
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog"
+import { LogoMark } from "@/components/erp/logo"
 
 export function QuotationDetail({ params }: { params: Promise<{ id: string }> }) {
   return (
@@ -146,7 +147,7 @@ function Quote({ id }: { id: string }) {
         <article className="rounded-xl border bg-card p-6 shadow-sm lg:col-span-2 print:border-0 print:shadow-none">
           <header className="flex flex-wrap items-start justify-between gap-4 border-b pb-4">
             <div>
-              <div className="text-lg font-semibold">{companyOf(db).name}</div>
+              <div className="flex items-center gap-2 text-lg font-semibold"><LogoMark className="size-9" />{companyOf(db).name}</div>
               <div className="text-xs text-muted-foreground">{branch?.name} · {branch?.address}</div>
               <div className="text-xs text-muted-foreground">BIN {branch?.bin_no}</div>
             </div>

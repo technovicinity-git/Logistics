@@ -1,6 +1,7 @@
 import type { Metadata } from "next"
 import { LoginForm } from "./login-form"
 import { ThemeToggle } from "@/components/erp/theme-toggle"
+import { Logo } from "@/components/erp/logo"
 
 export const metadata: Metadata = { title: "Sign in" }
 
@@ -8,7 +9,7 @@ export default function LoginPage() {
   return (
     <div className="grid min-h-svh lg:grid-cols-[1fr_1.1fr]">
       <div className="hidden flex-col justify-between bg-[oklch(0.21_0.03_255)] p-10 text-white lg:flex">
-        <div className="text-sm font-semibold tracking-wide">Logistics ERP</div>
+        <Logo tone="inverse" markClassName="size-12" />
         <div className="space-y-4">
           <h1 className="text-3xl leading-tight font-semibold">One auditable job file from inquiry to closing.</h1>
           <p className="max-w-md text-sm text-white/70">

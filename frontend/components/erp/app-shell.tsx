@@ -1,9 +1,9 @@
 "use client"
 
 import Link from "next/link"
-import { usePathname } from "next/navigation"
+import { usePathname, useRouter } from "next/navigation"
 import { Suspense, useMemo, useState, useTransition, type ReactNode } from "react"
-import { BellIcon, ChevronsUpDownIcon, LogOutIcon, RotateCcwIcon, ShieldCheckIcon, UserRoundCogIcon, ClockIcon, PackageIcon } from "lucide-react"
+import { BellIcon, ChevronsUpDownIcon, LogOutIcon, RotateCcwIcon, ShieldCheckIcon, UserRoundCogIcon, UserRoundIcon, ClockIcon } from "lucide-react"
 import { NAV } from "./nav"
 import { SidebarNav } from "./sidebar-nav"
 import { useSession } from "./session"
@@ -26,6 +26,7 @@ import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle, SheetTr
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog"
 import { ThemeToggle } from "@/components/erp/theme-toggle"
 import { ROLES_ENFORCED } from "@/lib/access-mode"
+import { Logo, LogoMark } from "@/components/erp/logo"
 
 
 export function AppShell({ children }: { children: ReactNode }) {
@@ -45,14 +46,9 @@ export function AppShell({ children }: { children: ReactNode }) {
     <SidebarProvider>
       <Sidebar collapsible="icon" className="no-print">
         <SidebarHeader>
-          <Link href="/" className="flex items-center gap-2 px-1 py-1.5">
-            <div className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-sidebar-primary text-white">
-              <PackageIcon className="size-4" aria-hidden />
-            </div>
-            <div className="min-w-0 leading-tight group-data-[collapsible=icon]:hidden">
-              <div className="truncate text-sm font-semibold">Logistics ERP</div>
-              <div className="truncate text-[11px] text-sidebar-foreground/60">Freight · C&F · Transport · WMS</div>
-            </div>
+          <Link href="/" className="flex items-center px-0.5 py-1" aria-label="Logistics ERP — dashboard">
+            <LogoMark className="hidden group-data-[collapsible=icon]:block" />
+            <Logo tone="inverse" markClassName="size-9" className="group-data-[collapsible=icon]:hidden" />
           </Link>
         </SidebarHeader>
         <SidebarContent>
@@ -161,6 +157,7 @@ function AlertsBell() {
 export function UserMenu({ compact = false }: { compact?: boolean }) {
   const { perms } = useSession()
   const [open, setOpen] = useState(false)
+  const router = useRouter()
   if (!perms) return <Skeleton className="h-10 w-full bg-sidebar-accent" />
   return (
     <>
@@ -199,6 +196,9 @@ export function UserMenu({ compact = false }: { compact?: boolean }) {
             </DropdownMenuLabel>
           </DropdownMenuGroup>
           <DropdownMenuSeparator />
+          <DropdownMenuItem onClick={() => router.push("/admin/settings?tab=profile")}>
+            <UserRoundIcon /> My profile
+          </DropdownMenuItem>
           {ROLES_ENFORCED && (
             <DropdownMenuItem onClick={() => setOpen(true)}>
               <UserRoundCogIcon /> Switch demo persona…

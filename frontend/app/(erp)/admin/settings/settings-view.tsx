@@ -7,7 +7,8 @@ import { useDB, usePrefs, setPrefs, resetDemoData } from "@/lib/store"
 import { companyOf, DEFAULT_COMPANY, saveCompanySettings, type CompanySettings } from "@/lib/settings"
 import { fmtDateTime } from "@/lib/format"
 import { useRun } from "@/components/erp/actions"
-import { Guard } from "@/components/erp/session"
+import { useSession } from "@/components/erp/session"
+import { Skeleton } from "@/components/ui/skeleton"
 import { Callout, PageHeader, Section, Stat } from "@/components/erp/ui"
 import { useZodForm, ZForm, ZInput, ZSelect, ZTextarea } from "@/components/erp/rhf"
 import { HrmSettingsPanel, SaveBar } from "@/components/erp/settings/hrm-settings"
@@ -17,18 +18,21 @@ import { ThemeToggle } from "@/components/erp/theme-toggle"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { UsersView } from "../users/users-view"
 import { PermissionsView } from "../permissions/permissions-view"
+import { ProfilePanel } from "@/components/erp/settings/profile-panel"
 
+/** Everyone signed in can open their own profile here; the other tabs need administrator access. */
 export function SettingsView() {
+  const { loading, perms } = useSession()
+  if (loading || !perms) return <Skeleton className="h-64 w-full" />
   return (
-    <Guard cap={["rbac.role.view", "hr.view"]}>
-      <Suspense>
-        <Settings />
-      </Suspense>
-    </Guard>
+    <Suspense>
+      <Settings />
+    </Suspense>
   )
 }
 
 const TABS = [
+  ["profile", "My profile"],
   ["company", "Company profile"],
   ["system", "System preferences"],
   ["users", "Users & scopes"],
@@ -39,15 +43,25 @@ const TABS = [
 
 function Settings() {
   const router = useRouter()
+  const { has, canPage } = useSession()
+  const admin = (has("rbac.role.view") || has("hr.view")) && canPage("/admin/settings", "view")
+  const tabs = admin ? TABS : TABS.filter(([k]) => k === "profile")
   const raw = useSearchParams().get("tab")
-  const tab = TABS.some(([k]) => k === raw) ? raw! : "company"
+  const tab = tabs.some(([k]) => k === raw) ? raw! : "profile"
   return (
     <>
-      <PageHeader eyebrow="Administration" title="Settings" description="Everything that configures the system in one place: the company profile printed on quotes and invoices, system preferences, user accounts and page permissions, HRM rules, and the demo data." />
+      <PageHeader
+        eyebrow={admin ? "Administration" : "Account"}
+        title={admin ? "Settings" : "My profile"}
+        description={admin ? "Your own profile, and everything that configures the system in one place: the company profile printed on quotes and invoices, system preferences, user accounts and page permissions, HRM rules, and the demo data." : "Your account, access and activity."}
+      />
       <Tabs value={tab} onValueChange={(v) => router.replace(`/admin/settings?tab=${v}`, { scroll: false })}>
-        <TabsList className="mb-5 flex-wrap">
-          {TABS.map(([k, l]) => <TabsTrigger key={k} value={k}>{l}</TabsTrigger>)}
-        </TabsList>
+        {tabs.length > 1 && (
+          <TabsList className="mb-5 flex-wrap">
+            {tabs.map(([k, l]) => <TabsTrigger key={k} value={k}>{l}</TabsTrigger>)}
+          </TabsList>
+        )}
+        <TabsContent value="profile"><ProfilePanel /></TabsContent>
         <TabsContent value="company"><CompanyTab /></TabsContent>
         <TabsContent value="system"><SystemTab /></TabsContent>
         <TabsContent value="users"><UsersView /></TabsContent>

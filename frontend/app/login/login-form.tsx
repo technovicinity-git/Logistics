@@ -9,6 +9,7 @@ import { canSignIn, ROLES_ENFORCED } from "@/lib/access-mode"
 import { cn } from "@/lib/utils"
 import { useZodForm, ZForm, ZInput, ZSubmit } from "@/components/erp/rhf"
 import { loginSchema } from "@/lib/validation"
+import { LogoMark } from "@/components/erp/logo"
 
 const seedDB = { users: usersJson.filter((u) => canSignIn(u.role_id)) }
 const reference = { roles: rolesJson }
@@ -24,6 +25,7 @@ export function LoginForm() {
   return (
     <div className="w-full max-w-lg space-y-6">
       <div>
+        <LogoMark className="mb-4 size-12 lg:hidden" />
         <h2 className="text-2xl font-semibold tracking-tight">Sign in</h2>
         <p className="text-sm text-muted-foreground">
           {ROLES_ENFORCED ? "Pick a demo persona or type an email." : "Pick an account or type an email. What each person can do is set by the administrator on Administration → Permissions."} Any password works.
