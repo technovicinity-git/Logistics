@@ -170,7 +170,7 @@ export function UserMenu({ compact = false }: { compact?: boolean }) {
             />
           }
         >
-          <span className="flex size-8 shrink-0 items-center justify-center rounded-full bg-sidebar-primary text-xs font-semibold text-white">{initials(perms.user.name)}</span>
+          <span className="flex size-8 shrink-0 items-center justify-center rounded-full bg-sidebar-primary text-xs font-semibold text-sidebar-primary-foreground">{initials(perms.user.name)}</span>
           <span className="min-w-0 flex-1 leading-tight group-data-[collapsible=icon]:hidden">
             <span className="block truncate text-sm font-medium">{perms.user.name}</span>
             <span className={cn("block truncate text-[11px]", compact ? "text-muted-foreground" : "text-sidebar-foreground/60")}>{perms.role.name}</span>

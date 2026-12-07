@@ -18,7 +18,7 @@ export function PageHeader({ title, description, actions, eyebrow }: { title: Re
     <div className="mb-5 flex flex-wrap items-end justify-between gap-3">
       <div className="min-w-0">
         {eyebrow && (
-          <div className="mb-1 flex items-center gap-2 text-xs font-medium tracking-wide text-muted-foreground uppercase">
+          <div className="mb-1 flex items-center gap-2 text-xs font-semibold tracking-wide text-brand uppercase">
             {typeof eyebrow === "string" ? eyebrow.replace(/^M\d+\s*·\s*/, "") : eyebrow}
           </div>
         )}

@@ -20,7 +20,7 @@ import {
 } from "@/components/ui/sidebar"
 
 const ALL_HREFS = NAV.flatMap((g) => g.items.map((i) => i.href))
-const ACTIVE = "data-active:bg-sidebar-primary data-active:text-white data-active:[&>svg]:text-white"
+const ACTIVE = "data-active:bg-sidebar-primary data-active:font-medium data-active:text-sidebar-primary-foreground data-active:[&>svg]:text-sidebar-primary-foreground"
 
 export function SidebarNav({ groups, pathname }: { groups: NavGroup[]; pathname: string }) {
   const { state, isMobile } = useSidebar()
